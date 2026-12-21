@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recette · Sommaire qui compose ses photos au survol</title>
+<style>
+/* TOKENS : à remplacer par ceux de la fiche DA */
+:root{--fond:#f3efe8;--encre:#211d1a;--accent:#8a3b26;--titre:Georgia,"Times New Roman",serif;--texte:system-ui,-apple-system,"Segoe UI",sans-serif;--rayon:0;--sp-entree:450ms;--sp-sortie:300ms;--sp-courbe:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.55 var(--texte);overflow-x:clip}
+h1,h2{font:400 clamp(32px,4.5vw,56px)/1.05 var(--titre);margin:0 0 .4em}
+main{max-width:1240px;margin:auto;padding:8vh 6vw 0}
+.intro{max-width:60ch;margin-bottom:2vh}
+.suite{max-width:1240px;margin:auto;padding:0 6vw}
+.suite section{padding:14vh 0;border-top:1px solid #00000014}
+footer{padding:4vh 6vw;font-size:13px;opacity:.7}
+
+/* RECETTE : début */
+/* Sommaire à gauche, scène à droite. Chaque entrée porte son groupe de 3 photos :
+   sur ordinateur, le groupe est posé en absolu dans la scène ; sur mobile, il reste sous son lien. */
+.sp{--col:40%;--ecart:4vw;position:relative;min-height:min(66vh,600px);margin-bottom:12vh}
+.sp__liste{list-style:none;margin:0;padding:0;width:var(--col);display:grid;gap:6px;align-content:center;min-height:inherit}
+.sp__lien{display:block;min-height:44px;padding:10px 0;color:inherit;text-decoration:none;transition:opacity var(--sp-sortie) var(--sp-courbe)}
+.sp__nom{display:block;font:400 clamp(30px,3.6vw,52px)/1.05 var(--titre)}
+.sp__detail{display:block;font-size:15px;opacity:.7}
+.sp__lien:focus-visible{outline:2px solid var(--accent);outline-offset:6px}
+.sp.est-survole .sp__lien:not(.est-actif){opacity:.4}
+.sp__repos,.sp__groupe{position:absolute;top:0;bottom:0;right:0;left:calc(var(--col) + var(--ecart))}
+.sp__repos{display:grid;place-items:center;text-align:center;font:italic 400 clamp(20px,2vw,28px)/1.3 var(--titre);opacity:.55;transition:opacity var(--sp-sortie) var(--sp-courbe)}
+.sp.est-survole .sp__repos{opacity:0}
+.sp__groupe{display:grid;grid-template:repeat(10,1fr)/repeat(10,1fr);gap:12px;pointer-events:none}
+.sp__groupe.est-actif{z-index:1}
+/* Le masque : le cadre glisse un peu, le volet entre par un bord, la photo reste immobile et dézoome */
+.sp__photo{--dx:0%;--dy:0%;grid-area:var(--zone);margin:0;overflow:hidden;border-radius:var(--rayon);transform:translate(calc(var(--dx) * .06),calc(var(--dy) * .06));transition:transform var(--sp-sortie) var(--sp-courbe)}
+.sp__photo[data-dir=droite]{--dx:-100%}
+.sp__photo[data-dir=gauche]{--dx:100%}
+.sp__photo[data-dir=bas]{--dy:-100%}
+.sp__photo[data-dir=haut]{--dy:100%}
+.sp__volet{display:block;height:100%;overflow:hidden;transform:translate(var(--dx),var(--dy));transition:transform var(--sp-sortie) var(--sp-courbe)}
+.sp__photo img{display:block;width:100%;height:100%;object-fit:cover;transform:translate(calc(var(--dx) * -1),calc(var(--dy) * -1)) scale(var(--sp-zoom,1.3));transition:transform var(--sp-sortie) var(--sp-courbe)}
+.sp__groupe.est-actif :is(.sp__photo,.sp__volet,img){transform:none;transition-duration:var(--sp-entree)}
+
+/* Sans survol (tactile) ou écran étroit : pas de scène, chaque lien montre ses 3 photos en rangée, toujours visibles */
+@media (hover:none),(max-width:760px){
+  .sp{min-height:0}
+  .sp__liste{width:auto;gap:28px;min-height:0}
+  .sp__repos{display:none}
+  .sp__groupe{position:static;grid-template:none/repeat(3,1fr);gap:8px;margin-top:10px}
+  .sp__photo{grid-area:auto;aspect-ratio:4/5}
+  .sp__photo,.sp__volet,.sp__photo img{transform:none;transition:none}
+  .sp.est-survole .sp__lien:not(.est-actif){opacity:1}
+}
+@media (prefers-reduced-motion:reduce){
+  .sp *{transition:none!important}
+}
+/* RECETTE : fin */
+</style>
+</head>
+<body>
+<main>
+  <div class="intro">
+    <h1>Sommaire qui compose ses photos</h1>
+    <p>Survolez une entrée, ou passez dessus avec Tab : ses trois photos entrent chacune par un bord, en 0,45 s, et se composent à droite. Sur un écran tactile, chaque entrée montre ses photos en rangée, sans survol. Un clic ouvre la section.</p>
+  </div>
+
+  <!-- RECETTE : début -->
+  <nav class="sp" aria-label="Sommaire du domaine" data-delai="40">
+    <ul class="sp__liste">
+      <li>
+        <a class="sp__lien" href="#domaine" data-cle="domaine"><span class="sp__nom">Le domaine</span><span class="sp__detail">Terrasses en pierres sèches, coteau de Sion. Exemple.</span></a>
+        <div class="sp__groupe" data-cle="domaine" aria-hidden="true">
+          <figure class="sp__photo" data-dir="droite" style="--zone:1/1/5/7"><span class="sp__volet"><img src="img/VIT-01_sion_clavau-murs-pierres-seches_WM-99619244.jpg" alt=""></span></figure>
+          <figure class="sp__photo" data-dir="haut" style="--zone:4/7/11/11"><span class="sp__volet"><img src="img/VIT-01_ambiance_feuilles-vigne-lumiere-doree_PX-5873797.jpg" alt=""></span></figure>
+          <figure class="sp__photo" data-dir="gauche" style="--zone:6/2/11/6"><span class="sp__volet"><img src="img/VIT-02_ambiance_vendangeuses-hotte_PX-8164316.jpg" alt=""></span></figure>
+        </div>
+      </li>
+      <li>
+        <a class="sp__lien" href="#cave" data-cle="cave"><span class="sp__nom">La cave</span><span class="sp__detail">Barriques sous la voûte, bouteilles cachetées. Exemple.</span></a>
+        <div class="sp__groupe" data-cle="cave" aria-hidden="true">
+          <figure class="sp__photo" data-dir="bas" style="--zone:1/1/6/4"><span class="sp__volet"><img src="img/VIT-03_ambiance_goulots-cire-rouge_PX-32891128.jpg" alt=""></span></figure>
+          <figure class="sp__photo" data-dir="droite" style="--zone:3/5/8/11"><span class="sp__volet"><img src="img/VIT-03_ambiance_chai-voute-barriques_PX-5085960.jpg" alt=""></span></figure>
+          <figure class="sp__photo" data-dir="haut" style="--zone:7/2/11/5"><span class="sp__volet"><img src="img/VIT-03_ambiance_casier-losange-bouteilles_PX-2909085.jpg" alt=""></span></figure>
+        </div>
+      </li>
+      <li>
+        <a class="sp__lien" href="#table" data-cle="table"><span class="sp__nom">La table</span><span class="sp__detail">Raclette au feu de bois, vins du domaine. Exemple.</span></a>
+        <div class="sp__groupe" data-cle="table" aria-hidden="true">
+          <figure class="sp__photo" data-dir="gauche" style="--zone:2/1/5/6"><span class="sp__volet"><img src="img/VIT-05_valais_raclette-feu-de-bois_WM-106505865.jpg" alt=""></span></figure>
+          <figure class="sp__photo" data-dir="bas" style="--zone:1/7/7/11"><span class="sp__volet"><img src="img/VIT-04_ambiance_verres-table-dressee_PX-35890078.jpg" alt=""></span></figure>
+          <figure class="sp__photo" data-dir="droite" style="--zone:6/3/11/7"><span class="sp__volet"><img src="img/VIT-04_ambiance_service-vin-rouge_PX-29436323.jpg" alt=""></span></figure>
+        </div>
+      </li>
+    </ul>
+    <p class="sp__repos" aria-hidden="true">Trois lieux, une même maison.</p>
+  </nav>
+  <!-- RECETTE : fin -->
+</main>
+
+<div class="suite">
+  <section id="domaine"><h2>Le domaine</h2><p>Section d'exemple, cible du premier lien.</p></section>
+  <section id="cave"><h2>La cave</h2><p>Section d'exemple, cible du deuxième lien.</p></section>
+  <section id="table"><h2>La table</h2><p>Section d'exemple, cible du troisième lien.</p></section>
+</div>
+
+<footer>Photos : voir img/credits.md (Wikimedia Commons, Pexels). Démo de la bibliothèque motion UX.D, contenu d'exemple.</footer>
+
+<script>
+/* RECETTE : début */
+{
+  // Le survol ne compte qu'à la souris, sur un écran assez large : ailleurs, les photos sont déjà visibles.
+  const avecScene = matchMedia('(hover: hover) and (min-width: 761px)');
+  document.querySelectorAll('.sp').forEach(sp => {
+    const DELAI = +sp.dataset.delai || 40; // évite d'allumer chaque entrée en balayant la liste
+    const liens = [...sp.querySelectorAll('.sp__lien')];
+    const groupes = [...sp.querySelectorAll('.sp__groupe')];
+    let minuteur;
+
+    function montrer(cle) {
+      if (!avecScene.matches) cle = null;
+      liens.forEach(l => l.classList.toggle('est-actif', l.dataset.cle === cle));
+      groupes.forEach(g => g.classList.toggle('est-actif', g.dataset.cle === cle));
+      sp.classList.toggle('est-survole', !!cle);
+    }
+
+    liens.forEach(l => {
+      l.addEventListener('pointerenter', e => {
+        if (e.pointerType === 'touch') return;
+        clearTimeout(minuteur);
+        minuteur = setTimeout(() => montrer(l.dataset.cle), DELAI);
+      });
+      l.addEventListener('pointerleave', e => {
+        if (e.pointerType === 'touch') return;
+        clearTimeout(minuteur);
+        montrer(sp.contains(document.activeElement) && document.activeElement !== l ? document.activeElement.dataset.cle : null);
+      });
+      l.addEventListener('focus', () => { clearTimeout(minuteur); montrer(l.dataset.cle); });
+      l.addEventListener('blur', () => montrer(null));
+    });
+    avecScene.addEventListener('change', () => montrer(null));
+  });
+}
+/* RECETTE : fin */
+</script>
+</body>
+</html>
