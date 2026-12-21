@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recette · Accordéon qui s'ouvre sans animer la hauteur</title>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* TOKENS : à remplacer par ceux de la fiche DA */
+:root{--fond:#f4f1ea;--encre:#1d1f1c;--accent:#7a4a2a;--trait:rgba(29,31,28,.18);--titre:Georgia,"Times New Roman",serif;--texte:system-ui,-apple-system,"Segoe UI",sans-serif;--courbe:cubic-bezier(.22,1,.36,1);--duree:400ms}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.55 var(--texte);overflow-x:clip}
+h1{font:400 clamp(32px,4.5vw,56px)/1.05 var(--titre);margin:0 0 .4em}
+h2{font:400 clamp(24px,3vw,36px)/1.1 var(--titre);margin:0 0 .6em}
+.intro{padding:10vh 6vw 6vh;max-width:72ch}
+.cadre{padding:0 6vw 8vh;max-width:960px}
+.suite{position:relative;background:var(--fond);padding:6vh 6vw 30vh;max-width:72ch;border-top:1px solid var(--trait)}
+footer{padding:4vh 6vw;font-size:13px;opacity:.7}
+
+/* RECETTE : début */
+.acc{border-top:1px solid var(--trait)}
+/* chaque entrée a un fond opaque : en glissant, celles du dessous recouvrent le texte qui s'ouvre ou se ferme */
+.acc__item{position:relative;background:var(--fond);border-bottom:1px solid var(--trait)}
+.acc__titre{margin:0;font:inherit}
+.acc__bouton{display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;min-height:56px;padding:14px 0;border:0;background:none;color:inherit;font:400 clamp(19px,2vw,24px)/1.25 var(--titre);text-align:left;cursor:pointer}
+.acc__bouton:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* le signe + devient × : une rotation, rien d'autre */
+.acc__signe{position:relative;flex:none;width:16px;height:16px;transition:transform var(--duree) var(--courbe)}
+.acc__signe::before,.acc__signe::after{content:"";position:absolute;left:0;top:7px;width:16px;height:2px;background:var(--accent)}
+.acc__signe::after{transform:rotate(90deg)}
+.acc__bouton[aria-expanded="true"] .acc__signe{transform:rotate(45deg)}
+.acc__contenu{padding:0 0 24px;max-width:60ch}
+.acc__contenu p{margin:0 0 .8em}
+.acc__contenu ul{margin:0;padding:0;list-style:none;border-top:1px solid var(--trait)}
+.acc__contenu li{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--trait);font-size:15px}
+@media (prefers-reduced-motion:reduce){.acc__signe{transition:none}}
+/* RECETTE : fin */
+</style>
+</head>
+<body>
+<section class="intro">
+  <h1>Accordéon fluide</h1>
+  <p>Ouvrez une question : la réponse se dévoile pendant que les questions du dessous glissent vers le bas (0,4 s). Rien n'anime la hauteur : la page prend sa nouvelle mise en page d'un coup, puis chaque élément glisse de son ancienne place à la nouvelle, en <code>transform</code>.</p>
+</section>
+
+<div class="cadre">
+<h2>Conditions de réservation</h2>
+<!-- RECETTE : début -->
+<div class="acc" data-acc data-acc-suivants=".suite">
+  <div class="acc__item">
+    <h3 class="acc__titre"><button class="acc__bouton" type="button" id="acc-b1" aria-expanded="false" aria-controls="acc-p1">Arrivée et départ<span class="acc__signe" aria-hidden="true"></span></button></h3>
+    <div class="acc__panneau" id="acc-p1" role="region" aria-labelledby="acc-b1">
+      <div class="acc__contenu">
+        <p>Les chambres sont prêtes dès 15 h. Le jour du départ, on les libère avant 11 h ; les bagages restent à la réception aussi longtemps qu'il le faut.</p>
+        <ul><li><span>Arrivée</span><span>dès 15 h (exemple)</span></li><li><span>Départ</span><span>avant 11 h (exemple)</span></li></ul>
+      </div>
+    </div>
+  </div>
+  <div class="acc__item">
+    <h3 class="acc__titre"><button class="acc__bouton" type="button" id="acc-b2" aria-expanded="false" aria-controls="acc-p2">Annulation<span class="acc__signe" aria-hidden="true"></span></button></h3>
+    <div class="acc__panneau" id="acc-p2" role="region" aria-labelledby="acc-b2">
+      <div class="acc__contenu">
+        <p>Sans frais jusqu'à 14 jours avant l'arrivée. Ensuite, la première nuit est due. Une arrivée tardive est à signaler la veille.</p>
+        <ul><li><span>Jusqu'au 30.11.2026</span><span>sans frais (exemple)</span></li><li><span>Ensuite</span><span>CHF 240.– (exemple)</span></li></ul>
+      </div>
+    </div>
+  </div>
+  <div class="acc__item">
+    <h3 class="acc__titre"><button class="acc__bouton" type="button" id="acc-b3" aria-expanded="false" aria-controls="acc-p3">Accès en hiver<span class="acc__signe" aria-hidden="true"></span></button></h3>
+    <div class="acc__panneau" id="acc-p3" role="region" aria-labelledby="acc-b3">
+      <div class="acc__contenu">
+        <p>La route est dégagée chaque matin jusqu'au village, à 1'466 m. Des chaînes sont conseillées de décembre à mars ; le car postal s'arrête à 200 m de l'hôtel.</p>
+        <p>On vient vous chercher à la gare sur demande, la veille avant 18 h.</p>
+      </div>
+    </div>
+  </div>
+  <div class="acc__item">
+    <h3 class="acc__titre"><button class="acc__bouton" type="button" id="acc-b4" aria-expanded="false" aria-controls="acc-p4">Spa et piscine<span class="acc__signe" aria-hidden="true"></span></button></h3>
+    <div class="acc__panneau" id="acc-p4" role="region" aria-labelledby="acc-b4">
+      <div class="acc__contenu">
+        <p>Ouverts chaque jour de 7 h à 21 h, réservés aux hôtes. Peignoirs et sandales vous attendent dans la chambre.</p>
+        <ul><li><span>Soin de 60 min</span><span>CHF 180.– (exemple)</span></li></ul>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- RECETTE : fin -->
+</div>
+
+<section class="suite">
+  <p>Ce paragraphe suit l'accordéon : il est nommé dans <code>data-acc-suivants</code>, il glisse donc avec les questions au lieu de sauter. La page ne déplace jamais le scroll.</p>
+</section>
+<footer>Démo de la bibliothèque motion UX.D, contenu d'exemple.</footer>
+
+<script>
+/* RECETTE : début */
+{
+  const DUREE = 400;        // ms (micro-interaction : 450 au plus)
+  const ENTREE = 16;        // px, le texte qui s'ouvre descend de cette distance en apparaissant
+  const COURBE = 'cubic-bezier(.22,1,.36,1)';
+  const calme = matchMedia('(prefers-reduced-motion: reduce)');
+
+  document.querySelectorAll('[data-acc]').forEach(acc => {
+    const items = [...acc.querySelectorAll('.acc__item')].map(el => {
+      const bouton = el.querySelector('.acc__bouton');
+      const panneau = document.getElementById(bouton.getAttribute('aria-controls'));
+      return { el, bouton, panneau, contenu: panneau.firstElementChild, ouvert: bouton.getAttribute('aria-expanded') === 'true', ferme: false };
+    });
+    // ce qui suit l'accordéon dans la page et doit glisser avec lui (fond opaque, position: relative)
+    const suivants = acc.dataset.accSuivants ? [...document.querySelectorAll(acc.dataset.accSuivants)] : [];
+    // tout ce qui glisse, dans l'ordre de la page : les entrées, puis les suivants
+    const glissants = [...items.map(i => i.el), ...suivants];
+    let anims = [], tour = 0;
+
+    // sans JavaScript, toutes les réponses restent lisibles ; ici on ferme celles qui ne sont pas ouvertes
+    items.forEach(i => { i.panneau.hidden = !i.ouvert; });
+
+    function basculer(item) {
+      item.ouvert = !item.ouvert;
+      item.bouton.setAttribute('aria-expanded', String(item.ouvert));
+
+      if (calme.matches) {
+        anims.forEach(a => a.cancel()); anims = [];
+        items.forEach(i => { i.panneau.hidden = !i.ouvert; });
+        return;
+      }
+
+      // 1. où chaque élément est vu maintenant (animations en cours comprises)
+      const avant = glissants.map(g => g.getBoundingClientRect().top);
+      const opacites = items.map(i => i.panneau.hidden ? 0 : +getComputedStyle(i.contenu).opacity);
+      // 2. nouvelle mise en page, d'un coup : un panneau qui se ferme reste en place pendant l'animation
+      anims.forEach(a => a.cancel()); anims = [];
+      items.forEach(i => { i.ferme = !i.ouvert && !i.panneau.hidden; i.panneau.hidden = !i.ouvert && !i.ferme; });
+      // 3. où chaque élément est posé, et où il doit finir (remonté des panneaux qui se ferment au-dessus de lui)
+      const apres = glissants.map(g => g.getBoundingClientRect().top);
+      let retrait = 0;
+      const fins = glissants.map(g => {
+        const fin = -retrait;
+        const i = items.find(i => i.el === g);
+        if (i && i.ferme) retrait += i.panneau.offsetHeight;
+        return fin;
+      });
+      // 4. chaque élément glisse de sa place vue à sa place finale (transform seul)
+      glissants.forEach((g, n) => {
+        const de = avant[n] - apres[n], a = fins[n];
+        if (Math.abs(de - a) < .5 && a === 0) return;
+        anims.push(g.animate([{ transform: `translateY(${de}px)` }, { transform: `translateY(${a}px)` }], { duration: DUREE, easing: COURBE, fill: 'forwards' }));
+      });
+      // 5. le texte : fondu et petite descente à l'ouverture, fondu à la fermeture
+      items.forEach((i, n) => {
+        if (i.panneau.hidden) return;
+        const de = opacites[n], vers = i.ouvert ? 1 : 0;
+        if (de === vers) return;
+        const depuis = i.ouvert && de === 0 ? `translateY(${-ENTREE}px)` : 'none';
+        anims.push(i.contenu.animate([{ opacity: de, transform: depuis }, { opacity: vers, transform: 'none' }], { duration: i.ouvert ? DUREE : DUREE * .6, easing: COURBE, fill: 'forwards' }));
+      });
+      // 6. à la fin, les panneaux fermés quittent la mise en page : chaque élément est déjà à sa place, rien ne saute
+      const ce = ++tour;
+      Promise.all(anims.map(a => a.finished)).then(() => {
+        if (ce !== tour) return;
+        items.forEach(i => { if (i.ferme) { i.panneau.hidden = true; i.ferme = false; } });
+        anims.forEach(a => a.cancel()); anims = [];
+      }).catch(() => {});
+    }
+
+    items.forEach(i => i.bouton.addEventListener('click', () => basculer(i)));
+  });
+}
+/* RECETTE : fin */
+</script>
+</body>
+</html>
