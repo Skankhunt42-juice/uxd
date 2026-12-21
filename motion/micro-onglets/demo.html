@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recette · Onglets qui glissent</title>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* TOKENS : à remplacer par ceux de la fiche DA */
+:root{--fond:#f4f1ea;--encre:#1d1f1c;--accent:#7a4a2a;--trait:rgba(29,31,28,.18);--titre:Georgia,"Times New Roman",serif;--texte:system-ui,-apple-system,"Segoe UI",sans-serif;--courbe:cubic-bezier(.22,1,.36,1);--duree:450ms;--rayon:0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.55 var(--texte);overflow-x:clip}
+h1{font:400 clamp(32px,4.5vw,56px)/1.05 var(--titre);margin:0 0 .4em}
+.intro,.suite{padding:10vh 6vw 6vh;max-width:72ch}
+.suite{min-height:60vh}
+.cadre{padding:0 6vw 10vh}
+footer{padding:4vh 6vw;font-size:13px;opacity:.7}
+
+/* RECETTE : début */
+.ong__liste{position:relative;display:flex;gap:clamp(8px,3vw,40px);border-bottom:1px solid var(--trait);margin-bottom:clamp(24px,4vw,48px);overflow-x:auto;scrollbar-width:none}
+.ong__onglet{min-height:48px;padding:0 6px;border:0;background:none;color:inherit;font:400 clamp(18px,2vw,24px)/1 var(--titre);cursor:pointer;opacity:.5;transition:opacity var(--duree) var(--courbe);white-space:nowrap}
+.ong__onglet[aria-selected="true"],.ong__onglet:hover{opacity:1}
+.ong__onglet:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+/* le trait : 1 px de large, étiré (scaleX) et déplacé (translateX) sous l'onglet choisi */
+.ong__trait{position:absolute;left:0;bottom:-1px;width:1px;height:2px;background:var(--accent);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+.ong--pret .ong__trait{transition:transform var(--duree) var(--courbe)}
+/* les panneaux sont superposés dans une seule case : la hauteur ne saute pas d'un onglet à l'autre */
+.js .ong__panneaux{display:grid}
+.js .ong__panneau{grid-area:1/1}
+html:not(.js) .ong__liste{display:none}
+html:not(.js) .ong__panneau+.ong__panneau{margin-top:48px}
+.ong__panneau{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:center}
+.ong__panneau:focus-visible{outline:2px solid var(--accent);outline-offset:8px}
+.js .ong__panneau:not(.est-visible){visibility:hidden}
+.ong__photo{overflow:hidden;aspect-ratio:4/3;border-radius:var(--rayon);background:var(--trait)}
+.ong__photo img{display:block;width:100%;height:100%;object-fit:cover}
+.ong__panneau h3{font:400 clamp(26px,3vw,40px)/1.1 var(--titre);margin:0 0 .5em}
+.ong__panneau p{margin:0 0 1em;max-width:42ch}
+.ong__panneau ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--trait)}
+.ong__panneau li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--trait);font-size:15px}
+@media (max-width:720px){.ong__panneau{grid-template-columns:1fr;align-items:start}}
+@media (prefers-reduced-motion:reduce){.ong__onglet,.ong--pret .ong__trait{transition:none}}
+/* RECETTE : fin */
+</style>
+</head>
+<body>
+<section class="intro">
+  <h1>Onglets qui glissent</h1>
+  <p>Cliquez sur un onglet, ou placez-vous dessus avec Tab puis utilisez les flèches, Début et Fin. Le trait glisse sous l'onglet choisi, la photo se fond et le texte arrive du côté de l'onglet (0,45 s).</p>
+</section>
+
+<div class="cadre">
+<!-- RECETTE : début -->
+<div class="ong" data-ong>
+  <div class="ong__liste" role="tablist" aria-label="Hébergements">
+    <button class="ong__onglet" role="tab" id="ong-t1" aria-controls="ong-p1" aria-selected="true">Chambres</button>
+    <button class="ong__onglet" role="tab" id="ong-t2" aria-controls="ong-p2" aria-selected="false" tabindex="-1">Suites</button>
+    <button class="ong__onglet" role="tab" id="ong-t3" aria-controls="ong-p3" aria-selected="false" tabindex="-1">Chalets</button>
+    <span class="ong__trait" aria-hidden="true"></span>
+  </div>
+  <div class="ong__panneaux">
+    <section class="ong__panneau est-visible" role="tabpanel" id="ong-p1" aria-labelledby="ong-t1" tabindex="0">
+      <div class="ong__photo"><img src="img/LOC-03_ambiance_chambre-bois-fenetre_PX-30070551.jpg" alt="Chambre lambrissée de bois, lit face à la fenêtre" width="1600" height="1200"></div>
+      <div>
+        <h3 data-ong-ligne>Chambres</h3>
+        <p data-ong-ligne>Du mélèze, une fenêtre sur la vallée, et le silence du village à 1'466 m.</p>
+        <ul data-ong-ligne><li><span>Surface</span><span>22 m² (exemple)</span></li><li><span>Dès</span><span>CHF 240.– la nuit (exemple)</span></li></ul>
+      </div>
+    </section>
+    <section class="ong__panneau" role="tabpanel" id="ong-p2" aria-labelledby="ong-t2" tabindex="0">
+      <div class="ong__photo"><img src="img/LOC-03_ambiance_chambre-a-frame-vue_PX-19737838.jpg" alt="Suite sous la charpente, grande baie sur la montagne" width="1600" height="1200" loading="lazy"></div>
+      <div>
+        <h3 data-ong-ligne>Suites</h3>
+        <p data-ong-ligne>Sous la charpente, une baie entière tournée vers les sommets.</p>
+        <ul data-ong-ligne><li><span>Surface</span><span>48 m² (exemple)</span></li><li><span>Dès</span><span>CHF 520.– la nuit (exemple)</span></li></ul>
+      </div>
+    </section>
+    <section class="ong__panneau" role="tabpanel" id="ong-p3" aria-labelledby="ong-t3" tabindex="0">
+      <div class="ong__photo"><img src="img/LOC-01_alpes_chalet-isole-neige_PX-29951931.jpg" alt="Chalet de bois isolé dans la neige" width="1600" height="1067" loading="lazy"></div>
+      <div>
+        <h3 data-ong-ligne>Chalets</h3>
+        <p data-ong-ligne>Une maison pour vous seuls, à dix minutes à pied de l'hôtel.</p>
+        <ul data-ong-ligne><li><span>Couchages</span><span>6 personnes (exemple)</span></li><li><span>Dès</span><span>CHF 1'250.– la nuit (exemple)</span></li></ul>
+      </div>
+    </section>
+  </div>
+</div>
+<!-- RECETTE : fin -->
+</div>
+
+<section class="suite"><p>La page reste à sa place : changer d'onglet ne déplace jamais le scroll, et la hauteur du bloc ne change pas (les panneaux sont superposés).</p></section>
+<footer>Démo de la bibliothèque motion UX.D, contenu d'exemple. Photos : Pexels (voir img/credits.md).</footer>
+
+<script>
+/* RECETTE : début */
+{
+  const DUREE = 450;       // ms, durée totale d'un changement (micro-interaction : 450 au plus)
+  const DECALAGE = 28;     // px, distance d'arrivée du texte, du côté de l'onglet choisi
+  const ECHELON = 50;      // ms entre deux lignes de texte
+  const COURBE = 'cubic-bezier(.22,1,.36,1)';
+  const calme = matchMedia('(prefers-reduced-motion: reduce)');
+
+  document.querySelectorAll('[data-ong]').forEach(ong => {
+    const onglets = [...ong.querySelectorAll('[role="tab"]')];
+    const panneaux = onglets.map(o => document.getElementById(o.getAttribute('aria-controls')));
+    const liste = ong.querySelector('[role="tablist"]');
+    const trait = ong.querySelector('.ong__trait');
+    let actif = Math.max(0, onglets.findIndex(o => o.getAttribute('aria-selected') === 'true'));
+    let enCours = [];
+
+    panneaux.forEach((p, i) => { p.classList.toggle('est-visible', i === actif); p.inert = i !== actif; });
+
+    function placerTrait() {
+      const o = onglets[actif];
+      trait.style.transform = `translateX(${o.offsetLeft}px) scaleX(${o.offsetWidth})`;
+    }
+
+    function choisir(i, focus) {
+      if (i === actif) { if (focus) onglets[i].focus(); return; }
+      const sens = i > actif ? 1 : -1;
+      const ancien = panneaux[actif], nouveau = panneaux[i];
+      onglets.forEach((o, j) => { o.setAttribute('aria-selected', String(j === i)); o.tabIndex = j === i ? 0 : -1; });
+      if (focus) onglets[i].focus();
+      actif = i;
+      placerTrait();
+
+      enCours.forEach(a => a.cancel()); enCours = [];
+      panneaux.forEach(p => { if (p !== ancien && p !== nouveau) { p.classList.remove('est-visible'); p.inert = true; } });
+      nouveau.classList.add('est-visible'); nouveau.inert = false;
+      ancien.inert = true;
+      if (calme.matches) { ancien.classList.remove('est-visible'); return; }
+
+      // l'ancien panneau s'efface vite, par-dessous ; le nouveau arrive par-dessus
+      ancien.style.zIndex = 0; nouveau.style.zIndex = 1;
+      const sortie = ancien.animate([{ opacity: 1 }, { opacity: 0 }], { duration: DUREE * .4, easing: 'linear', fill: 'forwards' });
+      sortie.onfinish = () => { if (ancien !== panneaux[actif]) ancien.classList.remove('est-visible'); sortie.cancel(); };
+      enCours.push(sortie);
+      const photo = nouveau.querySelector('.ong__photo img');
+      if (photo) enCours.push(photo.animate(
+        [{ opacity: 0, transform: 'scale(1.06)' }, { opacity: 1, transform: 'none' }],
+        { duration: DUREE, easing: COURBE, fill: 'backwards' }));
+      nouveau.querySelectorAll('[data-ong-ligne]').forEach((l, n) => enCours.push(l.animate(
+        [{ opacity: 0, transform: `translateX(${sens * DECALAGE}px)` }, { opacity: 1, transform: 'none' }],
+        { duration: DUREE - ECHELON * 2, delay: ECHELON * n, easing: COURBE, fill: 'backwards' })));
+    }
+
+    onglets.forEach((o, i) => o.addEventListener('click', () => choisir(i, false)));
+    liste.addEventListener('keydown', e => {
+      const n = onglets.length;
+      const cible = { ArrowRight: actif + 1, ArrowLeft: actif - 1, Home: 0, End: n - 1 }[e.key];
+      if (cible === undefined) return;
+      e.preventDefault();
+      choisir((cible + n) % n, true);
+    });
+
+    placerTrait();
+    new ResizeObserver(placerTrait).observe(liste);
+    document.fonts && document.fonts.ready.then(placerTrait);
+    requestAnimationFrame(() => ong.classList.add('ong--pret'));
+  });
+}
+/* RECETTE : fin */
+</script>
+</body>
+</html>
