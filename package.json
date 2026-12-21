@@ -1,0 +1,13 @@
+{
+  "name": "uxd",
+  "description": "UX.D : templates de sites premium pour le Valais",
+  "scripts": {
+    "verifier": "node scripts/verifier.mjs"
+  },
+  "devDependencies": {
+    "gsap": "^3.12.5",
+    "lenis": "^1.1.13"
+  },
+  "private": true,
+  "type": "module"
+}
