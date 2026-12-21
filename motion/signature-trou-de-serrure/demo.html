@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recette · Par le trou de serrure</title>
+<style>
+/* TOKENS : à remplacer par ceux de la fiche DA */
+:root{--fond:#f4f1ec;--encre:#1f2421;--porte:#2a1f1a;--sur-porte:#efe6da;--titre:Georgia,"Times New Roman",serif;--texte:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.55 var(--texte);overflow-x:clip}
+h1,h2{font:400 clamp(34px,5vw,60px)/1.05 var(--titre);margin:0 0 .4em}
+.bloc{min-height:80vh;display:grid;place-content:center;padding:10vh 6vw;max-width:66ch;margin:auto}
+footer{padding:4vh 6vw;font-size:13px;opacity:.7}
+
+/* RECETTE : début */
+.ts{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--porte)}
+.ts__scene{position:absolute;inset:0;transform-origin:50% 50%}
+.ts__scene img{width:100%;height:100%;object-fit:cover;display:block}
+/* La porte : un aplat percé d'une serrure. Le perçage est au centre de l'écran,
+   l'aplat déborde très loin (overflow visible) pour couvrir l'écran même réduit. */
+.ts__porte{position:absolute;left:50%;top:50%;width:var(--serrure);height:var(--serrure);
+  margin:calc(var(--serrure) * -.35) 0 0 calc(var(--serrure) * -.5);transform-origin:50% 35%;pointer-events:none;
+  --serrure:clamp(120px,min(26vh,42vw),260px)}
+.ts__porte svg{display:block;width:100%;height:100%;overflow:visible}
+.ts__porte path{fill:var(--porte);fill-rule:evenodd}
+.ts__titre{position:absolute;z-index:2;left:0;right:0;top:9vh;margin:0;padding:0 6vw;text-align:center;color:var(--sur-porte);font:400 clamp(30px,5vw,64px)/1.05 var(--titre)}
+.ts__indice{position:absolute;z-index:2;left:0;right:0;bottom:7vh;margin:0;text-align:center;color:var(--sur-porte);opacity:.7;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.ts__legende{position:absolute;z-index:3;left:6vw;bottom:8vh;margin:0;max-width:30ch;color:#fff;opacity:0;font-size:clamp(17px,1.6vw,21px);text-shadow:0 1px 12px rgba(0,0,0,.45)}
+/* Mouvement réduit ou sans GSAP : le titre, puis la photo en entier, sans porte */
+.ts--statique{height:auto;padding:12vh 0 0}
+.ts--statique .ts__porte,.ts--statique .ts__indice{display:none}
+.ts--statique .ts__titre{position:relative;top:0;margin-bottom:6vh}
+.ts--statique .ts__scene{position:relative;height:80vh}
+.ts--statique .ts__legende{opacity:1}
+/* RECETTE : fin */
+</style>
+</head>
+<body>
+<section class="bloc">
+  <h1>Par le trou de serrure</h1>
+  <p>L'écran est une porte fermée, percée d'une serrure. On ne voit la cave que par ce trou. Au scroll, l'écran reste fixe pendant 1,5 écran : la serrure s'agrandit jusqu'à disparaître, et la cave remplit l'écran. Faites défiler.</p>
+</section>
+
+<!-- RECETTE : début -->
+<section class="ts" id="ts" data-ecrans="1.5" data-recul="1.25">
+  <div class="ts__scene"><img src="img/VIT-03_ambiance_allee-barriques-lumiere_PX-338347.jpg" alt="Une allée de barriques de chêne alignées sous les lampes d'une cave"></div>
+  <!-- La serrure : un cercle (centre 50,35 ; rayon 20) et une fente. L'aplat va de -1000 à 1100. -->
+  <div class="ts__porte" aria-hidden="true">
+    <svg viewBox="0 0 100 100"><path d="M-1000-1000H1100V1100H-1000Z M43 53.73A20 20 0 1 1 57 53.73L63 96H37Z"/></svg>
+  </div>
+  <h2 class="ts__titre">Pousser la porte de la cave</h2>
+  <p class="ts__indice" aria-hidden="true">Faites défiler</p>
+  <p class="ts__legende">Exemple : l'allée des barriques, à l'heure où l'on goûte le millésime.</p>
+</section>
+<!-- RECETTE : fin -->
+
+<section class="bloc">
+  <h2>La page reprend</h2>
+  <p>Seul l'aplat percé grandit (transform) ; la photo ne fait que reculer un peu. Aucun clip-path, aucun masque CSS animé.</p>
+</section>
+<footer>Photo : voir img/credits.md (Pexels). Démo de la bibliothèque motion UX.D, contenu d'exemple.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+/* RECETTE : début */
+{
+  const section = document.getElementById('ts');
+  const porte = section.querySelector('.ts__porte');
+  const scene = section.querySelector('.ts__scene');
+  const titre = section.querySelector('.ts__titre');
+  const indice = section.querySelector('.ts__indice');
+  const legende = section.querySelector('.ts__legende');
+  const RAYON = 20 / 100; // rayon du cercle de la serrure, en part de la largeur de .ts__porte
+  const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Échelle à laquelle le cercle de la serrure couvre tout l'écran (demi-diagonale), avec 10 % de marge
+  const ouverture = () => {
+    const s = section.getBoundingClientRect();
+    return Math.hypot(s.width, s.height) / 2 / (porte.offsetWidth * RAYON) * 1.1;
+  };
+
+  if (reduit || !window.gsap || !window.ScrollTrigger) {
+    section.classList.add('ts--statique');
+  } else {
+    gsap.registerPlugin(ScrollTrigger);
+    const tl = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: {
+        trigger: section, pin: true, start: 'top top',
+        end: '+=' + (+section.dataset.ecrans * 100) + '%', scrub: true,
+        invalidateOnRefresh: true
+      }
+    });
+    tl.to([titre, indice], { y: -30, opacity: 0, duration: .2 }, 0)
+      // power2.in : la serrure s'ouvre lentement, puis d'un coup (une échelle linéaire paraît pressée au début)
+      .fromTo(porte, { scale: 1 }, { scale: ouverture, ease: 'power2.in', duration: .85 }, 0)
+      .fromTo(scene, { scale: +section.dataset.recul }, { scale: 1, duration: .85 }, 0)
+      .to(porte, { autoAlpha: 0, duration: .05 }, .85)
+      .to(legende, { opacity: 1, duration: .15 }, .85);
+  }
+}
+/* RECETTE : fin */
+</script>
+</body>
+</html>
