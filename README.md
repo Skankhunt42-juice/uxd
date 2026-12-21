@@ -1,46 +1,57 @@
 # UX.D
 
-Templates de sites web premium pour le Valais : domaines viticoles, chalets, hôtels et spas de montagne. Ce dépôt est la source unique du projet, pour Ferdinand, Thomas et leurs agents Claude.
+Laboratoire d'agents Claude qui génèrent des sites web premium pour le Valais (vin, chalets, hôtels et spas de montagne), à partir d'un brief minimal. Ce dépôt est la source unique du projet : règles, agents, outils et historique des essais.
+
+## Générer un site
+
+Ouvre une session Claude Code sur ce dépôt (claude.ai/code), puis tape :
+
+```
+/generer-site hôtel Ovronnaz
+```
+
+La chaîne tourne seule :
+
+```
+brief → directeur-artistique → 3 directions → fiche DA
+                                                  ↓
+                     intégrateur → vérificateur → critique
+                          ↑___ moins de 8/10, 3 tours au plus ___|
+                                                  ↓
+                                   site + note + ligne dans essais.md
+```
+
+Ajoute une contrainte si tu veux orienter l'essai : `/generer-site domaine Fully "sans aucune photo de vigne"`.
 
 ## Ce qu'il y a dedans
 
 ```
-CLAUDE.md                    règles lues par Claude à chaque session
+CLAUDE.md                      règles lues par Claude à chaque session
+essais.md                      une ligne par site généré : ce qui a marché, ce qui a coincé
 design/
-  grille.md                  notation /10 avec critères fixes et bloquants
-  regles-motion.md           budget de motion, interdits, recettes autorisées
-  location/DESIGN.md         tokens et règles du secteur Location
-  viticole/DESIGN.md         tokens et règles du secteur Viticole
-.claude/agents/              les 5 agents, un fichier chacun
-references/<secteur>/        une fiche + des captures par référence
-maquettes/<code>/            fiche DA, versions, journal, critiques
-scripts/verifier.mjs         test dans un vrai navigateur
+  grille.md                    notation /10 avec critères fixes et bloquants (obligatoire)
+  regles-motion.md             budget de motion et interdits (obligatoire)
+  location/DESIGN.md           point de départ facultatif
+  viticole/DESIGN.md           point de départ facultatif
+.claude/
+  skills/generer-site/         la commande /generer-site
+  agents/                      les 5 agents, un fichier chacun
+references/
+  mediatheque.csv              index des 291 photos et vidéos (source, licence, crédit)
+  <secteur>/                   fiches de référence avec captures (agent curateur)
+maquettes/<code>/              brief, directions, fiche DA, versions, critiques, journal
+scripts/
+  verifier.mjs                 test dans un vrai navigateur
+  photos.mjs                   téléchargement d'une photo de la médiathèque avec son crédit
 ```
 
-Le Drive « Agence » garde les photos, les vidéos et les tableurs de veille. Le dépôt garde les règles, les maquettes et leur historique.
+Le Drive « Agence » garde les originaux, les vidéos et les tableurs de veille.
 
-## Travailler avec Claude Code en ligne
+## Les outils, à la main
 
-1. Ouvre une session Claude Code sur ce dépôt (claude.ai/code).
-2. Au premier lancement, tape : `npm install` (installe GSAP et Lenis pour les tests).
-3. Demande le travail en nommant l'agent, par exemple :
-   - « Utilise l'agent curateur sur ces 5 liens. »
-   - « Utilise l'agent directeur-artistique pour la fiche DA de L5, à partir de la v5. »
-   - « Lance la boucle intégrateur, vérificateur, critique sur L5 jusqu'à 8/10, 3 tours au plus. »
-4. Pousse le travail sur une branche à la fin de la session : un conteneur cloud est effacé après inactivité.
-
-## La boucle de production
-
+```bash
+npm install
 ```
-brief → directeur-artistique → fiche DA
-                                   ↓
-          intégrateur → vérificateur → critique
-               ↑______ moins de 8/10, 3 tours au plus ______|
-                                   ↓
-                         Ferdinand et Thomas
-```
-
-## Tester une maquette à la main
 
 ```bash
 npm run verifier -- maquettes/L5-hotel-des-sources/v5.html
@@ -48,11 +59,15 @@ npm run verifier -- maquettes/L5-hotel-des-sources/v5.html
 
 Le rapport et les captures arrivent dans `verifications/`. Le script bloque une maquette qui a une erreur JavaScript, un débordement horizontal, plus de 2 sections épinglées, plus de 3 écrans de scroll captif, ou qui déplace le scroll de l'utilisateur.
 
+```bash
+node scripts/photos.mjs maquettes/essai/img LOC-04_ambiance_spa-piscine_PX-123456.jpg
+```
+
+Les noms de fichiers viennent de `references/mediatheque.csv`. Les photos Pexels et Wikimedia se téléchargent directement ; les vidéos et la photo Flickr restent sur le Drive.
+
 ## Prochaines étapes
 
-- [ ] Thomas valide `design/grille.md` et `design/regles-motion.md`.
-- [ ] Trancher les 4 écarts entre la v5 et `design/location/DESIGN.md` (tableau en tête de fichier).
-- [x] Copier « DESIGN.md – Viticole VALAIS » dans `design/viticole/DESIGN.md`.
-- [x] Mettre L5 v5 dans `maquettes/L5-hotel-des-sources/v5.html` et la vérifier (6 bloquants, voir `verification-v5.md`).
-- [ ] Récupérer les photos de la v5 dans `maquettes/L5-hotel-des-sources/img/`.
-- [ ] Écrire la fiche DA de L5 v6 avec l'agent directeur-artistique, puis lancer la boucle.
+- [ ] Lancer un premier essai : `/generer-site hôtel Ovronnaz`, et lire sa ligne dans `essais.md`.
+- [ ] Lancer 2 ou 3 autres essais (domaine viticole, chalet) pour comparer les notes et ce qui coince.
+- [ ] Thomas relit `design/grille.md` : c'est elle qui décide de ce qu'est un bon site.
+- [ ] Passer les meilleures références au curateur pour remplir `references/`.

@@ -1,6 +1,6 @@
 # Règles de motion
 
-Elles valent pour tous les secteurs. Les durées et les courbes viennent du DESIGN.md du secteur.
+Elles valent pour tous les secteurs et toutes les directions. Les durées et les courbes viennent de la fiche DA.
 
 ## Le budget
 

@@ -40,9 +40,9 @@ components:
 
 *Copie de « DESIGN.md – Location VALAIS » (Drive Agence, 14.12.2026), au format google-labs-code/design.md. Le bloc entre les deux lignes « --- » contient les jetons à lire tels quels.*
 
-## À trancher avant la prochaine maquette
+## Statut
 
-La maquette L5 v5 s'est écartée de cette fiche. Pour chaque point, soit on met la fiche à jour, soit la prochaine version revient à la fiche.
+Point de départ facultatif : le directeur artistique peut la suivre, la détourner ou l'ignorer, en le disant dans la fiche DA. Pour mémoire, la maquette L5 v5 s'en était écartée ainsi :
 
 | Point | Fiche | L5 v5 |
 |---|---|---|

@@ -1,16 +1,23 @@
 # UX.D : règles du projet
 
-Templates de sites web premium pour le Valais (vin, chalets, hôtels et spas de montagne). Les clients sont fictifs, les maquettes sont des pages HTML autonomes. Toute session lit ce fichier en premier.
+Laboratoire d'agents qui génèrent des sites web premium pour le Valais (vin, chalets, hôtels et spas de montagne). Les clients sont fictifs, les maquettes sont des pages HTML autonomes. Le projet est en phase d'expérimentation : on cherche des automatismes qui produisent un bon site **sans direction donnée au départ**. Toute session lit ce fichier en premier.
 
-## Ordre de priorité des sources
+## Ce qui est obligatoire, ce qui est libre
 
-1. La demande de la personne dans la conversation en cours.
-2. `design/grille.md` et `design/regles-motion.md` : critères fixes, valables pour tous les secteurs.
-3. Le `DESIGN.md` du secteur (`design/location/`, `design/viticole/`) : couleurs, typo, rayons, durées.
-4. La fiche DA de la maquette (`maquettes/<code>/fiche-da.md`).
-5. Les skills GitHub et les références : des conseils, jamais des règles.
+**Obligatoire, pour chaque site :**
 
-Une demande qui contredit le niveau 2 ou 3 n'est pas appliquée en silence : dis quelle règle elle enfreint, propose ce qu'elle remplacerait, et laisse trancher.
+- `design/grille.md` : la note sur 10 et ses bloquants.
+- `design/regles-motion.md` : le budget de motion.
+- `npm run verifier` : aucun site n'est livré sans son rapport.
+- Une fiche DA (`maquettes/<code>/fiche-da.md`) écrite **avant** le code, avec ses propres tokens. Le site ne s'en écarte pas.
+
+**Libre :**
+
+- La direction artistique : idée, palette, typo, effet signature. Le directeur artistique l'invente.
+- Les fiches `design/location/DESIGN.md` et `design/viticole/DESIGN.md` : des points de départ possibles, pas des règles. Une direction peut les suivre, les détourner ou les ignorer, à condition de le dire dans la fiche DA.
+- Les skills GitHub et les références : des conseils.
+
+Une demande qui contredit le budget de motion n'est pas appliquée en silence : dis ce qu'elle remplacerait, et laisse trancher.
 
 ## Le budget fixe d'une page
 
@@ -20,25 +27,26 @@ Le budget ne grossit jamais. Ajouter un effet, c'est en retirer un autre.
 - **2 sections épinglées au plus**, signature comprise, et **3 écrans de scroll captif au plus** au total.
 - **1 seule recette d'apparition** (reveal) pour toute la page.
 - **Aucun recalage automatique du scroll** : la page ne déplace jamais le scroll de l'utilisateur.
-- Les tokens du DESIGN.md seulement : aucune couleur, police, rayon ou durée en dehors.
+- Les tokens de la fiche DA seulement : aucune couleur, police, rayon ou durée en dehors.
 
-## La chaîne de production
+## Générer un site : `/generer-site`
 
-Chaque étape a son agent (`.claude/agents/`). Un agent ne fait pas le travail d'un autre.
+La commande `/generer-site <secteur> <lieu> [contrainte]` enchaîne seule toute la chaîne (détail : `.claude/skills/generer-site/SKILL.md`). Chaque étape a son agent (`.claude/agents/`), et un agent ne fait pas le travail d'un autre :
 
-1. `curateur` : transforme des liens de référence en captures annotées dans `references/`.
-2. `directeur-artistique` : écrit la fiche DA (une idée, une signature, des tokens, une direction photo). Il n'écrit pas de code.
-3. `integrateur` : code la maquette à partir de la fiche DA, et de rien d'autre.
-4. `verificateur` : lance `npm run verifier -- maquettes/<code>/index.html` et lit les captures. Tout bloquant renvoie à l'intégrateur.
-5. `critique` : note la maquette avec `design/grille.md` et rend 3 corrections au plus.
+1. `directeur-artistique` : propose 3 directions contrastées, en retient une et écrit la fiche DA. Il n'écrit pas de code.
+2. `integrateur` : code le site à partir de la fiche DA, et de rien d'autre.
+3. `verificateur` : lance `npm run verifier` et lit les captures. Tout bloquant renvoie à l'intégrateur.
+4. `critique` : note avec `design/grille.md` et rend 3 corrections au plus.
 
-La boucle 3 → 4 → 5 tourne au plus 3 fois avant de montrer la maquette. La note et le rapport sont livrés avec la maquette.
+La boucle 2 → 3 → 4 tourne au plus 3 fois, ou s'arrête à 8/10. Chaque essai laisse une ligne dans `essais.md` : c'est ainsi qu'on apprend ce qui marche.
+
+`curateur` est à part : il transforme des liens de référence en captures annotées dans `references/`.
 
 ## Conventions
 
 - Français d'abord, puis allemand et anglais. Prix « CHF 1'250.– », dates « 14.12.2026 », altitudes « 1'466 m ».
 - Aucun avis, chiffre ou label inventé présenté comme réel : le marquer « exemple ».
-- Photos : la Médiathèque VALAIS (Drive « Agence ») et son Index font foi. Une photo sert une seule fois par page. Pour les fichiers `PX-<id>`, télécharger depuis `https://images.pexels.com/photos/<id>/pexels-photo-<id>.jpeg?auto=compress&w=1600` plutôt que de passer le fichier par le Drive.
+- Photos : choisir dans `references/mediatheque.csv` (291 fichiers, colonnes Domaine, Sous-thème, Lieu, Sujet, Licence), puis `node scripts/photos.mjs maquettes/<code>/img <fichier> …`. Le script écrit aussi `credits.md`. Une photo sert une seule fois par page. Les vidéos se récupèrent depuis le Drive « Agence ».
 - Jamais d'image de valais.ch, ni du dossier `99_References-internes_NE-PAS-PUBLIER`.
-- Chaque version d'une maquette garde son fichier (`v1.html`, `v2.html`…) et une ligne dans `maquettes/<code>/journal.md` : la demande, ce qui a changé, la note.
-- Toute dérive (police, couleur, durée) est reportée dans le DESIGN.md du secteur, ou annulée.
+- Chaque version d'un site garde son fichier (`v1.html`, `v2.html`…) et une ligne dans `maquettes/<code>/journal.md`.
+- Une session cloud est effacée après inactivité : commiter et pousser à la fin de chaque essai.

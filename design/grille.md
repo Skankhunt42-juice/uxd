@@ -12,7 +12,7 @@ Un seul bloquant plafonne la note à **5/10**, quoi que vaille le reste.
 | La page déplace le scroll de l'utilisateur | `npm run verifier` |
 | Plus de 2 sections épinglées ou plus de 3 écrans de scroll captif | `npm run verifier` |
 | Plus d'un effet signature | Lecture de la page et des captures |
-| Couleur, police ou rayon hors du DESIGN.md du secteur | Lecture du CSS |
+| Couleur, police ou rayon hors des tokens de la fiche DA | Lecture du CSS |
 | Contenu inventé présenté comme réel (avis, chiffres, labels) | Lecture du texte |
 | Location : réserver prend plus de 3 écrans sur mobile | Captures mobile |
 

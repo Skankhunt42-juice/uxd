@@ -1,0 +1,45 @@
+---
+name: generer-site
+description: Génère un site complet à partir d'un brief minimal (secteur + lieu, éventuellement une contrainte) en enchaînant seuls les agents directeur-artistique, integrateur, verificateur et critique, jusqu'à 8/10 ou 3 tours. À utiliser quand on demande de générer, créer ou tester un site, par exemple « /generer-site hôtel Ovronnaz ».
+argument-hint: <secteur> <lieu> [contrainte libre]
+---
+
+# Générer un site sans direction donnée
+
+Brief reçu : `$ARGUMENTS`. S'il manque le secteur ou le lieu, choisis-les toi-même dans le Valais et dis-le. Ne pose aucune question : l'expérience consiste à voir ce que la chaîne produit seule.
+
+Tiens la personne au courant en une ligne simple à chaque étape : ce qui commence, ce qui est fini, la note obtenue.
+
+## 0. Préparer
+
+1. Si `node_modules` manque : `npm install`.
+2. Choisis un code court : secteur en 3 lettres + lieu + numéro d'essai, par exemple `HOT-ovronnaz-01`. Crée `maquettes/<code>/` et écris `brief.md` avec le brief tel que reçu, et la date.
+
+## 1. Direction (agent `directeur-artistique`)
+
+Lance l'agent avec : le code, le brief, et la consigne d'écrire `directions.md` puis `fiche-da.md`. Vérifie à son retour que la fiche DA contient une idée en une phrase, un seul effet signature et une liste fermée de tokens. Sinon, relance-le une fois avec ce qui manque.
+
+## 2. Boucle de production (3 tours au plus)
+
+Pour n = 1, 2, 3 :
+
+1. **`integrateur`** : écrire `v<n>.html` à partir de la fiche DA. À partir du tour 2, lui donner aussi `critique-v<n-1>.md`.
+2. **`verificateur`** : vérifier `v<n>.html`. Tant qu'il reste des bloquants, renvoyer à l'intégrateur (2 allers-retours au plus dans un même tour).
+3. **`critique`** : écrire `critique-v<n>.md` avec une note sur 10.
+4. Si la note atteint 8/10, sortir de la boucle. Si le critique dit que le problème vient de la direction, sortir aussi : on ne corrige pas une mauvaise idée par du code.
+
+Les agents ne se parlent pas entre eux : c'est toi qui passes les fichiers de l'un à l'autre. Ne fais jamais toi-même le travail d'un agent.
+
+## 3. Consigner l'essai
+
+Ajoute une ligne à `essais.md`, à la racine :
+
+| Date | Code | Brief | Direction retenue (idée en une phrase) | Notes par tour | Ce qui a coincé | Leçon pour la suite |
+
+« Ce qui a coincé » et « Leçon » sont les colonnes les plus importantes : une phrase concrète chacune, tirée des critiques et des rapports.
+
+## 4. Livrer
+
+1. Commite `maquettes/<code>/` et `essais.md`, puis pousse sur la branche de travail.
+2. Si un outil de publication d'artifact est disponible, publie la dernière version avec ses photos et donne le lien.
+3. Réponds en 6 lignes au plus : l'idée retenue et pourquoi, la note finale, l'évolution des notes, ce qui a coincé, le lien ou le chemin du fichier, et une suggestion pour le prochain essai.
