@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recette · Galerie qui s'ouvre en fiche</title>
+<style>
+/* TOKENS : à remplacer par ceux de la fiche DA */
+:root{--fond:#efece6;--encre:#1b1a18;--accent:#8a5a2b;--titre:Georgia,"Times New Roman",serif;--texte:system-ui,-apple-system,"Segoe UI",sans-serif;--rayon:0;--courbe:cubic-bezier(.65,0,.35,1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.55 var(--texte);overflow-x:clip}
+h1,h2{font:400 clamp(32px,4.5vw,56px)/1.05 var(--titre);margin:0 0 .4em}
+main{max-width:1200px;margin:auto;padding:12vh 6vw}
+.intro{max-width:60ch}
+.bouton{min-height:44px;padding:0 22px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.bouton:focus-visible,.gf__vignette:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+footer{padding:4vh 6vw;font-size:13px;opacity:.7}
+
+/* RECETTE : début */
+html.fiche-ouverte{overflow:hidden}
+/* Galerie éparpillée : chaque vignette a sa largeur (--l) et son décalage (--decal). Rien n'y bouge au scroll. */
+.gf__galerie{display:flex;flex-direction:column;gap:12vh;margin:10vh 0 16vh}
+.gf__vignette{display:block;width:var(--l,22vw);margin-inline-start:calc(50% - var(--l,22vw) / 2 + var(--decal,0vw));padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.gf__vignette img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--rayon)}
+.gf__vignette span{display:block;margin-top:10px;font-size:14px;letter-spacing:.04em}
+@media (max-width:700px){
+  .gf__galerie{gap:8vh}
+  .gf__vignette{width:68%;margin-inline-start:0}
+  .gf__vignette:nth-child(even){margin-inline-start:auto}
+}
+/* La fiche : photo en colonne à gauche (4:5, toute la hauteur), texte à droite. Sur mobile : photo en haut. */
+.gf{position:fixed;inset:0;z-index:20;visibility:hidden}
+.gf.est-ouverte{visibility:visible}
+.gf__voile{position:absolute;inset:0;background:var(--fond);opacity:0}
+.gf__cadre{position:absolute;top:0;left:0;height:100%;width:min(80vh,50vw);overflow:hidden;transform-origin:0 0}
+.gf__cadre img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:0 0}
+.gf__texte{position:absolute;top:0;bottom:0;left:calc(min(80vh,50vw) + 6vw);right:6vw;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:8vh 0;overflow-y:auto}
+.gf__ligne{opacity:0}
+.gf__retour{align-self:flex-start;margin-bottom:6vh}
+.gf__texte p{max-width:46ch;margin:0 0 1em}
+.gf__infos{font-size:14px;letter-spacing:.04em;opacity:.75}
+@media (max-width:700px){
+  .gf__cadre{width:100%;height:52vh}
+  .gf__texte{top:52vh;left:6vw;justify-content:flex-start;padding:20px 0 32px}
+  .gf__retour{position:fixed;top:16px;right:4vw;margin:0;background:var(--fond)}
+}
+/* RECETTE : fin */
+</style>
+</head>
+<body>
+<main id="contenu">
+  <h1>Galerie qui s'ouvre en fiche</h1>
+  <p class="intro">Cliquez sur une photo : elle quitte la galerie pour se poser en colonne à gauche de l'écran, la galerie s'efface et la fiche du lieu apparaît ligne par ligne, le tout en 0,45 s. « Retour » ou Échap la remettent à sa place. Le scroll n'est jamais déplacé.</p>
+  <!-- RECETTE : début -->
+  <div class="gf__galerie">
+    <button class="gf__vignette" type="button" style="--l:22vw;--decal:-22vw" data-titre="Le chalet" data-texte="Mélèze et pierre, à la lisière de la forêt. Trois étages tournés vers le sud. Exemple." data-infos="8 personnes · 4 chambres · exemple"><img src="img/LOC-01_alpes_facade-chalet-bois-neige_PX-19515313.jpg" alt="Façade de chalet en bois sous la neige"><span>Le chalet</span></button>
+    <button class="gf__vignette" type="button" style="--l:16vw;--decal:16vw" data-titre="Le salon" data-texte="Un canapé profond face aux baies, la vallée en contrebas. Exemple." data-infos="Rez-de-chaussée · exemple"><img src="img/LOC-02_ambiance_salon-canape-baies_PX-6632705.jpg" alt="Salon avec canapé devant de grandes baies vitrées"><span>Le salon</span></button>
+    <button class="gf__vignette" type="button" style="--l:24vw;--decal:-6vw" data-titre="Le poêle" data-texte="Du bois sec pour toute la saison, rentré avant la première neige. Exemple." data-infos="Bois fourni · exemple"><img src="img/LOC-02_ambiance_poele-a-bois_PX-29887389.jpg" alt="Poêle à bois allumé"><span>Le poêle</span></button>
+    <button class="gf__vignette" type="button" style="--l:18vw;--decal:22vw" data-titre="La chambre" data-texte="Sous la charpente, une fenêtre entière sur les sommets. Exemple." data-infos="Lit double · exemple"><img src="img/LOC-03_ambiance_chambre-a-frame-vue_PX-19737838.jpg" alt="Chambre sous une charpente en A avec vue sur la montagne"><span>La chambre</span></button>
+    <button class="gf__vignette" type="button" style="--l:20vw;--decal:-18vw" data-titre="Le bain" data-texte="Une baignoire contre le mur de pierre, l'eau chaude à toute heure. Exemple." data-infos="Salle de bain privée · exemple"><img src="img/LOC-03_ambiance_baignoire-mur-pierre_PX-15699887.jpg" alt="Baignoire devant un mur en pierre"><span>Le bain</span></button>
+    <button class="gf__vignette" type="button" style="--l:22vw;--decal:10vw" data-titre="Le bain nordique" data-texte="Dehors, sous les sapins, à 38 degrés quand il neige. Exemple." data-infos="Terrasse · exemple"><img src="img/LOC-04_ambiance_bain-nordique-sapins-neige_PX-9290988.jpg" alt="Bain nordique en bois entre des sapins enneigés"><span>Le bain nordique</span></button>
+  </div>
+  <!-- RECETTE : fin -->
+</main>
+
+<!-- RECETTE : début -->
+<div class="gf" role="dialog" aria-modal="true" aria-labelledby="gf-titre">
+  <div class="gf__voile"></div>
+  <div class="gf__cadre"><img alt=""></div>
+  <div class="gf__texte">
+    <button class="bouton gf__retour gf__ligne" type="button">Retour</button>
+    <h2 class="gf__ligne" id="gf-titre"></h2>
+    <p class="gf__ligne gf__desc"></p>
+    <p class="gf__ligne gf__infos"></p>
+  </div>
+</div>
+<!-- RECETTE : fin -->
+
+<footer>Photos : voir img/credits.md (Pexels). Démo de la bibliothèque motion UX.D, contenu d'exemple.</footer>
+
+<script>
+/* RECETTE : début */
+{
+  const DUREE = 450;          // durée totale, photo comprise (micro-interaction : 450 ms au plus)
+  const LIGNE_DEBUT = 120;    // les lignes de la fiche commencent à apparaître à 120 ms
+  const LIGNE_DECALAGE = 30;  // puis l'une après l'autre
+  const LIGNE_DUREE = 240;
+  const vue = document.querySelector('.gf');
+  const voile = vue.querySelector('.gf__voile');
+  const cadre = vue.querySelector('.gf__cadre');
+  const grande = cadre.querySelector('img');
+  const lignes = [...vue.querySelectorAll('.gf__ligne')];
+  const retour = vue.querySelector('.gf__retour');
+  const contenu = document.getElementById('contenu');
+  const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let vignette = null, depart = null, enCours = false;
+
+  const entre = (a, b, p) => a + (b - a) * p;
+  const borne = v => Math.min(1, Math.max(0, v));
+  const enSortie = t => 1 - Math.pow(1 - t, 3);
+  const auMilieu = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+  // t en ms, de 0 (photo dans la galerie) à DUREE (fiche ouverte).
+  // Le cadre est étiré de la vignette jusqu'à la colonne, l'image est contre-étirée : jamais déformée.
+  function placer(t) {
+    const p = auMilieu(borne(t / DUREE));
+    const W = cadre.offsetWidth, H = cadre.offsetHeight, X = cadre.offsetLeft, Y = cadre.offsetTop;
+    const sx = entre(depart.width / W, 1, p), sy = entre(depart.height / H, 1, p);
+    const x = entre(depart.left - X, 0, p), y = entre(depart.top - Y, 0, p);
+    const m = Math.max(sx, sy);
+    cadre.style.transform = `translate(${x}px,${y}px) scale(${sx},${sy})`;
+    grande.style.transform = `translate(${(W * sx - W * m) / 2 / sx}px,${(H * sy - H * m) / 2 / sy}px) scale(${m / sx},${m / sy})`;
+    voile.style.opacity = borne(t / 250);
+    lignes.forEach((l, i) => {
+      const k = enSortie(borne((t - LIGNE_DEBUT - i * LIGNE_DECALAGE) / LIGNE_DUREE));
+      l.style.opacity = k;
+      l.style.transform = `translateY(${(1 - k) * 14}px)`;
+    });
+  }
+
+  // Ouvrir : le temps avance ; fermer : il recule (courbe symétrique, le retour est le même chemin).
+  function animer(ouvre, fini) {
+    if (reduit) { placer(ouvre ? DUREE : 0); return fini(); }
+    const t0 = performance.now();
+    const pas = now => {
+      const e = Math.min(DUREE, now - t0);
+      placer(ouvre ? e : DUREE - e);
+      e < DUREE ? requestAnimationFrame(pas) : fini();
+    };
+    requestAnimationFrame(pas);
+  }
+
+  function ouvrir(v) {
+    if (enCours || vignette) return;
+    enCours = true; vignette = v;
+    const img = v.querySelector('img');
+    depart = img.getBoundingClientRect();
+    grande.src = img.currentSrc || img.src;
+    vue.querySelector('h2').textContent = v.dataset.titre;
+    vue.querySelector('.gf__desc').textContent = v.dataset.texte;
+    vue.querySelector('.gf__infos').textContent = v.dataset.infos || '';
+    document.documentElement.classList.add('fiche-ouverte');
+    vue.classList.add('est-ouverte');
+    placer(0);
+    img.style.opacity = 0;
+    contenu.inert = true;
+    animer(true, () => { enCours = false; retour.focus({ preventScroll: true }); });
+  }
+
+  function fermer() {
+    if (enCours || !vignette) return;
+    enCours = true;
+    const img = vignette.querySelector('img');
+    depart = img.getBoundingClientRect();
+    animer(false, () => {
+      vue.classList.remove('est-ouverte');
+      img.style.opacity = '';
+      document.documentElement.classList.remove('fiche-ouverte');
+      contenu.inert = false;
+      vignette.focus({ preventScroll: true });
+      vignette = null; enCours = false;
+    });
+  }
+
+  document.querySelectorAll('.gf__vignette').forEach(v => v.addEventListener('click', () => ouvrir(v)));
+  retour.addEventListener('click', fermer);
+  addEventListener('keydown', e => { if (e.key === 'Escape') fermer(); });
+}
+/* RECETTE : fin */
+</script>
+</body>
+</html>

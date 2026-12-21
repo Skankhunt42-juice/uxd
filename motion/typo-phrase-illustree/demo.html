@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recette · Phrase illustrée : des vignettes s'ouvrent entre les mots</title>
+<style>
+/* TOKENS : à remplacer par ceux de la fiche DA */
+:root{--fond:#f3efe7;--encre:#221d1a;--accent:#7a2e2a;--titre:Georgia,"Times New Roman",serif;--texte:system-ui,-apple-system,"Segoe UI",sans-serif;--rayon-vignette:.12em}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.55 var(--texte);overflow-x:clip}
+h1,h2{font:400 clamp(34px,5vw,60px)/1.05 var(--titre);margin:0 0 .4em}
+.bloc{min-height:80vh;display:grid;place-content:center;padding:10vh 6vw;max-width:66ch;margin:auto}
+.scene{padding:24vh 6vw}
+footer{padding:4vh 6vw;font-size:13px;opacity:.7}
+
+/* RECETTE : début */
+/* La phrase est alignée à gauche : le calcul décale les mots vers la gauche */
+.pi{position:relative;margin:0;max-width:26ch;text-align:left;font:400 clamp(34px,6.4vw,96px)/1.12 var(--titre)}
+.pi__mot{display:inline-block}
+/* La vignette reste collée au mot qui la suit : elle ne finit jamais une ligne */
+.pi__lie{white-space:nowrap}
+/* La vignette garde sa place finale dans la mise en page ; seul transform la ferme et l'ouvre */
+.pi__vignette{display:inline-block;height:.78em;aspect-ratio:var(--format,16/10);vertical-align:-.06em;border-radius:var(--rayon-vignette);overflow:hidden;transform-origin:0 50%}
+.pi__vignette img{display:block;width:100%;height:100%;object-fit:cover}
+/* Mouvement réduit et sans JavaScript : les vignettes sont ouvertes, rien ne bouge */
+/* RECETTE : fin */
+</style>
+</head>
+<body>
+<section class="bloc">
+  <h1>Phrase illustrée</h1>
+  <p>Des vignettes sont glissées entre les mots d'une phrase. Elles sont fermées au départ, et les mots se touchent. Quand la phrase traverse l'écran, elles s'ouvrent l'une après l'autre et poussent les mots pour se faire une place. Rien n'est épinglé. Faites défiler.</p>
+</section>
+
+<section class="scene">
+<!-- RECETTE : début -->
+<p class="pi" data-pas="0.18">Le vin naît sur les <span class="pi__vignette" aria-hidden="true"><img src="img/VIT-01_suisse_vignoble-alpes-suisses_PX-38079646.jpg" alt=""></span> coteaux, mûrit en <span class="pi__vignette" aria-hidden="true" style="--format:4/5"><img src="img/VIT-02_ambiance_grappe-lumiere-doree_PX-34491610.jpg" alt=""></span> grappes, attend à la <span class="pi__vignette" aria-hidden="true"><img src="img/VIT-03_ambiance_cave-pierre-barriques_PX-19772194.jpg" alt=""></span> cave et se partage <span class="pi__vignette" aria-hidden="true"><img src="img/VIT-04_ambiance_trinquer-vin-blanc_PX-10045952.jpg" alt=""></span> entre amis.</p>
+<!-- RECETTE : fin -->
+</section>
+
+<section class="bloc">
+  <h2>La page reprend</h2>
+  <p>Remontez : les vignettes se referment au même rythme. Les mots ne bougent que vers la gauche, sur leur ligne : aucune ligne ne saute.</p>
+</section>
+<footer>Photos : voir img/credits.md (Pexels). Démo de la bibliothèque motion UX.D, contenu d'exemple.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+/* RECETTE : début */
+{
+  const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduit && window.gsap && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+    const doux = gsap.parseEase('sine.inOut');
+
+    document.querySelectorAll('.pi').forEach(phrase => {
+      // 1. Chaque mot dans son span (les vignettes restent telles quelles)
+      [...phrase.childNodes].forEach(n => {
+        if (n.nodeType !== 3 || !n.textContent.trim()) return;
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(t => {
+          if (!t) return;
+          if (/^\s+$/.test(t)) { frag.append(t); return; }
+          const s = document.createElement('span'); s.className = 'pi__mot'; s.textContent = t; frag.append(s);
+        });
+        n.replaceWith(frag);
+      });
+      // La vignette et le mot qui la suit restent sur la même ligne
+      phrase.querySelectorAll('.pi__vignette').forEach(v => {
+        const mot = v.nextElementSibling;
+        if (!mot) return;
+        const lie = document.createElement('span'); lie.className = 'pi__lie';
+        v.before(lie);
+        while (lie.nextSibling && lie.lastChild !== mot) lie.append(lie.nextSibling);
+      });
+      const items = [...phrase.querySelectorAll('.pi__mot, .pi__vignette')];
+      const vignettes = items.filter(el => el.classList.contains('pi__vignette'));
+      const pas = +phrase.dataset.pas || 0;        // décalage entre deux vignettes (part du trajet)
+      const longueur = Math.max(.2, 1 - pas * (vignettes.length - 1));
+
+      // 2. Mesure de la mise en page finale (offsetLeft ignore les transform)
+      let plan = [];
+      const mesurer = () => {
+        const centre = el => el.offsetTop + el.offsetHeight / 2;
+        let ligne = -1, bas = -Infinity;
+        plan = items.map(el => {
+          if (centre(el) > bas) { ligne++; bas = el.offsetTop + el.offsetHeight; }
+          return { el, ligne, gauche: el.offsetLeft, vignette: el.classList.contains('pi__vignette'), place: 0 };
+        });
+        // La place d'une vignette : de son bord gauche au mot suivant sur la même ligne
+        plan.forEach((p, i) => {
+          const suivant = plan[i + 1];
+          if (p.vignette) p.place = suivant && suivant.ligne === p.ligne ? suivant.gauche - p.gauche : 0;
+        });
+      };
+
+      // 3. Chaque mot recule de la place des vignettes encore fermées avant lui, sur sa ligne
+      const poser = avance => {
+        let ligne = -1, retrait = 0, k = 0;
+        plan.forEach(p => {
+          if (p.ligne !== ligne) { ligne = p.ligne; retrait = 0; }
+          if (p.vignette) {
+            const o = doux(gsap.utils.clamp(0, 1, (avance - pas * k++) / longueur));
+            gsap.set(p.el, { x: -retrait, scale: o });
+            retrait += p.place * (1 - o);
+          } else {
+            gsap.set(p.el, { x: -retrait });
+          }
+        });
+      };
+
+      ScrollTrigger.create({
+        trigger: phrase, start: 'top 85%', end: 'bottom 35%',
+        onRefresh: self => { mesurer(); poser(self.progress); },
+        onUpdate: self => poser(self.progress)
+      });
+    });
+  }
+}
+/* RECETTE : fin */
+</script>
+</body>
+</html>
