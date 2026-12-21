@@ -19,13 +19,13 @@ Chaque `demo.html` suit le même plan :
 
 | Recette | Statut | Famille | Coût dans le budget | Ce que ça fait | Dépend de |
 |---|---|---|---|---|---|
-| [`signature-video-scroll`](signature-video-scroll/demo.html) | à valider | Signature | 1 épinglage, 2,5 écrans captifs (réglable) | Une vidéo avance image par image au scroll, le texte change à chaque étape (le verre se remplit) | GSAP + ScrollTrigger |
-| [`signature-image-qui-s-ouvre`](signature-image-qui-s-ouvre/demo.html) | à valider | Signature | 1 épinglage, 1,5 écran captif | Une petite image glissée dans le titre grandit jusqu'à remplir l'écran, les mots s'écartent | GSAP + ScrollTrigger |
-| [`apparition-fondu-montant`](apparition-fondu-montant/demo.html) | à valider | Apparition | La recette d'apparition de la page | Chaque bloc monte de 24 px en apparaissant, une fois | Rien (CSS + IntersectionObserver) |
-| [`apparition-lignes-masquees`](apparition-lignes-masquees/demo.html) | à valider | Apparition | La recette d'apparition de la page (au choix avec la précédente) | Les lignes d'un titre sortent d'un masque, l'une après l'autre | Rien |
-| [`menu-jeu`](menu-jeu/demo.html) | à valider | UX · navigation | 1 micro-interaction | Menu plein écran façon jeu vidéo : entrée sélectionnée éclairée, barre qui la suit, aperçu photo qui change, flèches du clavier | Rien |
-| [`micro-panneau-lateral`](micro-panneau-lateral/demo.html) | à valider | UX · réservation | 1 micro-interaction | Panneau qui glisse depuis la droite (0,45 s), page inactive derrière, Échap ferme | Rien |
-| [`micro-carte-plein-ecran`](micro-carte-plein-ecran/demo.html) | à valider | UX · galerie | 1 micro-interaction | La photo d'une carte grandit jusqu'au plein écran sans se déformer (transform seul), et revient | Rien |
+| [`signature-video-scroll`](signature-video-scroll/demo.html) | validée | Signature | 1 épinglage, 2,5 écrans captifs (réglable) | Une vidéo avance image par image au scroll, le texte change à chaque étape (le verre se remplit) | GSAP + ScrollTrigger |
+| [`signature-image-qui-s-ouvre`](signature-image-qui-s-ouvre/demo.html) | validée | Signature | 1 épinglage, 1,5 écran captif | Une petite image glissée dans le titre grandit jusqu'à remplir l'écran, les mots s'écartent | GSAP + ScrollTrigger |
+| [`apparition-fondu-montant`](apparition-fondu-montant/demo.html) | validée | Apparition | La recette d'apparition de la page | Chaque bloc monte de 24 px en apparaissant, une fois | Rien (CSS + IntersectionObserver) |
+| [`apparition-lignes-masquees`](apparition-lignes-masquees/demo.html) | validée | Apparition | La recette d'apparition de la page (au choix avec la précédente) | Les lignes d'un titre sortent d'un masque, l'une après l'autre | Rien |
+| [`menu-jeu`](menu-jeu/demo.html) | validée | UX · navigation | 1 micro-interaction | Menu plein écran façon jeu vidéo : entrée sélectionnée éclairée, barre qui la suit, aperçu photo qui change, flèches du clavier | Rien |
+| [`micro-panneau-lateral`](micro-panneau-lateral/demo.html) | validée | UX · réservation | 1 micro-interaction | Panneau qui glisse depuis la droite (0,45 s), page inactive derrière, Échap ferme | Rien |
+| [`micro-carte-plein-ecran`](micro-carte-plein-ecran/demo.html) | validée | UX · galerie | 1 micro-interaction | La photo d'une carte grandit jusqu'au plein écran sans se déformer (transform seul), et revient | Rien |
 | [`ux-choix-chambre`](ux-choix-chambre/demo.html) | validée | UX · réservation | 1 micro-interaction | Choix de chambre façon garage de jeu : gros aperçu, caractéristiques en jauges, rangée de chambres en bas, états disponible / complet, flèches du clavier | Rien |
 
 Toutes passent `npm run verifier` sans bloquant (ordinateur, mobile, mouvement réduit). Les quatre recettes UX passent aussi `node scripts/interactions.mjs` (clics, flèches, Échap, focus).
