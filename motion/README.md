@@ -26,7 +26,7 @@ Chaque `demo.html` suit le même plan :
 | [`menu-jeu`](menu-jeu/demo.html) | à valider | UX · navigation | 1 micro-interaction | Menu plein écran façon jeu vidéo : entrée sélectionnée éclairée, barre qui la suit, aperçu photo qui change, flèches du clavier | Rien |
 | [`micro-panneau-lateral`](micro-panneau-lateral/demo.html) | à valider | UX · réservation | 1 micro-interaction | Panneau qui glisse depuis la droite (0,45 s), page inactive derrière, Échap ferme | Rien |
 | [`micro-carte-plein-ecran`](micro-carte-plein-ecran/demo.html) | à valider | UX · galerie | 1 micro-interaction | La photo d'une carte grandit jusqu'au plein écran sans se déformer (transform seul), et revient | Rien |
-| [`ux-choix-chambre`](ux-choix-chambre/demo.html) | à valider | UX · réservation | 1 micro-interaction | Choix de chambre façon garage de jeu : gros aperçu, caractéristiques en jauges, rangée de chambres en bas, états disponible / complet, flèches du clavier | Rien |
+| [`ux-choix-chambre`](ux-choix-chambre/demo.html) | validée | UX · réservation | 1 micro-interaction | Choix de chambre façon garage de jeu : gros aperçu, caractéristiques en jauges, rangée de chambres en bas, états disponible / complet, flèches du clavier | Rien |
 
 Toutes passent `npm run verifier` sans bloquant (ordinateur, mobile, mouvement réduit). Les quatre recettes UX passent aussi `node scripts/interactions.mjs` (clics, flèches, Échap, focus).
 
