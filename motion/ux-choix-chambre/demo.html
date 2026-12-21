@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recette · Choix de chambre façon garage de jeu</title>
+<style>
+/* TOKENS : à remplacer par ceux de la fiche DA */
+:root{--fond:#f3efe8;--encre:#191a17;--accent:#b5652b;--titre:Georgia,"Times New Roman",serif;--texte:system-ui,-apple-system,"Segoe UI",sans-serif;--courbe:cubic-bezier(.22,1,.36,1);--duree:.35s;--rayon:0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.55 var(--texte);overflow-x:clip}
+h1,h2{font:400 clamp(32px,4.5vw,56px)/1.05 var(--titre);margin:0 0 .4em}
+main > section{padding:10vh 6vw;max-width:70ch}
+.bouton{min-height:44px;padding:0 22px;border:1px solid currentColor;border-radius:var(--rayon);background:transparent;color:inherit;font:inherit;cursor:pointer}
+.bouton--plein{background:var(--accent);border-color:var(--accent);color:var(--fond)}
+.bouton:focus-visible,.cc__onglet:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+footer{padding:4vh 6vw;font-size:13px;opacity:.7}
+
+/* RECETTE : début */
+/* Le garage : un gros aperçu, les caractéristiques à côté, la rangée de chambres en bas */
+.cc{display:grid;grid-template-rows:auto 1fr auto;gap:20px;min-height:100svh;padding:24px 4vw 28px}
+.cc__haut{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px}
+.cc__haut h2{margin:0;font-size:clamp(28px,3vw,40px)}
+.cc__sejour{margin:0;font-size:14px;opacity:.7}
+
+/* Les fiches : toutes dans la même case, une seule visible */
+.cc__scene{display:grid}
+.cc__fiche{grid-area:1/1;display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(20px,3vw,48px);align-items:center;
+  opacity:0;visibility:hidden;transition:opacity var(--duree) var(--courbe),visibility 0s linear var(--duree)}
+.cc__fiche.est-active{opacity:1;visibility:visible;transition-delay:0s}
+.cc__photo{position:relative;height:100%;min-height:52vh;overflow:hidden;border-radius:var(--rayon)}
+.cc__photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform calc(var(--duree) * 2) var(--courbe)}
+.cc__fiche.est-active .cc__photo img{transform:none}
+.cc__etat{position:absolute;left:16px;top:16px;padding:4px 12px;background:var(--fond);color:var(--encre);font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+[data-etat="complet"] .cc__etat{background:var(--encre);color:var(--fond)}
+/* Les lignes de caractéristiques entrent l'une après l'autre (transform et opacity seulement) */
+.cc__infos > *{margin:0;opacity:0;transform:translateY(10px);transition:opacity var(--duree) var(--courbe),transform var(--duree) var(--courbe);transition-delay:calc(var(--i,0) * 25ms)}
+.cc__fiche.est-active .cc__infos > *{opacity:1;transform:none}
+.cc__infos h3{font:400 clamp(30px,3.4vw,48px)/1.05 var(--titre);margin-bottom:.5em}
+.cc__jauges{display:grid;gap:14px;margin-bottom:22px!important}
+.cc__jauge{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:14px}
+.cc__jauge b{font-weight:600}
+/* La jauge : une barre pleine réduite par scaleX à la valeur --v (0 à 1), jamais une largeur animée */
+.cc__jauge span{grid-column:1/-1;height:4px;background:color-mix(in srgb,var(--encre) 12%,transparent);overflow:hidden}
+.cc__jauge span::after{content:"";display:block;height:100%;background:var(--encre);transform-origin:left;transform:scaleX(0);transition:transform calc(var(--duree) * 1.3) var(--courbe) .1s}
+.cc__fiche.est-active .cc__jauge span::after{transform:scaleX(var(--v))}
+.cc__equipements{padding:0!important;list-style:none;font-size:15px;margin-bottom:22px!important}
+.cc__equipements li{padding:6px 0;border-top:1px solid color-mix(in srgb,var(--encre) 15%,transparent)}
+.cc__prix{font:400 28px/1.1 var(--titre);margin-bottom:16px!important}
+.cc__prix small{font:14px var(--texte);opacity:.7}
+[data-etat="complet"] .cc__prix{opacity:.45;text-decoration:line-through}
+.cc__message{min-height:1.5em;margin-top:10px!important;font-size:14px}
+
+/* La rangée : des plaques, pas de photos (une photo ne sert qu'une fois par page) */
+.cc__rangee{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr);gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:10px}
+.cc__rangee::-webkit-scrollbar{display:none}
+.cc__onglet{display:grid;gap:2px;min-height:64px;padding:10px 14px;border:1px solid color-mix(in srgb,var(--encre) 18%,transparent);border-radius:var(--rayon);background:transparent;color:inherit;font:14px/1.3 var(--texte);text-align:left;cursor:pointer;opacity:.55;transition:opacity .25s}
+.cc__onglet b{font:400 18px/1.2 var(--titre)}
+.cc__onglet:hover,.cc__onglet[aria-selected="true"]{opacity:1}
+.cc__onglet[aria-selected="true"]{border-color:var(--encre)}
+.cc__onglet[data-etat="complet"] small::before{content:"● ";color:var(--accent)}
+/* Le curseur : la barre qui suit la plaque choisie, comme dans un garage de jeu */
+.cc__curseur{position:absolute;left:0;bottom:0;width:var(--l,150px);height:3px;background:var(--accent);transition:transform .3s var(--courbe)}
+
+@media (max-width:800px){
+  .cc{min-height:0;grid-template-rows:auto auto auto}
+  /* Sur mobile, la rangée passe sous le titre : on voit l'aperçu changer en touchant une plaque */
+  .cc__rangee{grid-row:2;margin:0 -4vw;padding:0 4vw 10px;scroll-padding:0 4vw}
+  .cc__curseur{left:4vw}
+  .cc__scene{grid-row:3}
+  .cc__fiche{grid-template-columns:1fr;align-items:start}
+  .cc__photo{height:auto;min-height:0;aspect-ratio:4/3}
+}
+@media (prefers-reduced-motion:reduce){.cc *{transition-duration:0s!important;transition-delay:0s!important}}
+/* RECETTE : fin */
+</style>
+</head>
+<body>
+<main id="contenu">
+  <section>
+    <h1>Choix de chambre façon garage de jeu</h1>
+    <p>Comme dans le garage d'un jeu de course : un gros aperçu, les caractéristiques à côté, la rangée de chambres en bas. Cliquez ou touchez une plaque, ou utilisez les flèches ← → une fois sur la rangée. Les chambres complètes restent visibles, et proposent la suivante qui est libre.</p>
+  </section>
+
+<!-- RECETTE : début -->
+<section class="cc" id="chambres" aria-labelledby="cc-titre">
+  <div class="cc__haut">
+    <h2 id="cc-titre">Choisir sa chambre</h2>
+    <p class="cc__sejour">Du 14.12.2026 au 21.12.2026 · 2 adultes · prix et disponibilités : exemple</p>
+  </div>
+
+  <div class="cc__rangee" role="tablist" aria-label="Chambres">
+    <button class="cc__onglet" role="tab" id="cc-o1" aria-controls="cc-f1" aria-selected="true" data-etat="libre"><b>Mélèze</b><small>dès CHF 290.–</small></button>
+    <button class="cc__onglet" role="tab" id="cc-o2" aria-controls="cc-f2" aria-selected="false" tabindex="-1" data-etat="libre"><b>Arolle</b><small>dès CHF 340.–</small></button>
+    <button class="cc__onglet" role="tab" id="cc-o3" aria-controls="cc-f3" aria-selected="false" tabindex="-1" data-etat="complet"><b>Panorama</b><small>Complet</small></button>
+    <button class="cc__onglet" role="tab" id="cc-o4" aria-controls="cc-f4" aria-selected="false" tabindex="-1" data-etat="libre"><b>Grenier</b><small>dès CHF 260.–</small></button>
+    <button class="cc__onglet" role="tab" id="cc-o5" aria-controls="cc-f5" aria-selected="false" tabindex="-1" data-etat="complet"><b>Suite des bains</b><small>Complet</small></button>
+    <span class="cc__curseur" aria-hidden="true"></span>
+  </div>
+
+  <div class="cc__scene">
+    <article class="cc__fiche est-active" role="tabpanel" id="cc-f1" aria-labelledby="cc-o1" data-etat="libre">
+      <div class="cc__photo"><img src="img/LOC-03_ambiance_chambre-bois-fenetre_PX-30070551.jpg" alt="Chambre en bois, lit face à une grande fenêtre sur la forêt"><span class="cc__etat">Disponible</span></div>
+      <div class="cc__infos">
+        <h3 style="--i:0">Chambre Mélèze</h3>
+        <div class="cc__jauges" style="--i:1">
+          <p class="cc__jauge"><b>Surface</b>24 m²<span style="--v:.5"></span></p>
+          <p class="cc__jauge"><b>Couchages</b>2 personnes<span style="--v:.5"></span></p>
+        </div>
+        <ul class="cc__equipements" style="--i:2"><li>Douche à l'italienne</li><li>Balcon sur la forêt</li><li>Poêle à bois</li></ul>
+        <p class="cc__prix" style="--i:3">CHF 290.– <small>la nuit, dès</small></p>
+        <div style="--i:4"><button class="bouton bouton--plein cc__choisir" type="button">Choisir cette chambre</button><p class="cc__message" aria-live="polite"></p></div>
+      </div>
+    </article>
+
+    <article class="cc__fiche" role="tabpanel" id="cc-f2" aria-labelledby="cc-o2" data-etat="libre" inert>
+      <div class="cc__photo"><img src="img/LOC-03_ambiance_lit-tete-bois-claire_PX-19045888.jpg" alt="Lit à tête de bois clair, linge blanc" loading="lazy"><span class="cc__etat">Disponible</span></div>
+      <div class="cc__infos">
+        <h3 style="--i:0">Chambre Arolle</h3>
+        <div class="cc__jauges" style="--i:1">
+          <p class="cc__jauge"><b>Surface</b>28 m²<span style="--v:.58"></span></p>
+          <p class="cc__jauge"><b>Couchages</b>2 personnes<span style="--v:.5"></span></p>
+        </div>
+        <ul class="cc__equipements" style="--i:2"><li>Lit king size</li><li>Lambris d'arolle</li><li>Machine à café</li></ul>
+        <p class="cc__prix" style="--i:3">CHF 340.– <small>la nuit, dès</small></p>
+        <div style="--i:4"><button class="bouton bouton--plein cc__choisir" type="button">Choisir cette chambre</button><p class="cc__message" aria-live="polite"></p></div>
+      </div>
+    </article>
+
+    <article class="cc__fiche" role="tabpanel" id="cc-f3" aria-labelledby="cc-o3" data-etat="complet" inert>
+      <div class="cc__photo"><img src="img/LOC-03_ambiance_chambre-baie-vitree_PX-30835932.jpg" alt="Chambre avec baie vitrée sur les montagnes" loading="lazy"><span class="cc__etat">Complet</span></div>
+      <div class="cc__infos">
+        <h3 style="--i:0">Suite Panorama</h3>
+        <div class="cc__jauges" style="--i:1">
+          <p class="cc__jauge"><b>Surface</b>42 m²<span style="--v:.88"></span></p>
+          <p class="cc__jauge"><b>Couchages</b>4 personnes<span style="--v:1"></span></p>
+        </div>
+        <ul class="cc__equipements" style="--i:2"><li>Baie vitrée plein sud</li><li>Coin salon</li><li>Canapé-lit</li></ul>
+        <p class="cc__prix" style="--i:3">CHF 520.– <small>la nuit, dès</small></p>
+        <div style="--i:4"><button class="bouton cc__suivante" type="button">Voir la chambre libre suivante</button><p class="cc__message">Complet aux dates choisies.</p></div>
+      </div>
+    </article>
+
+    <article class="cc__fiche" role="tabpanel" id="cc-f4" aria-labelledby="cc-o4" data-etat="libre" inert>
+      <div class="cc__photo"><img src="img/LOC-03_ambiance_chambre-romantique-bois_PX-26729316.jpg" alt="Chambre sous les poutres, lit en bois et lumière douce" loading="lazy"><span class="cc__etat">Disponible</span></div>
+      <div class="cc__infos">
+        <h3 style="--i:0">Chambre Grenier</h3>
+        <div class="cc__jauges" style="--i:1">
+          <p class="cc__jauge"><b>Surface</b>22 m²<span style="--v:.46"></span></p>
+          <p class="cc__jauge"><b>Couchages</b>2 personnes<span style="--v:.5"></span></p>
+        </div>
+        <ul class="cc__equipements" style="--i:2"><li>Poutres apparentes</li><li>Plaids en laine</li><li>Bureau sous la lucarne</li></ul>
+        <p class="cc__prix" style="--i:3">CHF 260.– <small>la nuit, dès</small></p>
+        <div style="--i:4"><button class="bouton bouton--plein cc__choisir" type="button">Choisir cette chambre</button><p class="cc__message" aria-live="polite"></p></div>
+      </div>
+    </article>
+
+    <article class="cc__fiche" role="tabpanel" id="cc-f5" aria-labelledby="cc-o5" data-etat="complet" inert>
+      <div class="cc__photo"><img src="img/LOC-03_ambiance_baignoire-pierre-lambris_PX-2134224.jpg" alt="Baignoire ronde en pierre dans une pièce lambrissée" loading="lazy"><span class="cc__etat">Complet</span></div>
+      <div class="cc__infos">
+        <h3 style="--i:0">Suite des bains</h3>
+        <div class="cc__jauges" style="--i:1">
+          <p class="cc__jauge"><b>Surface</b>48 m²<span style="--v:1"></span></p>
+          <p class="cc__jauge"><b>Couchages</b>2 personnes<span style="--v:.5"></span></p>
+        </div>
+        <ul class="cc__equipements" style="--i:2"><li>Baignoire en pierre</li><li>Douche pluie</li><li>Peignoirs et chaussons</li></ul>
+        <p class="cc__prix" style="--i:3">CHF 1'120.– <small>la nuit, dès</small></p>
+        <div style="--i:4"><button class="bouton cc__suivante" type="button">Voir la chambre libre suivante</button><p class="cc__message">Complet aux dates choisies.</p></div>
+      </div>
+    </article>
+  </div>
+</section>
+<!-- RECETTE : fin -->
+
+  <section>
+    <h2>Après le choix</h2>
+    <p>Dans un site, « Choisir cette chambre » ouvre le panneau de réservation (recette <code>micro-panneau-lateral</code>). Ici, la démo l'indique seulement : aucune demande n'est envoyée.</p>
+  </section>
+</main>
+<footer>Photos : voir img/credits.md (Pexels). Démo de la bibliothèque motion UX.D : chambres, prix et disponibilités d'exemple.</footer>
+
+<script>
+/* RECETTE : début */
+{
+  const cc = document.getElementById('chambres');
+  const rangee = cc.querySelector('.cc__rangee');
+  const onglets = [...rangee.querySelectorAll('[role="tab"]')];
+  const fiches = onglets.map(o => document.getElementById(o.getAttribute('aria-controls')));
+  const curseur = rangee.querySelector('.cc__curseur');
+  const doux = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let actif = 0;
+
+  function placerCurseur() {
+    const o = onglets[actif];
+    curseur.style.setProperty('--l', o.offsetWidth + 'px');
+    curseur.style.transform = `translateX(${o.offsetLeft - onglets[0].offsetLeft}px)`;
+  }
+
+  // Si la plaque choisie dépasse de la rangée (mobile), on fait défiler la rangée seule, jamais la page
+  function montrerPlaque(o) {
+    const gauche = o.offsetLeft - parseFloat(getComputedStyle(rangee).scrollPaddingLeft || 0);
+    const droite = o.offsetLeft + o.offsetWidth - rangee.clientWidth + parseFloat(getComputedStyle(rangee).paddingRight || 0);
+    if (gauche < rangee.scrollLeft) rangee.scrollTo({ left: gauche, behavior: doux ? 'smooth' : 'auto' });
+    else if (droite > rangee.scrollLeft) rangee.scrollTo({ left: droite, behavior: doux ? 'smooth' : 'auto' });
+  }
+
+  function choisir(i, focus) {
+    actif = i;
+    onglets.forEach((o, j) => {
+      const oui = j === i;
+      o.setAttribute('aria-selected', String(oui));
+      o.tabIndex = oui ? 0 : -1;
+      fiches[j].classList.toggle('est-active', oui);
+      fiches[j].inert = !oui;
+    });
+    placerCurseur();
+    montrerPlaque(onglets[i]);
+    if (focus) onglets[i].focus({ preventScroll: true });
+  }
+
+  onglets.forEach((o, i) => o.addEventListener('click', () => choisir(i)));
+  rangee.addEventListener('keydown', e => {
+    const n = onglets.length;
+    const cible = { ArrowRight: actif + 1, ArrowLeft: actif - 1, Home: 0, End: n - 1 }[e.key];
+    if (cible === undefined) return;
+    e.preventDefault();
+    choisir((cible + n) % n, true);
+  });
+
+  // Chambre complète : on propose la suivante qui est libre, sans quitter l'écran
+  cc.querySelectorAll('.cc__suivante').forEach(b => b.addEventListener('click', () => {
+    const n = onglets.length;
+    for (let k = 1; k < n; k++) {
+      const j = (actif + k) % n;
+      if (onglets[j].dataset.etat !== 'complet') return choisir(j, true);
+    }
+  }));
+
+  // Maquette : on n'envoie rien, et on le dit
+  cc.querySelectorAll('.cc__choisir').forEach(b => b.addEventListener('click', () => {
+    const nom = b.closest('.cc__fiche').querySelector('h3').textContent;
+    b.nextElementSibling.textContent = `${nom} retenue. Démo : aucune réservation n'est faite.`;
+  }));
+
+  addEventListener('resize', placerCurseur);
+  choisir(0);
+}
+/* RECETTE : fin */
+</script>
+</body>
+</html>
