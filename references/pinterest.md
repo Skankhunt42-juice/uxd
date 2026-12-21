@@ -1,6 +1,6 @@
 # Épingles Pinterest à analyser
 
-Collez ici les épingles dont l'effet vous plaît : **un lien par ligne**, avec un mot facultatif après un tiret (ce qui plaît, l'écran visé). Un lien de tableau entier marche aussi.
+Collez ici les épingles dont l'effet vous plaît : **un lien par ligne** (les liens courts `pin.it` marchent aussi : l'agent les remplace par l'adresse complète), avec un mot facultatif après un tiret (ce qui plaît, l'écran visé). Un lien de tableau entier marche aussi.
 
 Le dépôt est public : des liens seulement, jamais d'image ni de vidéo d'épingle.
 
@@ -13,16 +13,15 @@ Ensuite, le chantier « Analyser les épingles » (voir `chantiers.md`) les trai
 - https://fr.pinterest.com/pin/374009944056291329/ - rangée de cartes avec états (sélectionnée, verrouillée)
 - https://fr.pinterest.com/pin/1049549888181144789/ - carrousel avec carte au centre
 - https://fr.pinterest.com/pin/872924340304444137/ - menu principal arcade avec barre d'aide
-- [https://pin.it/4nAkImbYq](https://fr.pinterest.com/pin/656751558213956020/)
-- [https://pin.it/2kxpJ413S](https://fr.pinterest.com/pin/656751558213956049/)
+- https://fr.pinterest.com/pin/656751558213956020/
+- https://fr.pinterest.com/pin/656751558213956049/
 - https://fr.pinterest.com/pin/656751558213835248/
-- https://pin.it/3LVseZAzV
-- https://pin.it/4zhw1ijaE
+- https://fr.pinterest.com/pin/656751558213835288/
+- https://fr.pinterest.com/pin/656751558213956042/
 - https://fr.pinterest.com/pin/656751558213956035/
-- https://pin.it/2VenmPppw
-- https://pin.it/5eDiskuZc
-- https://pin.it/18e1Gfv6W
-- https://pin.it/18e1Gfv6W
+- https://fr.pinterest.com/pin/656751558213835287/
+- https://fr.pinterest.com/pin/656751558213835051/
+- https://fr.pinterest.com/pin/656751558213835070/
 
 ## Analysées
 
