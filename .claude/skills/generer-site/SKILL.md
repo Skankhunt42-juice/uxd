@@ -1,19 +1,22 @@
 ---
 name: generer-site
-description: Génère un site complet à partir d'un brief minimal (secteur + lieu, éventuellement une contrainte) en enchaînant seuls les agents directeur-artistique, integrateur, verificateur et critique, jusqu'à 8/10 ou 3 tours. À utiliser quand on demande de générer, créer ou tester un site, par exemple « /generer-site hôtel Ovronnaz ».
-argument-hint: <secteur> <lieu> [contrainte libre]
+description: Génère un site complet à partir d'un brief minimal (secteur + lieu, éventuellement une contrainte) ou d'un document de direction (briefs/<nom>.md), en enchaînant seuls les agents directeur-artistique, integrateur, verificateur et critique, jusqu'à 8/10 ou 3 tours. À utiliser quand on demande de générer, créer ou tester un site, par exemple « /generer-site hôtel Ovronnaz ».
+argument-hint: <secteur> <lieu> [contrainte] | briefs/<nom>.md
 ---
 
 # Générer un site sans direction donnée
 
-Brief reçu : `$ARGUMENTS`. S'il manque le secteur ou le lieu, choisis-les toi-même dans le Valais et dis-le. Ne pose aucune question : l'expérience consiste à voir ce que la chaîne produit seule.
+Brief reçu : `$ARGUMENTS`.
+
+- Si c'est le chemin d'un fichier `briefs/<nom>.md` : c'est un document de direction. Lis-le, et transmets-le tel quel au directeur artistique avec sa section « Liberté laissée à l'agent ».
+- Sinon, c'est un brief libre. S'il manque le secteur ou le lieu, choisis-les toi-même dans le Valais et dis-le. Ne pose aucune question : l'expérience consiste à voir ce que la chaîne produit seule.
 
 Tiens la personne au courant en une ligne simple à chaque étape : ce qui commence, ce qui est fini, la note obtenue.
 
 ## 0. Préparer
 
 1. Si `node_modules` manque : `npm install`.
-2. Choisis un code court : secteur en 3 lettres + lieu + numéro d'essai, par exemple `HOT-ovronnaz-01`. Crée `maquettes/<code>/` et écris `brief.md` avec le brief tel que reçu, et la date.
+2. Choisis un code court : secteur en 3 lettres + lieu + numéro d'essai, par exemple `HOT-ovronnaz-01`. Crée `maquettes/<code>/` et écris `brief.md` avec le brief tel que reçu (ou le chemin du document de direction), et la date.
 
 ## 1. Direction (agent `directeur-artistique`)
 

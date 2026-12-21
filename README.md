@@ -23,6 +23,12 @@ brief → directeur-artistique → 3 directions → fiche DA
 
 Ajoute une contrainte si tu veux orienter l'essai : `/generer-site domaine Fully "sans aucune photo de vigne"`.
 
+Quand tu as déjà une direction artistique, copie `briefs/_modele-direction.md` dans `briefs/<nom>.md`, remplis ce que tu sais (3 lignes suffisent : secteur, lieu, idée), et choisis la liberté laissée à l'agent : stricte, interprétation ou libre. Puis :
+
+```
+/generer-site briefs/<nom>.md
+```
+
 ## Ce qu'il y a dedans
 
 ```
@@ -39,6 +45,7 @@ design/
 references/
   mediatheque.csv              index des 291 photos et vidéos (source, licence, crédit)
   <secteur>/                   fiches de référence avec captures (agent curateur)
+briefs/_modele-direction.md    document de direction à remplir quand tu en as une
 maquettes/<code>/              brief, directions, fiche DA, versions, critiques, journal
 scripts/
   verifier.mjs                 test dans un vrai navigateur
