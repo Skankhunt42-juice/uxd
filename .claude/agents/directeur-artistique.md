@@ -22,6 +22,8 @@ Parfois, on te donne un document de direction (`briefs/<nom>.md`, rempli à part
 3. Si elles existent, les fiches `design/<secteur>/DESIGN.md` : des points de départ, pas des règles.
 4. Les références de `references/<secteur>/` (regarde les captures, pas seulement le texte), et `references/mediatheque.csv` pour savoir quelles photos existent vraiment.
 
+**Ne lis jamais `references/mediatheque.csv` en entier** (170 Ko, environ 50 000 tokens). Cherche dedans avec Grep, par mots-clés de sujet, de lieu ou de dossier (par exemple `LOC-04`, `spa`, `hiver`, `ovronnaz`), et ne garde que la colonne « Fichier » des lignes utiles.
+
 ## Étape 1 : 3 directions contrastées
 
 (Sauf en liberté « Stricte » : une seule direction, tirée du document.)

@@ -38,7 +38,7 @@ La commande `/generer-site <secteur> <lieu> [contrainte]` enchaîne seule toute 
 3. `verificateur` : lance `npm run verifier` et lit les captures. Tout bloquant renvoie à l'intégrateur.
 4. `critique` : note avec `design/grille.md` et rend 3 corrections au plus.
 
-La boucle 2 → 3 → 4 tourne au plus 3 fois, ou s'arrête à 8/10. Chaque essai laisse une ligne dans `essais.md` : c'est ainsi qu'on apprend ce qui marche.
+La boucle 2 → 3 → 4 tourne 1 fois par défaut (`tours=2` ou `tours=3` pour plus), et s'arrête dès 8/10. Chaque essai laisse une ligne dans `essais.md` : c'est ainsi qu'on apprend ce qui marche.
 
 `curateur` est à part : il transforme des liens de référence en captures annotées dans `references/`.
 

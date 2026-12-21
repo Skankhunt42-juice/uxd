@@ -16,10 +16,12 @@ La chaîne tourne seule :
 brief → directeur-artistique → 3 directions → fiche DA
                                                   ↓
                      intégrateur → vérificateur → critique
-                          ↑___ moins de 8/10, 3 tours au plus ___|
+                          ↑___ 1 tour par défaut, tours=3 au plus ___|
                                                   ↓
                                    site + note + ligne dans essais.md
 ```
+
+Un essai fait 1 tour par défaut, pour maîtriser la consommation de tokens. Pour en faire plus : `/generer-site hôtel Ovronnaz tours=3`. Le coût de chaque essai est noté dans `essais.md`.
 
 Ajoute une contrainte si tu veux orienter l'essai : `/generer-site domaine Fully "sans aucune photo de vigne"`.
 
@@ -64,7 +66,7 @@ npm install
 npm run verifier -- maquettes/L5-hotel-des-sources/v5.html
 ```
 
-Le rapport et les captures arrivent dans `verifications/`. Le script bloque une maquette qui a une erreur JavaScript, un débordement horizontal, plus de 2 sections épinglées, plus de 3 écrans de scroll captif, ou qui déplace le scroll de l'utilisateur.
+Le rapport, les captures et 3 planches (une image par écran testé, pour que les agents lisent peu d'images) arrivent dans `verifications/`. Le script bloque une maquette qui a une erreur JavaScript, un débordement horizontal, plus de 2 sections épinglées, plus de 3 écrans de scroll captif, ou qui déplace le scroll de l'utilisateur.
 
 ```bash
 node scripts/photos.mjs maquettes/essai/img LOC-04_ambiance_spa-piscine_PX-123456.jpg

@@ -30,6 +30,20 @@ const VUES = [
   { nom: 'mouvement-reduit', options: { viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }, rapide: true },
 ];
 const attendre = ms => new Promise(r => setTimeout(r, ms));
+
+// Planche contact : toutes les captures d'une vue en une seule image numérotée.
+// Un agent lit 1 image au lieu de 20 : c'est l'essentiel de l'économie de tokens.
+async function planche(vue, captures) {
+  if (!captures.length) return;
+  const mobile = vue.options.viewport.width < 600;
+  const colonnes = mobile ? 6 : 3, largeur = mobile ? 200 : 480;
+  const cases = captures.map((c, i) => `<figure><img src="data:image/png;base64,${readFileSync(c).toString('base64')}"><figcaption>${String(i).padStart(2, '0')}</figcaption></figure>`).join('');
+  const html = `<style>body{margin:0;background:#222;font:14px sans-serif;color:#fff}div{display:grid;grid-template-columns:repeat(${colonnes},${largeur}px);gap:6px;padding:6px;width:max-content}figure{margin:0;position:relative}img{width:100%;display:block}figcaption{position:absolute;top:4px;left:4px;background:#000c;padding:2px 6px;border-radius:3px}</style><div>${cases}</div>`;
+  const p = await navigateur.newPage({ viewport: { width: colonnes * (largeur + 6) + 6, height: 600 } });
+  await p.setContent(html, { waitUntil: 'load' });
+  await p.screenshot({ path: `${sortie}/planche-${vue.nom}.png`, fullPage: true });
+  await p.close();
+}
 const navigateur = await chromium.launch();
 const lignes = [`# Vérification de ${basename(cible)}`, '', `Date : ${new Date().toLocaleString('fr-CH')}`, ''];
 let bloquants = 0;
@@ -70,13 +84,16 @@ for (const vue of VUES) {
   const max = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
   const pas = Math.round(vue.options.viewport.height * 0.9);
   const deplacements = [];
+  const captures = [];
   let n = 0;
   for (let y = 0; y <= max && n < (vue.rapide ? 3 : 40); y += pas, n++) {
     await page.evaluate(v => window.scrollTo(0, v), y);
     await attendre(vue.rapide ? 300 : 1300);
     const reel = await page.evaluate(() => Math.round(scrollY));
     if (Math.abs(reel - y) > 8 && y < max - 8) deplacements.push(`demandé ${y} px, la page est allée à ${reel} px`);
-    await page.screenshot({ path: `${sortie}/${vue.nom}-${String(n).padStart(2, '0')}.png` });
+    const chemin = `${sortie}/${vue.nom}-${String(n).padStart(2, '0')}.png`;
+    await page.screenshot({ path: chemin });
+    captures.push(chemin);
   }
 
   const captif = m.epingles ? m.epingles.reduce((s, e) => s + e.ecrans, 0) : 0;
@@ -96,8 +113,9 @@ for (const vue of VUES) {
   if (deplacements.length) lignes.push(`- Scroll déplacé : ${deplacements.slice(0, 5).join(' ; ')}`);
   if (erreurs.length) lignes.push(`- Erreurs : ${[...new Set(erreurs)].slice(0, 5).map(e => '`' + e.slice(0, 160) + '`').join(' ; ')}`);
   if (ressourcesKo.size) lignes.push(`- Ressources non chargées (souvent des photos absentes hors ligne) : ${ressourcesKo.size}`);
-  lignes.push(`- Captures : ${vue.nom}-00.png à ${vue.nom}-${String(n - 1).padStart(2, '0')}.png`, '');
   await ctx.close();
+  await planche(vue, captures);
+  lignes.push(`- Planche : planche-${vue.nom}.png (${captures.length} captures en une image ; captures isolées : ${vue.nom}-00.png à ${vue.nom}-${String(n - 1).padStart(2, '0')}.png)`, '');
 }
 await navigateur.close();
 
