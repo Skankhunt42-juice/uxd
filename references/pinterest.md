@@ -13,6 +13,16 @@ Ensuite, le chantier « Analyser les épingles » (voir `chantiers.md`) les trai
 - https://fr.pinterest.com/pin/374009944056291329/ - rangée de cartes avec états (sélectionnée, verrouillée)
 - https://fr.pinterest.com/pin/1049549888181144789/ - carrousel avec carte au centre
 - https://fr.pinterest.com/pin/872924340304444137/ - menu principal arcade avec barre d'aide
+- [https://pin.it/4nAkImbYq](https://fr.pinterest.com/pin/656751558213956020/)
+- [https://pin.it/2kxpJ413S](https://fr.pinterest.com/pin/656751558213956049/)
+- https://fr.pinterest.com/pin/656751558213835248/
+- https://pin.it/3LVseZAzV
+- https://pin.it/4zhw1ijaE
+- https://fr.pinterest.com/pin/656751558213956035/
+- https://pin.it/2VenmPppw
+- https://pin.it/5eDiskuZc
+- https://pin.it/18e1Gfv6W
+- https://pin.it/18e1Gfv6W
 
 ## Analysées
 
