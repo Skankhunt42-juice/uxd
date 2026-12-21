@@ -19,7 +19,7 @@ Chaque `demo.html` suit le même plan :
 
 | Recette | Statut | Famille | Coût dans le budget | Ce que ça fait | Dépend de |
 |---|---|---|---|---|---|
-| [`signature-video-scroll`](signature-video-scroll/demo.html) | à valider | Signature | 1 épinglage, 2,5 écrans captifs (réglable) | Une vidéo avance image par image au scroll, le texte change à chaque étape (le verre se remplit) | GSAP + ScrollTrigger |
+| [`signature-video-scroll`](signature-video-scroll/demo.html) | validée (21.12.2026) | Signature | 1 épinglage, 2,5 écrans captifs (réglable) | Une vidéo avance image par image au scroll, le texte change à chaque étape (le verre se remplit) | GSAP + ScrollTrigger |
 | [`signature-image-qui-s-ouvre`](signature-image-qui-s-ouvre/demo.html) | à valider | Signature | 1 épinglage, 1,5 écran captif | Une petite image glissée dans le titre grandit jusqu'à remplir l'écran, les mots s'écartent | GSAP + ScrollTrigger |
 | [`apparition-fondu-montant`](apparition-fondu-montant/demo.html) | à valider | Apparition | La recette d'apparition de la page | Chaque bloc monte de 24 px en apparaissant, une fois | Rien (CSS + IntersectionObserver) |
 | [`apparition-lignes-masquees`](apparition-lignes-masquees/demo.html) | à valider | Apparition | La recette d'apparition de la page (au choix avec la précédente) | Les lignes d'un titre sortent d'un masque, l'une après l'autre | Rien |

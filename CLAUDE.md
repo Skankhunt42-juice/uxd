@@ -53,7 +53,7 @@ La boucle 2 → 3 → 4 tourne 1 fois par défaut (`tours=2` ou `tours=3` pour p
 - Motion : les recettes testées sont dans `motion/` (catalogue `motion/README.md`). On copie une recette plutôt que de réinventer l'effet.
 - Français d'abord, puis allemand et anglais. Prix « CHF 1'250.– », dates « 14.12.2026 », altitudes « 1'466 m ».
 - Aucun avis, chiffre ou label inventé présenté comme réel : le marquer « exemple ».
-- Photos : choisir dans `references/mediatheque.csv` (291 fichiers, colonnes Domaine, Sous-thème, Lieu, Sujet, Licence), puis `node scripts/photos.mjs maquettes/<code>/img <fichier> …`. Le script écrit aussi `credits.md`. Une photo sert une seule fois par page. Les vidéos se récupèrent depuis le Drive « Agence ».
+- Photos : choisir dans `references/mediatheque.csv` (291 fichiers, colonnes Domaine, Sous-thème, Lieu, Sujet, Licence), puis `node scripts/photos.mjs maquettes/<code>/img <fichier> …`. Le script écrit aussi `credits.md`. Une photo sert une seule fois par page. Les vidéos : `references/videos/README.md` (planches, identifiants Drive, celles que la chaîne peut télécharger).
 - Jamais d'image de valais.ch, ni du dossier `99_References-internes_NE-PAS-PUBLIER`.
 - Chaque version d'un site garde son fichier (`v1.html`, `v2.html`…) et une ligne dans `maquettes/<code>/journal.md`.
 - Une session cloud est effacée après inactivité : commiter et pousser à la fin de chaque essai.

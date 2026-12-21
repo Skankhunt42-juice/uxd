@@ -1,3 +1,5 @@
 node_modules/
 verifications/
 .DS_Store
+maquettes/*/candidats/
+maquettes/*/video/

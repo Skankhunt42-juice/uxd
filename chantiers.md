@@ -36,13 +36,13 @@ GitHub Pages sert le dépôt : https://skankhunt42-juice.github.io/uxd/ (galerie
 
 | # | Chantier | Premier message à coller dans une nouvelle session | État |
 |---|---|---|---|
-| 1 | Valider les 7 premières recettes | « Je valide … ; je refuse … parce que … » | à faire (propriétaire) |
+| 1 | Valider les 7 premières recettes | « Je valide … ; je refuse … parce que … » | en cours : `signature-video-scroll` validée le 21.12.2026 ; 6 restent à valider |
 | 2 | Écran UX « choix de chambre » façon garage de jeu | « Crée la recette `motion/ux-choix-chambre` : choix de chambre façon garage de jeu vidéo (gros aperçu, caractéristiques à côté, rangée de chambres en bas, états disponible / complet), d'après la ligne "Choix de chambre ou de chalet" de `references/patterns-ux.csv`. Même plan que les autres recettes, teste avec verifier et interactions, ajoute-la au catalogue et à la galerie `motion/index.html`, commite et pousse : le rendu sera visible sur GitHub Pages. » | arrêté le 21.12.2026 par le propriétaire (le message reste prêt si on le reprend) |
 | 3 | Traduire les démos du Drive | « /traduire-motion » (toutes, les meilleures d'abord) ou « /traduire-motion Navigation » | à faire : 55 démos |
 | 4 | Veille programmée | Tourne seule chaque **lundi** à 6 h 47 (heure suisse) dans une session neuve ; « /veille » pour la lancer à la main. Elle analyse d'abord les nouvelles épingles de `references/pinterest.md`, puis Codrops. | en place. Sources corrigées le 21.12.2026 après une première veille à 0 trouvaille (sites protégés contre les robots) |
 | 5 | Autres écrans UX arcade | Comme le n° 2, avec : menu principal arcade, barre de réservation, calendrier de disponibilités | à faire |
 | 6 | Fiches de références Location | « Lance le curateur sur les 10 meilleurs exemples Location du classeur Drive "UI et motion – exemples vérifiés" » | à faire |
-| 7 | Nouvel essai complet | « /generer-site hôtel Ovronnaz tours=2 » (une fois les recettes validées) | plus tard |
+| 7 | Nouvel essai complet : hôtel ou location fictive, vidéo pilotée par le scroll | « /generer-site briefs/essai-scroll-01.md tours=2 » | prêt (21.12.2026). Le DA regarde maintenant les photos sur planche (`scripts/planche.mjs`), les doutes de l'intégrateur repassent par le DA, et les vidéos sont visibles dans `references/videos/` (5 sur 23 téléchargeables). Coût estimé : 400 à 500k tokens |
 | 8 | Génération d'images et de vidéos par IA | Higgsfield, Muse ou autre | plus tard |
 | 9 | Analyser les épingles Pinterest | « Analyse les épingles de `references/pinterest.md` : pour chacune, télécharge la vidéo ou l'image hors du dépôt, fais une planche d'images avec ffmpeg, regarde-la, puis remplis le tableau « Analysées » (nom de l'effet, ce qui bouge, réalisable dans nos règles, recette prévue). Aucune image d'épingle dans le dépôt. Commite et pousse. » | à faire (14 épingles) ; la veille du lundi en traite aussi |
 
