@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recette · Sections qui s'empilent au scroll</title>
+<style>
+/* TOKENS : à remplacer par ceux de la fiche DA */
+:root{--fond:#16110f;--encre:#f1e9df;--accent:#c98b5e;--fond-1:#2a1d18;--fond-2:#3a2a20;--fond-3:#1f2622;--fond-4:#ece3d6;--encre-claire:#1d1712;--titre:Georgia,"Times New Roman",serif;--texte:system-ui,-apple-system,"Segoe UI",sans-serif;--rayon:0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.55 var(--texte);overflow-x:clip}
+h1,h2{font:400 clamp(34px,5vw,64px)/1.05 var(--titre);margin:0 0 .4em}
+.bloc{min-height:80vh;display:grid;place-content:center;padding:10vh 6vw;max-width:66ch;margin:auto}
+footer{padding:4vh 6vw;font-size:13px;opacity:.7}
+
+/* RECETTE : début */
+/* Sans JavaScript ou en mouvement réduit : des sections ordinaires, l'une sous l'autre */
+.pile__section{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:1fr;align-content:center;gap:24px;padding:8vh 6vw;overflow:clip}
+.pile__section:nth-child(1){background:var(--fond-1)}
+.pile__section:nth-child(2){background:var(--fond-2)}
+.pile__section:nth-child(3){background:var(--fond-3)}
+.pile__section:nth-child(4){background:var(--fond-4);color:var(--encre-claire)}
+.pile__img{display:block;width:100%;aspect-ratio:4/3;max-height:46svh;object-fit:cover;border-radius:var(--rayon)}
+.pile__etape{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 .6em}
+.pile__section:nth-child(4) .pile__etape{color:inherit;opacity:.7}
+.pile__section p{max-width:44ch;margin:0}
+@media (min-width:860px){
+  .pile__section{grid-template-columns:1.1fr 1fr;align-items:center;gap:6vw}
+  .pile__img{aspect-ratio:4/5;max-height:76svh}
+}
+/* Version empilée : posée par le script (classe pile--active) */
+.pile--active .pile__section{position:sticky;top:0;transform-origin:50% 0;will-change:transform}
+.pile--active .pile__section::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--pile-voile,0);pointer-events:none}
+/* RECETTE : fin */
+</style>
+</head>
+<body>
+<section class="bloc">
+  <h1>Sections qui s'empilent</h1>
+  <p>Faites défiler : chaque section se pose et reste en place ; la suivante monte par-dessus comme une feuille, pendant que celle du dessous recule un peu et s'assombrit.</p>
+</section>
+
+<!-- RECETTE : début -->
+<div class="pile" id="pile" data-echelle="0.94" data-voile="0.55">
+  <section class="pile__section" aria-labelledby="pile-1">
+    <img class="pile__img" src="img/VIT-01_suisse_vignoble-alpes-suisses_PX-38079646.jpg" alt="Vignoble en terrasses au pied des Alpes">
+    <div><p class="pile__etape">01 · Le domaine</p><h2 id="pile-1">Le domaine</h2><p>Quatre hectares en terrasses, entre le Rhône et les premiers mélèzes. Texte d'exemple.</p></div>
+  </section>
+  <section class="pile__section" aria-labelledby="pile-2">
+    <img class="pile__img" src="img/VIT-02_ambiance_vendangeurs-rangs_PX-5653941.jpg" alt="Vendangeurs dans les rangs de vigne">
+    <div><p class="pile__etape">02 · Les vignes</p><h2 id="pile-2">Les vignes</h2><p>Murs de pierres sèches, vendanges à la main, une parcelle après l'autre. Texte d'exemple.</p></div>
+  </section>
+  <section class="pile__section" aria-labelledby="pile-3">
+    <img class="pile__img" src="img/VIT-03_ambiance_chai-voute-barriques_PX-5085960.jpg" alt="Chai voûté et barriques">
+    <div><p class="pile__etape">03 · La cave</p><h2 id="pile-3">La cave</h2><p>Sous la voûte, les rouges passent un hiver en barrique. Texte d'exemple.</p></div>
+  </section>
+  <section class="pile__section" aria-labelledby="pile-4">
+    <img class="pile__img" src="img/VIT-04_ambiance_verres-table-dressee_PX-35890078.jpg" alt="Verres sur une table dressée">
+    <div><p class="pile__etape">04 · La boutique</p><h2 id="pile-4">La boutique</h2><p>Six cuvées à goûter sur place, ou à recevoir chez soi. Texte d'exemple.</p></div>
+  </section>
+</div>
+<!-- RECETTE : fin -->
+
+<section class="bloc">
+  <h2>La page reprend</h2>
+  <p>Seuls <code>transform</code> (échelle) et <code>opacity</code> (voile noir) bougent. L'empilement lui-même est du CSS (<code>position: sticky</code>) : rien n'est ajouté à la longueur de la page, chaque section est un écran de contenu.</p>
+</section>
+<footer>Photos : voir img/credits.md (Pexels). D'après « On-Scroll Animation Ideas for Sticky Sections » (Codrops, MIT), variante 2, réécrite pour la bibliothèque motion UX.D. Contenu d'exemple.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+/* RECETTE : début */
+{
+  const pile = document.getElementById('pile');
+  const sections = [...pile.children];
+  const ECHELLE = +pile.dataset.echelle || 0.94;   // taille de la section recouverte à la fin (1 = ne recule pas)
+  const VOILE = +pile.dataset.voile || 0.55;       // opacité du voile noir sur la section recouverte
+  const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Une section plus haute que l'écran (mobile) se colle par le bas : on lit tout son texte avant qu'elle soit recouverte.
+  function caler() {
+    const h = window.innerHeight;
+    sections.forEach(s => { s.style.top = Math.min(0, h - s.offsetHeight) + 'px'; });
+  }
+  // Départ calculé depuis le conteneur (jamais collé) : juste, même si la page est rechargée au milieu de la pile.
+  function depart(i) {
+    let y = pile.getBoundingClientRect().top + window.scrollY;
+    for (let j = 0; j < i; j++) y += sections[j].offsetHeight;
+    return y + Math.max(0, sections[i].offsetHeight - window.innerHeight);
+  }
+
+  if (!reduit && window.gsap && window.ScrollTrigger && sections.length > 1) {
+    gsap.registerPlugin(ScrollTrigger);
+    pile.classList.add('pile--active');
+    caler();
+    ScrollTrigger.addEventListener('refreshInit', caler);
+    sections.slice(0, -1).forEach((s, i) => {
+      gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: { start: () => depart(i), end: () => depart(i) + window.innerHeight, scrub: true, invalidateOnRefresh: true },
+      })
+        .fromTo(s, { scale: 1 }, { scale: ECHELLE }, 0)
+        .fromTo(s, { '--pile-voile': 0 }, { '--pile-voile': VOILE }, 0);
+    });
+  }
+  // Sinon (mouvement réduit, GSAP absent) : sections ordinaires, rien ne colle ni ne bouge.
+}
+/* RECETTE : fin */
+</script>
+</body>
+</html>
