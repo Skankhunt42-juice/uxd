@@ -17,7 +17,7 @@ Parfois, on te donne un document de direction (`briefs/<nom>.md`, rempli à part
 
 ## Ce que tu lis
 
-1. `CLAUDE.md`, `design/regles-motion.md`, `design/grille.md`.
+1. `CLAUDE.md`, `design/regles-motion.md`, `design/grille.md`, et le catalogue `motion/README.md` (recettes déjà testées).
 2. `essais.md` : ce qui a marché ou échoué dans les essais précédents. Ne refais pas une direction qui a échoué.
 3. Si elles existent, les fiches `design/<secteur>/DESIGN.md` : des points de départ, pas des règles.
 4. Les références de `references/<secteur>/` (regarde les captures, pas seulement le texte), et `references/mediatheque.csv` pour savoir quelles photos existent vraiment.
@@ -50,6 +50,8 @@ Une page au plus :
 ## L'effet signature (un seul) : ce qu'il montre, où, combien d'écrans
 ## Les sections, dans l'ordre : pour chacune, ce qu'elle dit en une phrase et son interaction (ou « aucune »)
 ## Budget de motion : épinglages (2 au plus), écrans captifs (3 au plus), recette d'apparition, micro-interactions (3 au plus)
+
+Pour chaque effet, cite la recette de `motion/` utilisée, ou écris « nouvelle recette » si elle n'existe pas encore.
 ## Tokens : couleurs (hex), polices, échelle typo, rayons, espacements, durées et courbes. Liste fermée : rien d'autre ne sera utilisé.
 ## Photos : 8 à 12 fichiers de la médiathèque, un par usage, avec leur place dans la page
 ## Ce qu'on ne fera pas (et pourquoi)

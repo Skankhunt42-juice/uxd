@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recette · Vidéo pilotée par le scroll</title>
+<style>
+/* TOKENS : à remplacer par ceux de la fiche DA */
+:root{--fond:#fbfaf8;--encre:#1d1a17;--accent:#7a1f2b;--titre:Georgia,"Times New Roman",serif;--texte:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.55 var(--texte);overflow-x:clip}
+h1,h2{font:400 clamp(34px,5vw,60px)/1.05 var(--titre);margin:0 0 .4em}
+.bloc{min-height:80vh;display:grid;place-content:center;padding:10vh 6vw;max-width:66ch;margin:auto}
+footer{padding:4vh 6vw;font-size:13px;opacity:.7}
+
+/* RECETTE : début */
+.vs{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--fond)}
+.vs canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.vs__etape{position:absolute;left:6vw;top:50%;max-width:11ch;margin:0;transform:translateY(-50%);opacity:0;font:400 clamp(36px,5.5vw,72px)/1.05 var(--titre)}
+.vs__etape:first-of-type{opacity:1}
+@media (max-width:700px){.vs__etape{top:12vh;transform:none;max-width:14ch}}
+/* Mouvement réduit : pas d'épinglage, la dernière image et les textes à la suite */
+.vs--statique{height:auto}
+.vs--statique canvas{position:relative;height:auto;aspect-ratio:16/9}
+.vs--statique .vs__etape{position:static;transform:none;opacity:1;padding:0 6vw;max-width:none;font-size:clamp(28px,4vw,44px)}
+/* RECETTE : fin */
+</style>
+</head>
+<body>
+<section class="bloc">
+  <h1>Vidéo pilotée par le scroll</h1>
+  <p>L'écran reste fixe pendant 2,5 écrans de défilement. Chaque cran de scroll fait avancer la vidéo d'une image, et le texte change à chaque étape. Faites défiler.</p>
+</section>
+
+<!-- RECETTE : début -->
+<section class="vs" id="vs" data-images="images/" data-nombre="74" data-ecrans="2.5" aria-label="Le vin versé dans le verre">
+  <canvas></canvas>
+  <h2 class="vs__etape">Le verre attend.</h2>
+  <h2 class="vs__etape">Le vin coule, sans hâte.</h2>
+  <h2 class="vs__etape">Prêt à servir.</h2>
+</section>
+<!-- RECETTE : fin -->
+
+<section class="bloc">
+  <h2>La page reprend</h2>
+  <p>Après la séquence, le scroll redevient normal. Rien ne recale la position de l'utilisateur.</p>
+</section>
+<footer>Vidéo : Jose Ignacio / Pexels (Licence Pexels), 74 images extraites. Démo de la bibliothèque motion UX.D, contenu d'exemple.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+/* RECETTE : début */
+{
+  const section = document.getElementById('vs');
+  const canvas = section.querySelector('canvas');
+  const ctx = canvas.getContext('2d');
+  const etapes = [...section.querySelectorAll('.vs__etape')];
+  const nombre = +section.dataset.nombre;
+  const ecrans = +section.dataset.ecrans;
+  const chemin = i => section.dataset.images + String(i + 1).padStart(3, '0') + '.webp';
+  const images = [];
+  const etat = { image: 0 };
+  const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function dessiner() {
+    const img = images[Math.round(etat.image)];
+    if (!img || !img.complete || !img.naturalWidth) return;
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const l = canvas.clientWidth, h = canvas.clientHeight;
+    if (canvas.width !== Math.round(l * dpr) || canvas.height !== Math.round(h * dpr)) {
+      canvas.width = Math.round(l * dpr); canvas.height = Math.round(h * dpr);
+    }
+    // Remplissage façon object-fit: cover
+    const e = Math.max(canvas.width / img.naturalWidth, canvas.height / img.naturalHeight);
+    const w = img.naturalWidth * e, hh = img.naturalHeight * e;
+    ctx.drawImage(img, (canvas.width - w) / 2, (canvas.height - hh) / 2, w, hh);
+  }
+
+  function charger(i) {
+    const img = new Image();
+    img.decoding = 'async';
+    img.src = chemin(i);
+    img.onload = () => { if (Math.round(etat.image) === i) dessiner(); };
+    images[i] = img;
+  }
+
+  if (reduit || !window.gsap || !window.ScrollTrigger) {
+    section.classList.add('vs--statique');
+    etat.image = nombre - 1;
+    charger(nombre - 1);
+    addEventListener('resize', dessiner);
+  } else {
+    // La première image d'abord, les autres ensuite
+    charger(0);
+    for (let i = 1; i < nombre; i++) charger(i);
+    gsap.registerPlugin(ScrollTrigger);
+    const tl = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: { trigger: section, pin: true, start: 'top top', end: '+=' + ecrans * 100 + '%', scrub: true }
+    });
+    tl.to(etat, { image: nombre - 1, duration: 1, onUpdate: dessiner }, 0);
+    // Les textes se relaient : chacun occupe une part égale de la séquence
+    const part = 1 / etapes.length;
+    etapes.forEach((el, i) => {
+      if (i > 0) tl.fromTo(el, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: part * .25 }, i * part);
+      if (i < etapes.length - 1) tl.to(el, { opacity: 0, y: -24, duration: part * .25 }, (i + 1) * part - part * .25);
+    });
+    addEventListener('resize', () => { dessiner(); });
+  }
+}
+/* RECETTE : fin */
+</script>
+</body>
+</html>

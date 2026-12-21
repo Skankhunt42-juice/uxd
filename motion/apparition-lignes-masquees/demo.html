@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recette · Titres qui sortent de leur ligne</title>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* TOKENS : à remplacer par ceux de la fiche DA */
+:root{--fond:#14181a;--encre:#eef0ec;--accent:#c9a46a;--titre:Georgia,"Times New Roman",serif;--texte:system-ui,-apple-system,"Segoe UI",sans-serif;--duree:.9s;--courbe:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.55 var(--texte);overflow-x:clip}
+h1,h2{font:400 clamp(36px,6vw,84px)/1.05 var(--titre);margin:0 0 .5em}
+main{max-width:1100px;margin:auto;padding:12vh 6vw}
+section{min-height:70vh;display:grid;align-content:center}
+p{max-width:58ch}
+footer{padding:4vh 6vw;font-size:13px;opacity:.7}
+
+/* RECETTE : début */
+/* Chaque ligne est écrite à la main dans le HTML : le découpage ne dépend d'aucun script */
+[data-lignes] .l{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+[data-lignes] .l>span{display:block}
+.js [data-lignes] .l>span{transform:translateY(110%);transition:transform var(--duree) var(--courbe);transition-delay:calc(var(--i,0) * 90ms)}
+.js [data-lignes].est-visible .l>span{transform:none}
+@media (prefers-reduced-motion:reduce){.js [data-lignes] .l>span{transform:none;transition:none}}
+/* RECETTE : fin */
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h1 data-lignes><span class="l"><span>Titres qui sortent</span></span><span class="l"><span>de leur ligne</span></span></h1>
+    <p>Chaque ligne d'un titre monte depuis un masque, l'une après l'autre. Le texte courant, lui, ne bouge pas. C'est la seule apparition de la page.</p>
+  </section>
+  <section>
+    <h2 data-lignes><span class="l"><span>Trois lignes courtes,</span></span><span class="l"><span>jamais une phrase</span></span><span class="l"><span>entière par ligne</span></span></h2>
+    <p>Sur mobile, une ligne trop longue se replie sur deux : elle reste lisible, mais l'effet perd sa netteté. On écrit donc des lignes de 3 ou 4 mots.</p>
+  </section>
+  <section>
+    <h2 data-lignes><span class="l"><span>La page</span></span><span class="l"><span>se termine ici</span></span></h2>
+  </section>
+</main>
+<footer>Démo de la bibliothèque motion UX.D, contenu d'exemple.</footer>
+
+<script>
+/* RECETTE : début */
+{
+  const titres = document.querySelectorAll('[data-lignes]');
+  titres.forEach(t => t.querySelectorAll('.l>span').forEach((s, i) => s.style.setProperty('--i', i)));
+  if (!('IntersectionObserver' in window)) {
+    titres.forEach(t => t.classList.add('est-visible'));
+  } else {
+    const observateur = new IntersectionObserver(entrees => {
+      for (const e of entrees) {
+        if (!e.isIntersecting) continue;
+        e.target.classList.add('est-visible');
+        observateur.unobserve(e.target);
+      }
+    }, { rootMargin: '0px 0px -8% 0px' });
+    titres.forEach(t => observateur.observe(t));
+  }
+}
+/* RECETTE : fin */
+</script>
+</body>
+</html>

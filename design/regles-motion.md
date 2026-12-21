@@ -17,20 +17,15 @@ Pour ajouter un effet, retirer d'abord un effet du même rang.
 - Un scroll en retard sur le doigt (`scrub` au-dessus de 1).
 - Animer autre chose que `transform` et `opacity` (pas de padding, de width, de top).
 - Rebond (`back`, `elastic`) sur une interface haut de gamme.
-- Raccourcis clavier ou mécaniques de jeu en guise de navigation principale.
+- Une mécanique de jeu pour naviguer : viser, collecter, attendre, ou toucher deux fois pour ouvrir. Un menu peut prendre le **style** d'un menu de jeu (entrée sélectionnée éclairée, aperçu, flèches du clavier en plus), à condition que chaque entrée reste un vrai lien, ouvert au premier clic et accessible par Tab (voir `motion/menu-jeu`).
 - Boucles décoratives qui tournent hors écran.
 - Préchargeur de plus de 1,5 s, WebGL au premier écran sur mobile.
 
 ## Recettes autorisées
 
-Elles sont testées et réutilisables d'une maquette à l'autre. À compléter avec Thomas : une recette n'entre ici qu'après avoir passé `npm run verifier` dans une maquette notée 8/10 ou plus.
+Elles sont dans la bibliothèque `motion/` : chaque recette y a sa démo testée et sa fiche (`motion/README.md`). L'intégrateur copie le code entre les marques `RECETTE : début` et `RECETTE : fin`, et remplace les tokens par ceux de la fiche DA.
 
-| Recette | Rôle | Testée dans |
-|---|---|---|
-| Image entre les mots qui s'ouvre en plein écran | Signature possible (Location) | L5 v5 (à extraire) |
-| Lettres qui se rassemblent en titre | Signature possible (Viticole) | V1 v2 (à extraire) |
-| Carte qui s'ouvre en plein écran (clip-path, 0,6 s) | Micro-interaction | L5 v5 (à extraire) |
-| Panneau de réservation latéral (0,45 s) | Micro-interaction | L5 v5 (à extraire) |
+Un effet absent de la bibliothèque peut être codé pour une maquette, sur le même plan. Il est signalé dans le journal, et n'entre dans `motion/` qu'après avoir passé `npm run verifier`.
 
 ## Mobile
 

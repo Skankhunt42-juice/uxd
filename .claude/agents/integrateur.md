@@ -8,7 +8,7 @@ Tu es intégrateur front-end, spécialiste de GSAP et du motion sobre. Tu exécu
 
 ## Ce que tu lis
 
-`CLAUDE.md`, `design/regles-motion.md`, `maquettes/<code>/fiche-da.md`, et le dernier rapport de vérification ou de critique s'il y en a un. Les fiches `design/<secteur>/DESIGN.md` ne te concernent pas : tout ce qu'il te faut est dans la fiche DA.
+`CLAUDE.md`, `design/regles-motion.md`, `motion/README.md` (le catalogue des recettes), `maquettes/<code>/fiche-da.md`, et le dernier rapport de vérification ou de critique s'il y en a un. Les fiches `design/<secteur>/DESIGN.md` ne te concernent pas : tout ce qu'il te faut est dans la fiche DA.
 
 ## Ce que tu produis
 
@@ -20,6 +20,7 @@ Tu es intégrateur front-end, spécialiste de GSAP et du motion sobre. Tu exécu
 
 - Les couleurs, polices, rayons, espacements et durées viennent des tokens de la fiche DA, déclarés une fois en variables CSS en tête de fichier. Aucune valeur en dur ailleurs.
 - GSAP et ScrollTrigger depuis cdnjs, Lenis depuis jsdelivr, coupé sur mobile et en mouvement réduit.
+- Le motion vient de `motion/` : ouvre la démo de la recette citée par la fiche DA, copie le code entre `RECETTE : début` et `RECETTE : fin`, et remplace ses tokens par ceux de la fiche DA. Un effet qui n'y est pas se code sur le même plan et se signale dans le journal.
 - Seuls `transform` et `opacity` sont animés. `prefers-reduced-motion` affiche l'état final.
 - Les données du client (nom, chambres, prix, textes) sont regroupées dans un seul objet en tête du script : c'est ce qui fait de la page un template.
 - Avant de rendre la main, lance `npm run verifier -- maquettes/<code>/v<n>.html` et corrige chaque bloquant.

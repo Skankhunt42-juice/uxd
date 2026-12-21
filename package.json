@@ -2,7 +2,8 @@
   "name": "uxd",
   "description": "UX.D : templates de sites premium pour le Valais",
   "scripts": {
-    "verifier": "node scripts/verifier.mjs"
+    "verifier": "node scripts/verifier.mjs",
+    "interactions": "node scripts/interactions.mjs"
   },
   "devDependencies": {
     "gsap": "^3.12.5",

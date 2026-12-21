@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recette · Panneau de réservation latéral</title>
+<style>
+/* TOKENS : à remplacer par ceux de la fiche DA */
+:root{--fond:#f5f2ec;--encre:#1c1f1d;--accent:#2f5d50;--titre:Georgia,"Times New Roman",serif;--texte:system-ui,-apple-system,"Segoe UI",sans-serif;--courbe:cubic-bezier(.22,1,.36,1);--rayon:0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.55 var(--texte);overflow-x:clip}
+h1,h2{font:400 clamp(32px,4.5vw,56px)/1.05 var(--titre);margin:0 0 .4em}
+main section{min-height:80vh;display:grid;align-content:center;padding:10vh 6vw;max-width:70ch}
+.bouton{min-height:44px;padding:0 22px;border:1px solid currentColor;border-radius:var(--rayon);background:transparent;color:inherit;font:inherit;cursor:pointer}
+.bouton--plein{background:var(--accent);border-color:var(--accent);color:#fff}
+.bouton:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+footer{padding:4vh 6vw;font-size:13px;opacity:.7}
+
+/* RECETTE : début */
+html.panneau-ouvert{overflow:hidden}
+.pl__voile{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.4);opacity:0;visibility:hidden;transition:opacity .45s var(--courbe),visibility 0s linear .45s}
+.pl{position:fixed;inset:0 0 0 auto;z-index:21;width:min(440px,100vw);overflow-y:auto;padding:24px 28px 40px;background:var(--fond);
+  transform:translateX(100%);visibility:hidden;transition:transform .45s var(--courbe),visibility 0s linear .45s}
+.pl-actif .pl__voile{opacity:1;visibility:visible;transition-delay:0s}
+.pl-actif .pl{transform:none;visibility:visible;transition-delay:0s}
+.pl__haut{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.pl__haut h2{font-size:28px;margin:0}
+.pl form{display:grid;gap:16px}
+.pl label{display:grid;gap:6px;font-size:14px}
+.pl input,.pl select{min-height:44px;padding:0 12px;border:1px solid rgba(0,0,0,.25);border-radius:var(--rayon);background:#fff;color:var(--encre);font:16px var(--texte)}
+.pl__message{min-height:1.5em;font-size:14px}
+@media (prefers-reduced-motion:reduce){.pl,.pl__voile{transition-duration:0s!important;transition-delay:0s!important}}
+/* RECETTE : fin */
+</style>
+</head>
+<body>
+<main id="contenu">
+  <section>
+    <h1>Panneau de réservation latéral</h1>
+    <p>Le panneau glisse depuis la droite en 0,45 s, le reste de la page s'assombrit et devient inactif. Échap, le voile ou « Fermer » le referment, et le focus revient au bouton.</p>
+    <p><button class="bouton bouton--plein" type="button" data-ouvre-panneau aria-controls="panneau" aria-expanded="false">Réserver</button></p>
+  </section>
+  <section><h2>La page reste à sa place</h2><p>L'ouverture ne déplace pas le scroll : on bloque seulement le défilement de la page tant que le panneau est ouvert.</p></section>
+</main>
+
+<!-- RECETTE : début -->
+<div class="pl__voile" data-ferme-panneau></div>
+<aside class="pl" id="panneau" role="dialog" aria-modal="true" aria-labelledby="panneau-titre">
+  <div class="pl__haut">
+    <h2 id="panneau-titre">Réserver</h2>
+    <button class="bouton" type="button" data-ferme-panneau>Fermer</button>
+  </div>
+  <form>
+    <label>Arrivée <input id="pl-arrivee" type="date" required></label>
+    <label>Départ <input id="pl-depart" type="date" required></label>
+    <label>Personnes
+      <select id="pl-personnes"><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
+    </label>
+    <button class="bouton bouton--plein" type="submit">Voir les disponibilités</button>
+    <p class="pl__message" aria-live="polite"></p>
+  </form>
+</aside>
+<!-- RECETTE : fin -->
+
+<footer>Démo de la bibliothèque motion UX.D, contenu d'exemple.</footer>
+
+<script>
+/* RECETTE : début */
+{
+  const panneau = document.getElementById('panneau');
+  const contenu = document.getElementById('contenu');
+  const message = panneau.querySelector('.pl__message');
+  let declencheur = null;
+
+  function ouvrir(e) {
+    declencheur = e.currentTarget;
+    document.documentElement.classList.add('pl-actif', 'panneau-ouvert');
+    declencheur.setAttribute('aria-expanded', 'true');
+    contenu.inert = true;
+    requestAnimationFrame(() => panneau.querySelector('input,select,button').focus({ preventScroll: true }));
+  }
+  function fermer() {
+    document.documentElement.classList.remove('pl-actif', 'panneau-ouvert');
+    contenu.inert = false;
+    if (declencheur) { declencheur.setAttribute('aria-expanded', 'false'); declencheur.focus({ preventScroll: true }); }
+  }
+
+  document.querySelectorAll('[data-ouvre-panneau]').forEach(b => b.addEventListener('click', ouvrir));
+  document.querySelectorAll('[data-ferme-panneau]').forEach(b => b.addEventListener('click', fermer));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && document.documentElement.classList.contains('pl-actif')) fermer(); });
+  panneau.querySelector('form').addEventListener('submit', e => {
+    e.preventDefault();
+    message.textContent = 'Maquette : aucune demande n\'est envoyée.';
+  });
+}
+/* RECETTE : fin */
+</script>
+</body>
+</html>

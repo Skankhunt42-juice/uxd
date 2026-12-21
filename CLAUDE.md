@@ -8,7 +8,7 @@ Laboratoire d'agents qui génèrent des sites web premium pour le Valais (vin, c
 
 - `design/grille.md` : la note sur 10 et ses bloquants.
 - `design/regles-motion.md` : le budget de motion.
-- `npm run verifier` : aucun site n'est livré sans son rapport.
+- `npm run verifier` : aucun site n'est livré sans son rapport. Si la page a un menu, un panneau ou des cartes qui s'ouvrent, `npm run interactions` en plus.
 - Une fiche DA (`maquettes/<code>/fiche-da.md`) écrite **avant** le code, avec ses propres tokens. Le site ne s'en écarte pas.
 
 **Libre :**
@@ -44,6 +44,7 @@ La boucle 2 → 3 → 4 tourne 1 fois par défaut (`tours=2` ou `tours=3` pour p
 
 ## Conventions
 
+- Motion : les recettes testées sont dans `motion/` (catalogue `motion/README.md`). On copie une recette plutôt que de réinventer l'effet.
 - Français d'abord, puis allemand et anglais. Prix « CHF 1'250.– », dates « 14.12.2026 », altitudes « 1'466 m ».
 - Aucun avis, chiffre ou label inventé présenté comme réel : le marquer « exemple ».
 - Photos : choisir dans `references/mediatheque.csv` (291 fichiers, colonnes Domaine, Sous-thème, Lieu, Sujet, Licence), puis `node scripts/photos.mjs maquettes/<code>/img <fichier> …`. Le script écrit aussi `credits.md`. Une photo sert une seule fois par page. Les vidéos se récupèrent depuis le Drive « Agence ».

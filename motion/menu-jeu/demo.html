@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recette · Menu façon jeu vidéo</title>
+<style>
+/* TOKENS : à remplacer par ceux de la fiche DA */
+:root{--fond:#f3efe8;--encre:#191a17;--accent:#d9a441;--titre:Georgia,"Times New Roman",serif;--texte:system-ui,-apple-system,"Segoe UI",sans-serif;--courbe:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.55 var(--texte);overflow-x:clip}
+h1,h2{font:400 clamp(32px,4.5vw,56px)/1.05 var(--titre);margin:0 0 .4em}
+.entete{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:16px 4vw;background:var(--fond)}
+.logo{font:400 22px/1 var(--titre)}
+.bouton{min-height:44px;min-width:44px;padding:0 20px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.bouton:focus-visible,.mj a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+main section{min-height:80vh;display:grid;align-content:center;padding:14vh 6vw 8vh;max-width:70ch}
+footer{padding:4vh 6vw;font-size:13px;opacity:.7}
+
+/* RECETTE : début */
+html.menu-ouvert{overflow:hidden}
+.mj{position:fixed;inset:0;z-index:20;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:var(--encre);color:var(--fond);
+  opacity:0;visibility:hidden;transition:opacity .3s var(--courbe),visibility 0s linear .3s}
+.mj.est-ouvert{opacity:1;visibility:visible;transition-delay:0s}
+.mj__fermer{position:absolute;top:16px;right:4vw;z-index:2}
+.mj__colonne{align-self:center}
+.mj__liste{position:relative;margin:0;padding:0 4vw 0 calc(4vw + 40px);list-style:none}
+.mj__liste li:not(.mj__curseur){transform:translateY(20px);transition:transform .45s var(--courbe);transition-delay:calc(var(--i,0) * 40ms)}
+.mj.est-ouvert .mj__liste li:not(.mj__curseur){transform:none}
+.mj__liste a{display:block;padding:.18em 0;color:inherit;text-decoration:none;font:400 clamp(34px,5vw,68px)/1.1 var(--titre);opacity:.4;transition:opacity .25s,transform .3s var(--courbe)}
+.mj__liste a.est-actif{opacity:1;transform:translateX(16px)}
+/* Le curseur : la barre qui suit l'entrée sélectionnée, comme dans un menu de jeu */
+.mj__curseur{position:absolute;left:4vw;top:0;width:28px;height:3px;background:var(--accent);transition:transform .3s var(--courbe)}
+.mj__descriptions{position:relative;margin:2em 0 0;min-height:3em;font-size:16px}
+.mj__descriptions p{position:absolute;inset:0 auto auto auto;margin:0;max-width:32ch;opacity:0;transition:opacity .25s}
+.mj__descriptions p.est-actif{opacity:1}
+.mj__apercu{position:relative;overflow:hidden}
+.mj__apercu img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .4s var(--courbe),transform .6s var(--courbe)}
+.mj__apercu img.est-actif{opacity:1;transform:none}
+@media (max-width:800px){
+  .mj{grid-template-columns:1fr;grid-template-rows:30vh 1fr}
+  .mj__apercu{grid-row:1}
+  .mj__colonne{align-self:start;padding-top:4vh}
+  .mj__fermer{background:var(--encre)}
+}
+@media (prefers-reduced-motion:reduce){.mj,.mj *{transition-duration:0s!important;transition-delay:0s!important}}
+/* RECETTE : fin */
+</style>
+</head>
+<body>
+<header class="entete">
+  <span class="logo">Chalet exemple</span>
+  <button class="bouton" id="ouvrir-menu" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+
+<!-- RECETTE : début -->
+<nav class="mj" id="menu" aria-label="Menu principal">
+  <button class="bouton mj__fermer" type="button">Fermer</button>
+  <div class="mj__colonne">
+    <ul class="mj__liste">
+      <li style="--i:0"><a href="#chalet">Le chalet</a></li>
+      <li style="--i:1"><a href="#sejour">Le séjour</a></li>
+      <li style="--i:2"><a href="#chambres">Les chambres</a></li>
+      <li style="--i:3"><a href="#bains">Les bains</a></li>
+      <li class="mj__curseur" aria-hidden="true"></li>
+    </ul>
+    <div class="mj__descriptions mj__liste" aria-hidden="true">
+      <p>Seul sur la pente, sous la neige. Exemple.</p>
+      <p>Poutres, cuisine ouverte, feu le soir. Exemple.</p>
+      <p>Sous le toit, la vallée dans la fenêtre. Exemple.</p>
+      <p>Une baignoire face aux sommets. Exemple.</p>
+    </div>
+  </div>
+  <div class="mj__apercu" aria-hidden="true">
+    <img src="img/LOC-01_alpes_chalet-isole-neige_PX-29951931.jpg" alt="">
+    <img src="img/LOC-02_ambiance_sejour-poutres-chaleureux_PX-9056659.jpg" alt="" loading="lazy">
+    <img src="img/LOC-03_ambiance_chambre-a-frame-vue_PX-19737838.jpg" alt="" loading="lazy">
+    <img src="img/LOC-03_ambiance_salle-de-bain-vue-montagne_PX-34919722.jpg" alt="" loading="lazy">
+  </div>
+</nav>
+<!-- RECETTE : fin -->
+
+<main id="contenu">
+  <section><h1>Menu façon jeu vidéo</h1><p>Ouvrez le menu. Survolez, tabulez ou utilisez les flèches : l'entrée sélectionnée s'éclaire, la barre la suit et l'aperçu change. Un clic ou un toucher ouvre la section tout de suite.</p></section>
+  <section id="chalet"><h2>Le chalet</h2><p>Section d'exemple.</p></section>
+  <section id="sejour"><h2>Le séjour</h2><p>Section d'exemple.</p></section>
+  <section id="chambres"><h2>Les chambres</h2><p>Section d'exemple.</p></section>
+  <section id="bains"><h2>Les bains</h2><p>Section d'exemple.</p></section>
+</main>
+<footer>Photos : voir img/credits.md (Pexels). Démo de la bibliothèque motion UX.D, contenu d'exemple.</footer>
+
+<script>
+/* RECETTE : début */
+{
+  const menu = document.getElementById('menu');
+  const bouton = document.getElementById('ouvrir-menu');
+  const contenu = document.getElementById('contenu');
+  const liens = [...menu.querySelectorAll('.mj__liste a')];
+  const curseur = menu.querySelector('.mj__curseur');
+  const textes = [...menu.querySelectorAll('.mj__descriptions p')];
+  const images = [...menu.querySelectorAll('.mj__apercu img')];
+  let actif = 0;
+
+  function choisir(i) {
+    actif = i;
+    [liens, textes, images].forEach(groupe => groupe.forEach((el, j) => el.classList.toggle('est-actif', j === i)));
+    const a = liens[i];
+    curseur.style.transform = `translateY(${a.parentElement.offsetTop + a.offsetHeight / 2}px)`;
+  }
+
+  function ouvrir() {
+    menu.classList.add('est-ouvert');
+    document.documentElement.classList.add('menu-ouvert');
+    bouton.setAttribute('aria-expanded', 'true');
+    contenu.inert = true;
+    choisir(0);
+    requestAnimationFrame(() => liens[0].focus({ preventScroll: true }));
+  }
+
+  function fermer(rendreFocus) {
+    menu.classList.remove('est-ouvert');
+    document.documentElement.classList.remove('menu-ouvert');
+    bouton.setAttribute('aria-expanded', 'false');
+    contenu.inert = false;
+    if (rendreFocus) bouton.focus({ preventScroll: true });
+  }
+
+  bouton.addEventListener('click', ouvrir);
+  menu.querySelector('.mj__fermer').addEventListener('click', () => fermer(true));
+  liens.forEach((a, i) => {
+    a.addEventListener('mouseenter', () => choisir(i));
+    a.addEventListener('focus', () => choisir(i));
+    // Un seul clic ou toucher suffit : on ferme, et le lien fait son travail
+    a.addEventListener('click', () => fermer(false));
+  });
+  menu.addEventListener('keydown', e => {
+    if (e.key === 'Escape') return fermer(true);
+    const pas = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+    if (!pas) return;
+    e.preventDefault();
+    liens[(actif + pas + liens.length) % liens.length].focus();
+  });
+  addEventListener('resize', () => menu.classList.contains('est-ouvert') && choisir(actif));
+}
+/* RECETTE : fin */
+</script>
+</body>
+</html>

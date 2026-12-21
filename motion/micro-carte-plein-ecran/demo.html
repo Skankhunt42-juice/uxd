@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recette · Carte qui s'ouvre en plein écran</title>
+<style>
+/* TOKENS : à remplacer par ceux de la fiche DA */
+:root{--fond:#f4f1ec;--encre:#1d1c1a;--accent:#9a4b2a;--titre:Georgia,"Times New Roman",serif;--texte:system-ui,-apple-system,"Segoe UI",sans-serif;--rayon:0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.55 var(--texte);overflow-x:clip}
+h1,h2{font:400 clamp(32px,4.5vw,56px)/1.05 var(--titre);margin:0 0 .4em}
+main{max-width:1200px;margin:auto;padding:12vh 6vw}
+.bouton{min-height:44px;padding:0 22px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.bouton:focus-visible,.cp__carte:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+footer{padding:4vh 6vw;font-size:13px;opacity:.7}
+
+/* RECETTE : début */
+html.carte-ouverte{overflow:hidden}
+.cp__grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px;margin:6vh 0 20vh}
+.cp__carte{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.cp__carte img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--rayon);transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.cp__carte:hover img{transform:scale(1.02)}
+.cp__carte span{display:block;margin-top:12px;font:400 24px/1.2 var(--titre)}
+.cp{position:fixed;inset:0;z-index:20;visibility:hidden;background:transparent}
+.cp.est-ouvert{visibility:visible}
+.cp__cadre{position:absolute;inset:0;overflow:hidden;transform-origin:0 0}
+.cp__cadre img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:0 0}
+.cp__texte{position:absolute;left:6vw;bottom:8vh;max-width:36ch;color:#fff;opacity:0;text-shadow:0 1px 14px rgba(0,0,0,.4)}
+.cp__texte h2{margin:0 0 .2em}
+.cp__fermer{position:absolute;top:16px;right:4vw;color:#fff;background:rgba(0,0,0,.35);opacity:0}
+/* RECETTE : fin */
+</style>
+</head>
+<body>
+<main id="contenu">
+  <h1>Carte qui s'ouvre en plein écran</h1>
+  <p>Cliquez sur une carte : sa photo grandit jusqu'à remplir l'écran en 0,45 s, sans déformation, avec seulement <code>transform</code>. Échap ou « Fermer » la ramènent à sa place.</p>
+  <!-- RECETTE : début -->
+  <div class="cp__grille">
+    <button class="cp__carte" type="button" data-texte="Mélèze, plein sud, au-dessus du village. Exemple."><img src="img/LOC-01_saint-luc_chalet-meleze-ensoleille_WM-87514139.jpg" alt="Chalet en mélèze au soleil"><span>Le chalet</span></button>
+    <button class="cp__carte" type="button" data-texte="La plaine sous la brume, depuis le canapé. Exemple."><img src="img/LOC-02_ambiance_baie-vitree-vue-montagne_PX-19694696.jpg" alt="Salon et baie vitrée sur la vallée"><span>La baie vitrée</span></button>
+    <button class="cp__carte" type="button" data-texte="Du bois sec pour toute la saison. Exemple."><img src="img/LOC-02_ambiance_feu-de-cheminee-gros-plan_PX-11070230.jpg" alt="Feu dans une cheminée"><span>Le feu</span></button>
+  </div>
+  <!-- RECETTE : fin -->
+</main>
+
+<!-- RECETTE : début -->
+<div class="cp" role="dialog" aria-modal="true" aria-labelledby="cp-titre">
+  <div class="cp__cadre"><img alt=""></div>
+  <div class="cp__texte"><h2 id="cp-titre"></h2><p></p></div>
+  <button class="bouton cp__fermer" type="button">Fermer</button>
+</div>
+<!-- RECETTE : fin -->
+
+<footer>Photos : voir img/credits.md (Wikimedia Commons, Pexels). Démo de la bibliothèque motion UX.D, contenu d'exemple.</footer>
+
+<script>
+/* RECETTE : début */
+{
+  const DUREE = 450;
+  const vue = document.querySelector('.cp');
+  const cadre = vue.querySelector('.cp__cadre');
+  const grande = cadre.querySelector('img');
+  const texte = vue.querySelector('.cp__texte');
+  const fermerBtn = vue.querySelector('.cp__fermer');
+  const contenu = document.getElementById('contenu');
+  const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let carte = null, depart = null, enCours = false;
+
+  const sortie = t => 1 - Math.pow(1 - t, 3);
+  const entre = (a, b, p) => a + (b - a) * p;
+
+  // p = 0 : la photo occupe la carte ; p = 1 : elle remplit l'écran.
+  // Le cadre est étiré, l'image est contre-étirée : elle ne se déforme jamais.
+  function placer(p) {
+    const W = vue.clientWidth, H = vue.clientHeight;
+    const sx = entre(depart.width / W, 1, p), sy = entre(depart.height / H, 1, p);
+    const x = entre(depart.left, 0, p), y = entre(depart.top, 0, p);
+    const m = Math.max(sx, sy);
+    cadre.style.transform = `translate(${x}px,${y}px) scale(${sx},${sy})`;
+    grande.style.transform = `translate(${(W * sx - W * m) / 2 / sx}px,${(H * sy - H * m) / 2 / sy}px) scale(${m / sx},${m / sy})`;
+    const fin = Math.max(0, (p - .6) / .4);
+    texte.style.opacity = fermerBtn.style.opacity = fin;
+  }
+
+  function animer(de, a, fini) {
+    if (reduit) { placer(a); return fini(); }
+    const t0 = performance.now();
+    const pas = t => {
+      const k = Math.min(1, (t - t0) / DUREE);
+      placer(entre(de, a, sortie(k)));
+      k < 1 ? requestAnimationFrame(pas) : fini();
+    };
+    requestAnimationFrame(pas);
+  }
+
+  function ouvrir(c) {
+    if (enCours) return;
+    enCours = true; carte = c;
+    const img = c.querySelector('img');
+    depart = img.getBoundingClientRect();
+    grande.src = img.currentSrc || img.src;
+    texte.querySelector('h2').textContent = c.querySelector('span').textContent;
+    texte.querySelector('p').textContent = c.dataset.texte;
+    placer(0);
+    vue.classList.add('est-ouvert');
+    img.style.opacity = 0;
+    document.documentElement.classList.add('carte-ouverte');
+    contenu.inert = true;
+    animer(0, 1, () => { enCours = false; fermerBtn.focus({ preventScroll: true }); });
+  }
+
+  function fermer() {
+    if (enCours || !carte) return;
+    enCours = true;
+    depart = carte.querySelector('img').getBoundingClientRect();
+    animer(1, 0, () => {
+      vue.classList.remove('est-ouvert');
+      carte.querySelector('img').style.opacity = '';
+      document.documentElement.classList.remove('carte-ouverte');
+      contenu.inert = false;
+      carte.focus({ preventScroll: true });
+      carte = null; enCours = false;
+    });
+  }
+
+  document.querySelectorAll('.cp__carte').forEach(c => c.addEventListener('click', () => ouvrir(c)));
+  fermerBtn.addEventListener('click', fermer);
+  addEventListener('keydown', e => { if (e.key === 'Escape') fermer(); });
+}
+/* RECETTE : fin */
+</script>
+</body>
+</html>
