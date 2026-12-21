@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recette · Carte dont le tracé se dessine au scroll</title>
+<style>
+/* TOKENS : à remplacer par ceux de la fiche DA */
+:root{--fond:#f4f1ec;--encre:#1f2421;--accent:#7a2e2a;--parcelle:#c9b98f;--relief:#d8d0c2;--eau:#9fb3b8;--titre:Georgia,"Times New Roman",serif;--texte:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.55 var(--texte);overflow-x:clip}
+h1,h2{font:400 clamp(34px,5vw,60px)/1.05 var(--titre);margin:0 0 .4em}
+.bloc{min-height:80vh;display:grid;place-content:center;padding:10vh 6vw;max-width:66ch;margin:auto}
+footer{padding:4vh 6vw;font-size:13px;opacity:.7}
+
+/* RECETTE : début */
+.ct{height:100vh;height:100svh;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:4vw;padding:6vh 6vw;overflow:hidden}
+.ct__carte{width:100%;height:100%;max-height:88svh;display:block}
+.ct__relief{fill:none;stroke:var(--relief);stroke-width:2}
+.ct__eau{fill:none;stroke:var(--eau);stroke-width:14;stroke-linecap:round}
+.ct__parcelle{fill:var(--parcelle);stroke:var(--encre);stroke-width:2}
+.ct__num{font:700 44px/1 var(--texte);fill:var(--encre);text-anchor:middle;dominant-baseline:central}
+.ct__guide{fill:none;stroke:none}
+.ct__trait{fill:none;stroke:var(--accent);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.ct__point{fill:var(--accent)}
+.ct__texte h2{font-size:clamp(28px,3.4vw,46px)}
+.ct__etapes{list-style:none;margin:0;padding:0;display:grid;gap:1em}
+.ct__etapes li{display:grid;grid-template-columns:2em 1fr;gap:.6em}
+.ct__etapes b{font:700 1.1em/1.4 var(--texte);color:var(--accent)}
+.ct__etapes p{margin:0}
+@media (max-width:700px){
+  .ct{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:2vh;padding:4vh 5vw}
+  .ct__carte{max-height:52svh}
+  .ct__texte h2{font-size:26px;margin-bottom:.3em}
+  .ct__etapes{gap:.4em;font-size:15px}
+}
+/* Mouvement réduit (ou sans GSAP) : la carte entière, sans épinglage */
+.ct--statique{height:auto;min-height:100svh}
+/* RECETTE : fin */
+</style>
+</head>
+<body>
+<section class="bloc">
+  <h1>Carte dont le tracé se dessine</h1>
+  <p>L'écran reste fixe pendant 2 écrans de scroll : le chemin des vignes se dessine, un point avance à sa tête, et chaque parcelle apparaît quand le chemin l'atteint. Faites défiler.</p>
+</section>
+
+<!-- RECETTE : début -->
+<section class="ct" id="ct" data-ecrans="2" data-segments="120">
+  <svg class="ct__carte" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Carte d'exemple : un chemin relie trois parcelles de vigne, du bas vers le haut du coteau">
+    <g aria-hidden="true">
+      <path class="ct__relief" d="M0 300 C200 260 420 330 600 250 S880 150 1000 180"/>
+      <path class="ct__relief" d="M0 470 C220 430 440 500 640 420 S900 330 1000 350"/>
+      <path class="ct__relief" d="M0 640 C240 600 460 670 680 590 S920 500 1000 520"/>
+      <path class="ct__eau" d="M-20 940 C200 900 420 960 640 910 S900 880 1020 900"/>
+      <!-- data-a : moment (0 à 1 du tracé) où la parcelle apparaît -->
+      <g class="ct__parcelle-g" data-a=".3">
+        <polygon class="ct__parcelle" points="250,700 420,660 450,770 280,800"/>
+        <text class="ct__num" x="350" y="733">1</text>
+      </g>
+      <g class="ct__parcelle-g" data-a=".58">
+        <polygon class="ct__parcelle" points="500,470 660,440 690,560 520,590"/>
+        <text class="ct__num" x="592" y="515">2</text>
+      </g>
+      <g class="ct__parcelle-g" data-a=".86">
+        <polygon class="ct__parcelle" points="700,230 860,210 880,330 720,350"/>
+        <text class="ct__num" x="790" y="281">3</text>
+      </g>
+      <!-- Le chemin sert de guide : il reste invisible, les traits sont générés dessus -->
+      <path class="ct__guide" d="M120 880 C220 800 280 820 340 760 S460 640 560 620 S700 560 740 430 S820 260 900 160"/>
+      <g class="ct__traits"></g>
+      <circle class="ct__point" r="14" cx="0" cy="0"/>
+    </g>
+  </svg>
+  <div class="ct__texte">
+    <h2>Du Rhône au sommet du coteau</h2>
+    <ol class="ct__etapes">
+      <li data-a=".3"><b>1</b><p>Exemple : parcelle basse, sols d'alluvions, 480 m.</p></li>
+      <li data-a=".58"><b>2</b><p>Exemple : mi-coteau en terrasses, 620 m.</p></li>
+      <li data-a=".86"><b>3</b><p>Exemple : la vigne la plus haute, 780 m.</p></li>
+    </ol>
+  </div>
+</section>
+<!-- RECETTE : fin -->
+
+<section class="bloc">
+  <h2>La page reprend</h2>
+  <p>Seuls transform et opacity bougent : le trait est découpé en petits segments qui s'allument l'un après l'autre, au lieu d'animer stroke-dashoffset.</p>
+</section>
+<footer>Carte dessinée pour la démo : lieux, sols et altitudes d'exemple. D'après le principe de « Scroll-Driven SVG Map Animation » (Tom Miller, CodePen). Démo de la bibliothèque motion UX.D.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+/* RECETTE : début */
+{
+  const section = document.getElementById('ct');
+  const NS = 'http://www.w3.org/2000/svg';
+  const guide = section.querySelector('.ct__guide');
+  const groupe = section.querySelector('.ct__traits');
+  const point = section.querySelector('.ct__point');
+  const parcelles = [...section.querySelectorAll('.ct__parcelle-g')];
+  const etapes = [...section.querySelectorAll('.ct__etapes li')];
+  const N = +section.dataset.segments || 120;
+  const TRACE = .9; // part de la timeline consacrée au tracé ; le reste laisse lire la fin
+  const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Découpe le chemin en N petits traits : on les allume par opacity, jamais par stroke-dashoffset
+  const L = guide.getTotalLength();
+  const traits = [];
+  for (let i = 0; i < N; i++) {
+    const pts = [];
+    for (let k = 0; k <= 4; k++) {
+      const p = guide.getPointAtLength(L * (i + k / 4) / N);
+      pts.push(p.x.toFixed(1) + ',' + p.y.toFixed(1));
+    }
+    const t = document.createElementNS(NS, 'polyline');
+    t.setAttribute('class', 'ct__trait');
+    t.setAttribute('points', pts.join(' '));
+    groupe.appendChild(t);
+    traits.push(t);
+  }
+  const placer = (avance) => {
+    const p = guide.getPointAtLength(L * avance);
+    point.setAttribute('transform', `translate(${p.x} ${p.y})`);
+  };
+
+  if (reduit || !window.gsap || !window.ScrollTrigger) {
+    section.classList.add('ct--statique');
+    placer(1);
+  } else {
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.set(traits, { opacity: 0 });
+    gsap.set(parcelles, { opacity: 0, scale: .85, transformOrigin: "50% 50%" });
+    gsap.set(etapes, { opacity: .3 });
+    placer(0);
+    const suivi = { a: 0 };
+    const tl = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: {
+        trigger: section, pin: true, start: 'top top',
+        end: '+=' + (+section.dataset.ecrans * 100) + '%', scrub: true
+      }
+    });
+    tl.to(traits, { opacity: 1, duration: TRACE / N, stagger: TRACE / N }, 0)
+      .to(suivi, { a: 1, duration: TRACE, onUpdate: () => placer(suivi.a) }, 0);
+    parcelles.forEach((g) => tl.to(g, { opacity: 1, scale: 1, duration: .06, ease: 'power2.out' }, +g.dataset.a * TRACE));
+    etapes.forEach((li) => tl.to(li, { opacity: 1, duration: .06 }, +li.dataset.a * TRACE));
+    tl.to({}, { duration: 1 - TRACE });
+  }
+}
+/* RECETTE : fin */
+</script>
+</body>
+</html>

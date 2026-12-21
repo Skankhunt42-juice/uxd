@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recette · Dessin qui se peint à l'encre</title>
+<style>
+/* TOKENS : à remplacer par ceux de la fiche DA */
+:root{--fond:#f4f1ec;--encre:#1f2421;--accent:#7a2e2a;--titre:Georgia,"Times New Roman",serif;--texte:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.55 var(--texte);overflow-x:clip}
+h1,h2{font:400 clamp(34px,5vw,60px)/1.05 var(--titre);margin:0 0 .4em}
+.bloc{min-height:90vh;display:grid;place-content:center;padding:10vh 6vw;max-width:66ch;margin:auto}
+.carte{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:4vw;align-items:center;padding:12vh 6vw;max-width:1400px;margin:auto}
+.carte h2{font-size:clamp(28px,3.4vw,46px)}
+.carte ol{margin:0;padding-left:1.2em;display:grid;gap:.5em}
+@media (max-width:700px){.carte{grid-template-columns:1fr;gap:4vh;padding:8vh 5vw}}
+footer{padding:4vh 6vw;font-size:13px;opacity:.7}
+
+/* RECETTE : début */
+.encre{position:relative;color:var(--encre)}
+.encre > svg,.encre > img{display:block;width:100%;height:auto}
+.encre__toile{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* RECETTE : fin */
+</style>
+</head>
+<body>
+<section class="bloc">
+  <h1>Un dessin qui se peint à l'encre</h1>
+  <p>Quand la carte entre à l'écran, elle se peint d'un coup de pinceau, du Rhône vers le haut du coteau : les traits épais d'abord, les hachures ensuite, l'encre humide qui sèche. Une seule fois, sans épingler la page. Faites défiler.</p>
+</section>
+
+<section class="carte">
+<!-- RECETTE : début -->
+<!-- data-angle : sens du pinceau en degrés (0 = de gauche à droite, -90 = de bas en haut)
+     data-duree : durée en ms. Le dessin source est un <svg> en ligne ou une <img> du même domaine, fond transparent. -->
+<figure class="encre" data-angle="-60" data-duree="2600" style="margin:0">
+  <svg viewBox="0 0 1000 680" role="img" aria-label="Carte d'exemple dessinée à l'encre : le Rhône en bas, trois parcelles de vigne sur le coteau, un sentier qui les relie">
+    <defs>
+      <pattern id="rangs" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+        <line x1="0" y1="7" x2="14" y2="7" stroke="currentColor" stroke-width="2.4"/>
+      </pattern>
+    </defs>
+    <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Courbes de niveau : traits fins, ils viennent après les contours -->
+      <g stroke-width="1.6" opacity=".55">
+        <path d="M0 150 C160 120 320 170 470 130 S760 60 1000 90"/>
+        <path d="M0 230 C180 200 340 250 500 205 S780 140 1000 165"/>
+        <path d="M0 320 C190 290 360 340 530 290 S800 230 1000 250"/>
+        <path d="M0 410 C200 380 380 430 560 380 S820 320 1000 340"/>
+        <path d="M0 490 C210 465 400 510 590 465 S840 410 1000 425"/>
+      </g>
+      <!-- Le Rhône : deux rives épaisses -->
+      <path stroke-width="5" d="M-10 600 C180 570 360 620 560 585 S860 545 1010 560"/>
+      <path stroke-width="5" d="M-10 642 C180 612 360 662 560 627 S860 587 1010 602"/>
+      <!-- Parcelles : contour épais, rangs de vigne en hachures -->
+      <g stroke-width="4.5">
+        <path fill="url(#rangs)" d="M150 470 L330 440 L360 535 L175 560 Z"/>
+        <path fill="url(#rangs)" d="M430 300 L610 270 L640 380 L455 405 Z"/>
+        <path fill="url(#rangs)" d="M700 140 L860 120 L885 225 L720 245 Z"/>
+      </g>
+      <!-- Sentier en tirets -->
+      <path stroke-width="3" stroke-dasharray="2 12" d="M90 585 C170 560 220 560 260 500 S380 420 470 360 S620 300 700 230 S800 150 900 90"/>
+      <!-- Village au bord du fleuve -->
+      <g stroke-width="3">
+        <path d="M600 560 l0 -28 l16 -14 l16 14 l0 28 z"/>
+        <path d="M640 556 l0 -22 l13 -11 l13 11 l0 22 z"/>
+        <path d="M676 552 l0 -34 l9 -16 l9 16 l0 34 z"/>
+      </g>
+      <!-- Rose des vents -->
+      <g stroke-width="3" transform="translate(110 110)">
+        <circle r="46"/>
+        <circle r="30" stroke-width="1.6"/>
+        <path d="M0 -62 L10 0 L0 62 L-10 0 Z"/>
+        <path d="M-62 0 L0 -8 L62 0 L0 8 Z" stroke-width="2"/>
+      </g>
+      <!-- Numéros des parcelles, dessinés au trait (les noms restent dans le HTML) -->
+      <g stroke-width="4">
+        <circle cx="240" cy="408" r="22"/><path d="M235 400 l7 -5 v26"/>
+        <circle cx="520" cy="240" r="22"/><path d="M512 233 c4 -9 18 -9 18 1 c0 7 -16 12 -18 19 h19"/>
+        <circle cx="780" cy="80" r="22"/><path d="M772 70 h16 l-9 10 c10 0 12 6 10 11 c-3 6 -14 7 -18 1"/>
+      </g>
+    </g>
+  </svg>
+</figure>
+<!-- RECETTE : fin -->
+  <div>
+    <h2>Trois parcelles sur le coteau</h2>
+    <ol>
+      <li>Exemple : parcelle basse, au-dessus du village, 480 m.</li>
+      <li>Exemple : mi-coteau en terrasses, 620 m.</li>
+      <li>Exemple : la vigne la plus haute, 780 m.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="bloc">
+  <h2>La page reprend</h2>
+  <p>Remontez : le dessin reste sec, il ne se repeint pas. Seule la toile temporaire est peinte, image par image ; à la fin, elle est retirée et le dessin d'origine reprend sa place.</p>
+</section>
+<footer>Carte dessinée pour la démo : lieux et altitudes d'exemple. D'après le principe de « Paint Ink on Scroll » (Meng To, MIT). Démo de la bibliothèque motion UX.D.</footer>
+
+<script>
+/* RECETTE : début */
+{
+  const reduit = matchMedia('(prefers-reduced-motion: reduce)');
+  const MAX_LARGEUR = 1600; // la toile ne dépasse jamais cette largeur en pixels
+
+  // Moment d'arrivée du pinceau (0 à 1) en chaque point : un front qui avance dans le sens choisi,
+  // ondulé sur le côté, avec un grain de poils fixe (graine stable : rien ne change d'une image à l'autre).
+  function champ(l, h, angle) {
+    const t = new Float32Array(l * h);
+    const cx = Math.cos(angle), cy = Math.sin(angle);
+    const ext = (Math.abs(cx) + Math.abs(cy)) / 2; // pour que le front aille d'un coin à l'autre
+    let graine = 7;
+    for (let j = 0; j < h; j++) for (let i = 0; i < l; i++) {
+      const x = i / l - .5, y = j / h - .5;
+      const avance = (x * cx + y * cy) / ext / 2 + .5;   // 0 au départ, 1 à l'arrivée
+      const cote = -x * cy + y * cx;                      // distance de travers au front
+      graine = (Math.imul(1664525, graine) + 1013904223) >>> 0;
+      const poils = .02 * Math.sin(440 * cote + 3 * Math.sin(38 * avance)) + .012 * Math.sin(1100 * cote);
+      const lavis = .05 * Math.sin(9 * cote + 1.3) + .03 * Math.sin(23 * cote);
+      t[j * l + i] = Math.min(.96, Math.max(.01, .05 + .8 * avance + lavis + poils + .025 * (graine / 4294967296 - .5)));
+    }
+    return t;
+  }
+
+  // Le dessin source en image : une <img> telle quelle, un <svg> en ligne sérialisé (couleur résolue).
+  async function source(fig) {
+    const img = fig.querySelector(':scope > img');
+    if (img) { await img.decode(); return img; }
+    const svg = fig.querySelector(':scope > svg');
+    const copie = svg.cloneNode(true);
+    const st = getComputedStyle(fig);
+    copie.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    copie.setAttribute('color', st.color);
+    const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(copie)], { type: 'image/svg+xml' }));
+    const im = new Image();
+    im.src = url;
+    try { await im.decode(); } finally { URL.revokeObjectURL(url); }
+    return im;
+  }
+
+  async function preparer(fig) {
+    const dessin = fig.querySelector(':scope > svg, :scope > img');
+    const im = await source(fig);
+    const r = dessin.getBoundingClientRect();
+    const l = Math.min(MAX_LARGEUR, Math.round(r.width * Math.min(devicePixelRatio || 1, 2)));
+    const h = Math.round(l * r.height / r.width);
+    const toile = document.createElement('canvas');
+    toile.className = 'encre__toile';
+    toile.setAttribute('aria-hidden', 'true');
+    toile.width = l; toile.height = h;
+    const ctx = toile.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(im, 0, 0, l, h);
+    const image = ctx.getImageData(0, 0, l, h), px = image.data; // lève une erreur si l'image vient d'un autre domaine
+    ctx.clearRect(0, 0, l, h);
+
+    // Champ calculé petit (720 px de large au plus), lu à l'échelle de la toile.
+    const cl = Math.min(720, l), ch = Math.round(cl * h / l);
+    const t = champ(cl, ch, (+fig.dataset.angle || 0) * Math.PI / 180);
+    // Les traits denses arrivent avant les traits pâles (jusqu'à 24 pas de retard).
+    const retard = Uint8Array.from({ length: 256 }, (_, a) => Math.round(24 * Math.exp(-a * .024)));
+    const pos = new Uint32Array(l * h), arrivee = new Uint8Array(l * h), alpha = new Uint8Array(l * h);
+    let n = 0;
+    for (let y = 0; y < h; y++) {
+      const ligne = Math.floor(y * ch / h) * cl;
+      for (let x = 0; x < l; x++) {
+        const k = (y * l + x) * 4 + 3, a = px[k];
+        if (!a) continue;
+        pos[n] = k; alpha[n] = a;
+        arrivee[n] = Math.round(2 + 190 * t[ligne + Math.floor(x * cl / l)]) + retard[a];
+        n++;
+      }
+    }
+    // Encre humide : monte en 9 pas, déborde un peu, sèche à sa valeur d'origine au pas 39.
+    const humide = Float32Array.from({ length: 256 }, (_, i) => {
+      const m = Math.min(1, i / 9), sec = Math.max(0, 1 - i / 39);
+      return m * m * (3 - 2 * m) * (1 + 2.25 * sec * sec);
+    });
+    fig.appendChild(toile);
+    dessin.style.visibility = 'hidden';
+    return {
+      peindre(pas) {
+        for (let i = 0; i < n; i++) { const d = pas - arrivee[i]; px[pos[i]] = d <= 0 ? 0 : alpha[i] * humide[Math.min(255, d)]; }
+        ctx.putImageData(image, 0, 0);
+      },
+      finir() { dessin.style.removeProperty('visibility'); toile.remove(); }
+    };
+  }
+
+  function monter(fig) {
+    const duree = +fig.dataset.duree || 2600;
+    let plaque = null, entre = false, fini = false, lance = false, raf = 0;
+    const finir = () => { fini = true; cancelAnimationFrame(raf); plaque?.finir(); plaque = null; vu.disconnect(); proche.disconnect(); };
+    const lancer = () => {
+      if (!entre || !plaque || fini || lance) return;
+      lance = true;
+      const t0 = performance.now(); let avant = -1;
+      const image = (now) => {
+        const p = (now - t0) / duree;
+        if (p >= 1) return finir();
+        const pas = Math.floor(p * 255);
+        if (pas !== avant) { plaque.peindre(pas); avant = pas; }
+        raf = requestAnimationFrame(image);
+      };
+      raf = requestAnimationFrame(image);
+    };
+    // Prépare 500 px avant l'écran ; démarre quand le dessin dépasse 18 % de la hauteur (168 px au plus).
+    const marge = Math.min(168, Math.round(innerHeight * .18));
+    const vu = new IntersectionObserver(([e]) => { if (e.isIntersecting) { entre = true; lancer(); } }, { rootMargin: `0px 0px -${marge}px 0px` });
+    let charge = false;
+    const proche = new IntersectionObserver(async ([e]) => {
+      if (!e.isIntersecting) { if (entre) finir(); return; } // sorti en plein vol : on montre le dessin sec
+      if (charge) return; charge = true;
+      try { plaque = await preparer(fig); if (fini) plaque.finir(); else lancer(); }
+      catch { finir(); } // image d'un autre domaine, pas de canvas : le dessin reste visible
+    }, { rootMargin: '500px 0px' });
+    proche.observe(fig); vu.observe(fig);
+  }
+
+  // Mouvement réduit ou navigateur trop ancien : rien n'est caché, le dessin est là tout de suite.
+  if (!reduit.matches && 'IntersectionObserver' in window) document.querySelectorAll('.encre').forEach(monter);
+}
+/* RECETTE : fin */
+</script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recette · Carrousel 3D qui tourne au scroll</title>
+<style>
+/* TOKENS : à remplacer par ceux de la fiche DA */
+:root{--fond:#16110f;--encre:#f1e9df;--accent:#c98b5e;--titre:Georgia,"Times New Roman",serif;--texte:system-ui,-apple-system,"Segoe UI",sans-serif;--rayon:0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.55 var(--texte);overflow-x:clip}
+h1,h2{font:400 clamp(34px,5vw,60px)/1.05 var(--titre);margin:0 0 .4em}
+.bloc{min-height:80vh;display:grid;place-content:center;padding:10vh 6vw;max-width:66ch;margin:auto}
+footer{padding:4vh 6vw;font-size:13px;opacity:.7}
+
+/* RECETTE : début */
+/* Sans JavaScript ou en mouvement réduit : une simple grille de cartes */
+.c3{position:relative;padding:10vh 6vw}
+.c3__titre{text-align:center;margin:0 0 .6em}
+.c3__anneau{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:20px;max-width:1100px}
+.c3__cellule figure{margin:0}
+.c3__face{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--rayon)}
+.c3__face--dos{display:none}
+.c3__cellule figcaption{margin-top:8px;font-size:15px}
+.c3__legende{text-align:center;margin:1em 0 0;font:400 clamp(20px,2.4vw,28px)/1.2 var(--titre);color:var(--accent);display:none}
+
+/* Version 3D : posée par le script (classe c3--3d) */
+.c3--3d{height:100vh;height:100svh;padding:0;overflow:clip;display:grid;grid-template-rows:auto 1fr auto;align-items:center;padding:8vh 0 6vh}
+.c3--3d .c3__scene{position:relative;height:100%;perspective:var(--c3-perspective,1100px)}
+.c3--3d .c3__anneau{display:block;position:absolute;left:50%;top:50%;width:var(--c3-carte);height:calc(var(--c3-carte) * 1.25);margin:calc(var(--c3-carte) * -.625) 0 0 calc(var(--c3-carte) / -2);max-width:none;transform-style:preserve-3d;will-change:transform}
+.c3--3d .c3__cellule{position:absolute;inset:0;transform-style:preserve-3d}
+.c3--3d .c3__cellule figure{position:absolute;inset:0;transform-style:preserve-3d}
+.c3--3d .c3__face{position:absolute;inset:0;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.c3--3d .c3__face--dos{display:block;transform:rotateY(180deg)}
+.c3--3d figcaption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.c3--3d .c3__legende{display:block}
+.c3--3d .c3__titre,.c3--3d .c3__legende{position:relative;z-index:1}
+.c3{--c3-carte:clamp(120px,min(22vw,28svh),320px)}
+/* RECETTE : fin */
+</style>
+</head>
+<body>
+<section class="bloc">
+  <h1>Carrousel 3D qui tourne au scroll</h1>
+  <p>Faites défiler : un anneau de cartes tourne d'un demi-tour pendant que la section traverse l'écran, en s'inclinant à peine. La page n'est jamais épinglée.</p>
+</section>
+
+<!-- RECETTE : début -->
+<section class="c3" id="c3" aria-labelledby="c3-titre" data-tour="180" data-ecart="1.3" data-inclinaison="3">
+  <h2 class="c3__titre" id="c3-titre">La cave, en huit images</h2>
+  <div class="c3__scene">
+    <ul class="c3__anneau">
+      <li class="c3__cellule"><figure><img class="c3__face" src="img/VIT-03_ambiance_goulots-cire-rouge_PX-32891128.jpg" alt="Goulots de bouteilles scellés à la cire rouge"><img class="c3__face c3__face--dos" src="img/VIT-03_ambiance_goulots-cire-rouge_PX-32891128.jpg" alt="" aria-hidden="true"><figcaption>Cornalin, cuvée exemple</figcaption></figure></li>
+      <li class="c3__cellule"><figure><img class="c3__face" src="img/VIT-03_ambiance_cave-voutee-ancienne_PX-32478446.jpg" alt="Cave voûtée ancienne"><img class="c3__face c3__face--dos" src="img/VIT-03_ambiance_cave-voutee-ancienne_PX-32478446.jpg" alt="" aria-hidden="true"><figcaption>La cave voûtée, exemple</figcaption></figure></li>
+      <li class="c3__cellule"><figure><img class="c3__face" src="img/VIT-04_ambiance_verre-rouge-clair-obscur_PX-36428894.jpg" alt="Verre de vin rouge dans la pénombre"><img class="c3__face c3__face--dos" src="img/VIT-04_ambiance_verre-rouge-clair-obscur_PX-36428894.jpg" alt="" aria-hidden="true"><figcaption>Humagne rouge, cuvée exemple</figcaption></figure></li>
+      <li class="c3__cellule"><figure><img class="c3__face" src="img/VIT-02_ambiance_grappe-contre-jour_PX-15011076.jpg" alt="Grappe de raisin à contre-jour"><img class="c3__face c3__face--dos" src="img/VIT-02_ambiance_grappe-contre-jour_PX-15011076.jpg" alt="" aria-hidden="true"><figcaption>Petite arvine, cuvée exemple</figcaption></figure></li>
+      <li class="c3__cellule"><figure><img class="c3__face" src="img/VIT-03_ambiance_barriques-marquees-craie_PX-2440526.jpg" alt="Barriques marquées à la craie"><img class="c3__face c3__face--dos" src="img/VIT-03_ambiance_barriques-marquees-craie_PX-2440526.jpg" alt="" aria-hidden="true"><figcaption>Élevé en barrique, exemple</figcaption></figure></li>
+      <li class="c3__cellule"><figure><img class="c3__face" src="img/VIT-04_ambiance_verre-vin-rouge-macro_PX-6273458.jpg" alt="Vin rouge dans un verre, en gros plan"><img class="c3__face c3__face--dos" src="img/VIT-04_ambiance_verre-vin-rouge-macro_PX-6273458.jpg" alt="" aria-hidden="true"><figcaption>Syrah, cuvée exemple</figcaption></figure></li>
+      <li class="c3__cellule"><figure><img class="c3__face" src="img/VIT-03_ambiance_cave-pierre-barriques_PX-19772194.jpg" alt="Barriques dans une cave en pierre"><img class="c3__face c3__face--dos" src="img/VIT-03_ambiance_cave-pierre-barriques_PX-19772194.jpg" alt="" aria-hidden="true"><figcaption>La cave de pierre, exemple</figcaption></figure></li>
+      <li class="c3__cellule"><figure><img class="c3__face" src="img/VIT-01_ambiance_feuilles-vigne-contre-jour_PX-5873803.jpg" alt="Feuilles de vigne à contre-jour"><img class="c3__face c3__face--dos" src="img/VIT-01_ambiance_feuilles-vigne-contre-jour_PX-5873803.jpg" alt="" aria-hidden="true"><figcaption>Fendant, cuvée exemple</figcaption></figure></li>
+    </ul>
+  </div>
+  <p class="c3__legende" aria-hidden="true"></p>
+</section>
+<!-- RECETTE : fin -->
+
+<section class="bloc">
+  <h2>La page reprend</h2>
+  <p>Seul <code>transform</code> bouge : l'anneau tourne et s'incline, chaque carte penche un peu. La légende sous l'anneau nomme la carte qui est de face. Noms de cuvées : exemples.</p>
+</section>
+<footer>Photos : voir img/credits.md (Pexels). D'après « On-Scroll 3D Carousel » (Codrops, MIT), réécrit pour la bibliothèque motion UX.D. Contenu d'exemple.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+/* RECETTE : début */
+{
+  const section = document.getElementById('c3');
+  const anneau = section.querySelector('.c3__anneau');
+  const cellules = [...anneau.children];
+  const cartes = cellules.map(c => c.querySelector('figure'));
+  const noms = cellules.map(c => c.querySelector('figcaption').textContent);
+  const legende = section.querySelector('.c3__legende');
+  const N = cellules.length;
+  const PAS = 360 / N;
+  const TOUR = +section.dataset.tour || 180;          // degrés tournés pendant la traversée de l'écran
+  const ECART = +section.dataset.ecart || 1.3;        // 1 = cartes bord à bord sur l'anneau
+  const PROFONDEUR = 2.2;                             // perspective = rayon x 2,2 : la carte de face grossit 1,8 fois
+  const PENTE = +section.dataset.inclinaison || 3;    // inclinaison de l'anneau, en degrés
+  const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Rayon tiré de la largeur réelle d'une carte : l'anneau suit la taille de l'écran
+  function poser() {
+    const l = anneau.getBoundingClientRect().width || 200;
+    const rayon = Math.round(l / (2 * Math.tan(Math.PI / N)) * ECART);
+    section.style.setProperty('--c3-perspective', Math.round(rayon * PROFONDEUR) + 'px');
+    cellules.forEach((c, i) => { c.style.transform = `rotateY(${i * PAS}deg) translateZ(${rayon}px)`; });
+  }
+  function nommer(rot) {
+    const i = ((Math.round(-rot / PAS) % N) + N) % N;
+    if (legende.textContent !== noms[i]) legende.textContent = noms[i];
+  }
+
+  if (!reduit && window.gsap && window.ScrollTrigger && N > 2) {
+    gsap.registerPlugin(ScrollTrigger);
+    section.classList.add('c3--3d');
+    poser();
+    nommer(0);
+    gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: {
+        trigger: section, start: 'top bottom', end: 'bottom top', scrub: true,
+        onRefresh: poser,
+        onUpdate: () => nommer(gsap.getProperty(anneau, 'rotationY')),
+      },
+    })
+      .fromTo(anneau, { rotationY: 0 }, { rotationY: -TOUR, ease: 'sine.inOut' }, 0)
+      .fromTo(anneau, { rotationX: PENTE, rotationZ: PENTE }, { rotationX: -PENTE, rotationZ: -PENTE, ease: 'sine.inOut' }, 0)
+      .fromTo(cartes, { rotationZ: PENTE * 2 }, { rotationZ: -PENTE * 2 }, 0);
+  }
+  // Sinon (mouvement réduit, GSAP absent) : la grille statique du CSS reste, légendes visibles.
+}
+/* RECETTE : fin */
+</script>
+</body>
+</html>

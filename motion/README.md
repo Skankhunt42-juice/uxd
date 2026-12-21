@@ -26,6 +26,9 @@ Chaque `demo.html` suit le même plan :
 | [`menu-jeu`](menu-jeu/demo.html) | à valider | UX · navigation | 1 micro-interaction | Menu plein écran façon jeu vidéo : entrée sélectionnée éclairée, barre qui la suit, aperçu photo qui change, flèches du clavier | Rien |
 | [`micro-panneau-lateral`](micro-panneau-lateral/demo.html) | à valider | UX · réservation | 1 micro-interaction | Panneau qui glisse depuis la droite (0,45 s), page inactive derrière, Échap ferme | Rien |
 | [`micro-carte-plein-ecran`](micro-carte-plein-ecran/demo.html) | à valider | UX · galerie | 1 micro-interaction | La photo d'une carte grandit jusqu'au plein écran sans se déformer (transform seul), et revient | Rien |
+| [`signature-carte-trace`](signature-carte-trace/demo.html) | à valider | Signature | 1 épinglage, 2 écrans captifs (réglable) | Le chemin d'une carte SVG se dessine au scroll, un point avance à sa tête, chaque parcelle apparaît quand il l'atteint | GSAP + ScrollTrigger |
+| [`signature-dessin-encre`](signature-dessin-encre/demo.html) | à valider | Signature | 1 effet signature, 0 épinglage, 0 écran captif (ne pas cumuler avec `signature-carte-trace`) | Un dessin (carte, plan, façade) se peint à l'encre en 2,6 s quand il entre à l'écran, une seule fois, sans épingler la page | Rien (canvas + IntersectionObserver) |
+| [`signature-carrousel-3d`](signature-carrousel-3d/demo.html) | à valider | Signature | 1 effet signature, 0 épinglage, 0 écran captif | Un anneau de 8 cartes (bouteilles, cuvées) tourne d'un demi-tour en 3D pendant que la section traverse l'écran, en s'inclinant à peine ; la légende nomme la carte de face | GSAP + ScrollTrigger |
 
 Toutes passent `npm run verifier` sans bloquant (ordinateur, mobile, mouvement réduit). Les trois recettes UX passent aussi `node scripts/interactions.mjs` (clics, flèches, Échap, focus).
 
@@ -67,6 +70,33 @@ Toutes passent `npm run verifier` sans bloquant (ordinateur, mobile, mouvement r
 - **Comment** : technique *FLIP*. Le cadre est étiré de la taille de la carte jusqu'à l'écran, et l'image est contre-étirée pour ne jamais se déformer. Seul `transform` est animé, sans bibliothèque, en 450 ms.
 - **Remplace** l'ancienne recette « clip-path, 0,6 s », qui contredisait les règles (transform et opacity seulement, micro-interactions sous 450 ms).
 - **Pièges** : si le format de la carte (4:5) est très loin de celui de l'écran, on voit un léger saut de cadrage au premier instant.
+
+### signature-carte-trace : carte dont le tracé se dessine au scroll
+
+- **Le nom ailleurs** : *scroll-driven SVG path drawing*, *map route animation*.
+- **Comment** : un chemin SVG invisible sert de guide ; le script le découpe en petits traits (`getPointAtLength`) qui s'allument l'un après l'autre par `opacity`, au lieu d'animer `stroke-dashoffset` (qui n'est ni transform ni opacity). Le point de tête suit par `transform`. Section épinglée, `scrub: true`.
+- **Paramètres** : `data-ecrans` (longueur captive, 2 par défaut), `data-segments` (finesse du trait, 120), `data-a` sur chaque parcelle et chaque étape de la légende (moment d'apparition, de 0 à 1 du tracé).
+- **Pièges** : les noms et altitudes restent dans la légende HTML, pas dans le SVG : sur mobile, un texte SVG tombe sous 11 px. Remplacer la carte de démo (inventée) par un tracé de parcelles réel ou marqué « exemple ». Au-delà de 120 segments, le gain visuel est nul et le DOM grossit.
+- **Source et licence** : principe de « Scroll-Driven SVG Map Animation », Tom Miller (CodePen `creativeocean/pen/myOVZYO`), MIT. Le pen n'était pas lisible (CodePen bloque l'accès automatique) : principe réécrit sans copier le code.
+
+### signature-dessin-encre : dessin qui se peint à l'encre à l'entrée
+
+- **Le nom ailleurs** : *paint ink on scroll*, *ink reveal*, *brush reveal*.
+- **En quoi elle diffère de `signature-carte-trace`** : rien n'est épinglé et le scroll ne pilote rien. Le dessin se peint seul, en temps (2,6 s), une seule fois, quand il entre à l'écran ; il reste ensuite sec. Elle peint **tout un dessin** (contours, hachures, rose des vents) au pinceau, pas un chemin. On choisit l'une ou l'autre, jamais les deux.
+- **Comment** : le dessin (un `<svg>` en ligne ou une `<img>` du même domaine, fond transparent) est copié dans un `<canvas>` posé par-dessus. Chaque pixel encré reçoit un moment d'arrivée : un front qui avance dans le sens `data-angle`, ondulé, avec un grain de poils fixe. Les traits denses arrivent avant les pâles ; l'encre monte, déborde un peu, puis sèche à sa valeur d'origine. À la fin, le canvas est retiré et le dessin d'origine reprend sa place. Le canvas est peint image par image (`putImageData`) : aucune propriété CSS n'est animée, rien ne déclenche de mise en page.
+- **Paramètres** : `data-angle` (sens du pinceau en degrés : 0 de gauche à droite, -90 de bas en haut, -60 pour monter un coteau), `data-duree` (ms, 2600), `MAX_LARGEUR` (1600 px de toile au plus).
+- **Mouvement réduit, sans canvas, image d'un autre domaine** : rien n'est caché, le dessin est là tout de suite. Si l'on quitte l'écran en plein vol, le dessin s'affiche sec.
+- **Pièges** : une `<img>` doit venir du même domaine, sinon le canvas est « sali » et la recette affiche le dessin sans le peindre (c'est aussi le cas d'une photo PNG ouverte en `file://` : tester sur un serveur). Dans un `<svg>` en ligne, pas de `var()` ni de classes CSS extérieures : la copie est isolée de la page ; utiliser `currentColor` (la couleur vient de `color` sur `.encre`). Garder les noms et altitudes dans le HTML, pas dans le dessin. Un dessin plein (aplats) se peint mal : il faut du trait. La lecture des pixels prend un instant : elle se fait 500 px avant que le dessin entre à l'écran.
+- **Source et licence** : skill « Paint Ink on Scroll », Meng To (`MengTo/Skills`, `agent-skills/web-design/paint-ink-on-scroll`), MIT. Principe et réglages repris (champ d'arrivée, retard selon la densité, courbe d'encre humide, déclenchement à 18 % de l'écran) ; code réécrit et généralisé (sens du pinceau réglable au lieu de chemins propres à chaque dessin). Les dessins PNG de la démo d'origine ne sont pas repris ; la carte de la démo est dessinée pour la recette.
+
+### signature-carrousel-3d : anneau de cartes qui tourne au scroll
+
+- **Le nom ailleurs** : *on-scroll 3D carousel*, *3D ring carousel*.
+- **Comment** : les cartes sont posées sur un anneau (`rotateY(i × 360/N) translateZ(rayon)`), le rayon est calculé depuis la largeur réelle d'une carte. Une timeline `scrub: true` court de l'entrée de la section en bas de l'écran à sa sortie en haut : l'anneau tourne de 0 à -180°, bascule de +3° à -3°, et chaque carte penche de +6° à -6°. Rien n'est épinglé : le scroll reste libre, l'anneau tourne en passant. Seul `transform` bouge. Chaque carte a un dos (la même photo) pour que l'anneau ne soit jamais vide vu de derrière.
+- **Paramètres** : `data-tour` (degrés tournés pendant la traversée, 180), `data-ecart` (1 = cartes bord à bord, 1.3), `data-inclinaison` (degrés, 3), `--c3-carte` (largeur d'une carte, `clamp(120px, min(22vw, 28svh), 320px)`), `PROFONDEUR` (perspective = rayon × 2,2 ; la carte de face grossit environ 1,8 fois).
+- **Mouvement réduit, sans GSAP** : la classe `c3--3d` n'est pas posée ; les cartes restent en grille, avec leurs légendes visibles.
+- **Pièges** : 6 à 10 cartes ; en dessous, l'anneau devient une boîte, au-dessus, les cartes sont minces. Les noms restent en HTML (`figcaption`, lus par les lecteurs d'écran) et la légende sous l'anneau est recopiée depuis eux : jamais de texte sur les faces 3D, il serait à l'envers une fois sur deux. Une photo très sombre se perd sur un fond sombre. Ne pas cumuler avec un autre effet signature.
+- **Source et licence** : « On-Scroll 3D Carousel », Codrops (`codrops/3DCarousel`), MIT. Repris : l'anneau, la rotation de 0 à -180° pendant la traversée, la légère bascule et la carte qui penche. Code réécrit. Écartés : ScrollSmoother, SplitText et l'aperçu en grille WebGL (plugins et WebGL non nécessaires), le `filter: brightness` (ni transform ni opacity), l'écart et l'inclinaison selon la vitesse du scroll (ressorts), le glisser pour tourner. Les photos de la démo d'origine ne sont pas reprises.
 
 ## Ajouter une recette
 

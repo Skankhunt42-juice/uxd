@@ -48,3 +48,6 @@ Tenue par `/traduire-motion`. Une ligne par démo de `references/motion-code.csv
 | Démo d'origine | Recette | État |
 |---|---|---|
 | Grid To Full Preview (clip-path) | `micro-carte-plein-ecran` (réécrite sans clip-path) | à valider |
+| Scroll-Driven SVG Map Animation (Tom Miller) | `signature-carte-trace` (principe réécrit, pen non lisible ; trait par opacity au lieu de stroke-dashoffset) | à valider |
+| Paint Ink on Scroll (Meng To) | `signature-dessin-encre` (distincte de `signature-carte-trace` : peinture au pinceau en temps, à l'entrée, sans épinglage) | à valider |
+| On-Scroll 3D Carousel (Codrops) | `signature-carrousel-3d` (anneau et rotation au scroll repris ; sans ScrollSmoother, SplitText, WebGL, filtre de luminosité ni ressorts de vitesse ; 0 épinglage) | à valider |
