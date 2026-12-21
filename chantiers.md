@@ -31,13 +31,13 @@ La liste des tâches en cours, et qui fait quoi. Chaque session commence par lir
 
 | # | Chantier | Premier message à coller dans une nouvelle session | État |
 |---|---|---|---|
-| 1 | Valider les 7 premières recettes | « Je valide … ; je refuse … parce que … » | à faire (propriétaire) |
+| 1 | Valider les 7 premières recettes | « Je valide … ; je refuse … parce que … » | fait le 21.12.2026 : les 7 validées par le propriétaire |
 | 2 | Écran UX « choix de chambre » façon garage de jeu | « Crée la recette `motion/ux-choix-chambre` : choix de chambre façon garage de jeu vidéo (gros aperçu, caractéristiques à côté, rangée de chambres en bas, états disponible / complet), d'après la ligne "Choix de chambre ou de chalet" de `references/patterns-ux.csv`. Même plan que les autres recettes, teste avec verifier et interactions, ajoute-la au catalogue, commite et pousse. » | à faire |
 | 3 | Traduire les démos du Drive | « /traduire-motion » (toutes, les meilleures d'abord) ou « /traduire-motion Navigation » | à faire : 55 démos |
 | 4 | Veille programmée | « /veille » ; la version programmée tourne seule | à régler |
 | 5 | Autres écrans UX arcade | Comme le n° 2, avec : menu principal arcade, barre de réservation, calendrier de disponibilités | à faire |
 | 6 | Fiches de références Location | « Lance le curateur sur les 10 meilleurs exemples Location du classeur Drive "UI et motion – exemples vérifiés" » | à faire |
-| 7 | Nouvel essai complet | « /generer-site hôtel Ovronnaz tours=2 » (une fois les recettes validées) | plus tard |
+| 7 | Nouvel essai complet | « /generer-site hôtel Ovronnaz tours=2 » | possible : les recettes sont validées |
 | 8 | Génération d'images et de vidéos par IA | Higgsfield, Muse ou autre | plus tard |
 
 ## Démos traduites
@@ -46,4 +46,4 @@ Tenue par `/traduire-motion`. Une ligne par démo de `references/motion-code.csv
 
 | Démo d'origine | Recette | État |
 |---|---|---|
-| Grid To Full Preview (clip-path) | `micro-carte-plein-ecran` (réécrite sans clip-path) | à valider |
+| Grid To Full Preview (clip-path) | `micro-carte-plein-ecran` (réécrite sans clip-path) | validée |
