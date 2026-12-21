@@ -39,7 +39,8 @@ for (const vue of VUES) {
   const page = await ctx.newPage();
   const erreurs = [];
   const ressourcesKo = new Set();
-  page.on('console', m => { if (m.type() === 'error') erreurs.push(m.text()); });
+  // Une ressource absente (photo hors ligne) n'est pas une erreur de code : elle est comptée à part.
+  page.on('console', m => { if (m.type() === 'error' && !/^Failed to load resource/.test(m.text())) erreurs.push(m.text()); });
   page.on('pageerror', e => erreurs.push(String(e)));
   page.on('requestfailed', r => ressourcesKo.add(r.url().split('?')[0]));
   await page.route(/\/(gsap|ScrollTrigger|lenis)\.min\.js(\?.*)?$/, route => {

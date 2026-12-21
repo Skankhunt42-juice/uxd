@@ -10,7 +10,7 @@ design/
   grille.md                  notation /10 avec critères fixes et bloquants
   regles-motion.md           budget de motion, interdits, recettes autorisées
   location/DESIGN.md         tokens et règles du secteur Location
-  viticole/DESIGN.md         à copier depuis le Drive
+  viticole/DESIGN.md         tokens et règles du secteur Viticole
 .claude/agents/              les 5 agents, un fichier chacun
 references/<secteur>/        une fiche + des captures par référence
 maquettes/<code>/            fiche DA, versions, journal, critiques
@@ -52,5 +52,7 @@ Le rapport et les captures arrivent dans `verifications/`. Le script bloque une 
 
 - [ ] Thomas valide `design/grille.md` et `design/regles-motion.md`.
 - [ ] Trancher les 4 écarts entre la v5 et `design/location/DESIGN.md` (tableau en tête de fichier).
-- [ ] Copier « DESIGN.md – Viticole VALAIS » dans `design/viticole/DESIGN.md`.
-- [ ] Mettre L5 v5 dans `maquettes/L5-hotel-des-sources/v5.html` et lancer la boucle.
+- [x] Copier « DESIGN.md – Viticole VALAIS » dans `design/viticole/DESIGN.md`.
+- [x] Mettre L5 v5 dans `maquettes/L5-hotel-des-sources/v5.html` et la vérifier (6 bloquants, voir `verification-v5.md`).
+- [ ] Récupérer les photos de la v5 dans `maquettes/L5-hotel-des-sources/img/`.
+- [ ] Écrire la fiche DA de L5 v6 avec l'agent directeur-artistique, puis lancer la boucle.

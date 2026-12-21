@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1F3A2E">
+<title>Hôtel des Sources · maquette Location v4</title>
+<meta name="claude:search" content="Maquette ludique d'un hôtel boutique fictif de montagne à Ovronnaz, en Valais. L'accueil se pilote comme le menu d'un jeu vidéo, les blocs glissent les uns sur les autres, une chambre choisie s'ouvre en plein écran avec ses photos qui défilent, les saisons passent lentement au défilement, les plats apparaissent au survol et l'eau des bains monte avec le scroll. Lin, vert sapin, serif fin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero-1600.jpg" imagesrcset="img/hero-1000.jpg 1000w, img/hero-1600.jpg 1600w, img/hero-2400.jpg 2400w" imagesizes="100vw">
+<style>
+:root{color-scheme:light;--linen:#F5F1EA;--snow:#FBFAF7;--ink:#1B1D1B;--forest:#1F3A2E;--larch:#7A4E2D;--glacier:#2E4A5A;--slate:#5E6B66;--thermal:#8FB3B0;--free:#3E6B4A;--booked:#C9C2B6;--line:#1B1D1B1f;--ease:cubic-bezier(.22,1,.36,1);--ease-out:cubic-bezier(.23,1,.32,1);--panel:cubic-bezier(.32,.72,0,1);--serif:"Newsreader",Georgia,serif;--sans:"DM Sans",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:var(--glacier);text-underline-offset:.2em}
+h1,h2,h3{font-family:var(--serif);font-weight:300;margin:0;line-height:1.04;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(2.4rem,5vw,4.4rem)}
+h1 em,h2 em{font-style:italic}
+p{margin:0 0 1em;text-wrap:pretty}
+button{font:inherit;color:inherit}
+button,a,label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,5vw,64px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:48px;padding:0 1.5em;border-radius:999px;border:1px solid var(--forest);background:var(--forest);color:var(--linen);font:500 .95rem var(--sans);text-decoration:none;cursor:pointer;transition:background .2s ease-out,color .2s ease-out,border-color .2s ease-out,transform .16s var(--ease-out)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:#1B1D1B55}
+.btn.light{background:var(--linen);color:var(--forest);border-color:var(--linen)}
+@media(hover:hover){.btn:hover{background:#163026}.btn.ghost:hover{background:var(--ink);color:var(--linen);border-color:var(--ink)}.btn.light:hover{background:#fff;color:var(--forest)}}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--glacier);outline-offset:3px}
+.skip{position:fixed;left:12px;top:-60px;z-index:95;background:var(--ink);color:var(--linen);padding:10px 16px;border-radius:999px;transition:top .2s}
+.skip:focus{top:12px}
+figure{margin:0}
+.ph{position:relative;overflow:hidden;background:linear-gradient(160deg,#c9c2b6,#8d9a8f 55%,#5e6b66)}
+.ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.price{font-variant-numeric:tabular-nums;color:var(--larch);font-weight:600}
+.credit{font-size:.75rem;color:var(--slate)}
+.fine{font-size:.82rem;color:var(--slate)}
+.note{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;background:#1B1D1Be6;color:#f5f1ea;font-size:.75rem;padding:6px 10px;border-radius:4px;pointer-events:none}
+
+/* ---------- sections empilées (profondeur) ---------- */
+.st{position:relative;background:var(--linen);overflow:hidden}
+.st.over{border-radius:24px 24px 0 0;box-shadow:0 -24px 60px #1B1D1B4d;margin-top:-24px}
+.dz{position:relative;transform-origin:50% 30%}
+.dk{position:absolute;inset:0;background:#0f1411;opacity:0;pointer-events:none;z-index:5}
+
+/* ---------- nav ---------- */
+nav{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px clamp(18px,4vw,48px);color:#fff;transition:background .4s,color .4s,padding .4s,border-color .4s;border-bottom:1px solid transparent}
+nav:not(.solid){text-shadow:0 1px 12px #1B1D1B66}
+nav.solid{background:rgba(245,241,234,.9);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:var(--ink);padding-block:10px;border-color:var(--line)}
+.logo{color:inherit;text-decoration:none;display:grid;line-height:1.05}
+.logo b{font:400 1.45rem var(--serif)}
+.logo small{font-size:.75rem;opacity:.85}
+nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0}
+nav ul a{color:inherit;text-decoration:none;font-size:.92rem;padding:10px 0}
+@media(hover:hover){nav ul a:hover{text-decoration:underline}}
+nav .side{display:flex;align-items:center;gap:12px}
+.lang{display:flex}
+.lang button{all:unset;cursor:pointer;min-width:30px;min-height:44px;display:grid;place-items:center;font:500 .78rem var(--sans);letter-spacing:.06em;opacity:.78}
+.lang button[aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:.35em}
+.lang button:focus-visible{outline:2px solid currentColor}
+nav .btn{min-height:44px;padding:0 1.2em}
+nav:not(.solid) .btn{background:#F5F1EA;color:var(--forest);border-color:#F5F1EA}
+.menu{display:none}
+@media(max-width:960px){nav ul{display:none}nav .book{display:none}.menu{display:inline-flex}nav:not(.solid) .menu{background:#1B1D1B59;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;border-color:#ffffffaa}nav.solid .menu{background:transparent;color:var(--ink);border-color:#1B1D1B55}}
+@media(max-width:600px){nav .lang{display:none}.note{display:none}}
+.sheet{position:fixed;inset:0;z-index:70;background:var(--linen);display:none;flex-direction:column;justify-content:center;gap:6px;padding:32px clamp(18px,6vw,48px);overscroll-behavior:contain}
+.sheet.open{display:flex}
+.sheet a{font:300 2.6rem/1.2 var(--serif);color:var(--ink);text-decoration:none;padding:6px 0}
+.sheet .lang{margin-top:24px;gap:8px}
+
+/* ---------- hero : menu de jeu ---------- */
+.hero{height:100svh;min-height:640px;color:#fff;background:#33403a}
+.hero .dz{height:100%}
+.bgs{position:absolute;inset:0}
+.bgs .ph{position:absolute;inset:0;opacity:0;transition:opacity .7s var(--ease-out)}
+.bgs .ph.on{opacity:1}
+.bgs .ph>img{transform:scale(1.06);transition:transform 6s var(--ease-out)}
+.bgs .ph.on>img{transform:scale(1)}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,#1B1D1Bcc 0%,#1B1D1B80 38%,#1B1D1B00 70%),linear-gradient(180deg,#1B1D1B80 0%,#1B1D1B00 22%,#1B1D1B00 60%,#1B1D1B99 100%);pointer-events:none}
+.hero .in{position:absolute;left:0;right:0;bottom:clamp(40px,8vh,84px);z-index:3}
+.hero h1{font-size:clamp(3rem,6.4vw,5.6rem);line-height:.98}
+.hero .lead{max-width:30em;margin:14px 0 26px;font-size:1.05rem;color:#f5f1eae6}
+.gm{position:relative;list-style:none;margin:0;padding:0;width:min(560px,100%)}
+.gm .hl{position:absolute;left:0;right:0;top:0;height:0;border-radius:14px;background:rgba(245,241,234,.14);border:1px solid rgba(245,241,234,.35);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:transform .38s var(--panel),height .38s var(--panel);pointer-events:none}
+.gm li{position:relative}
+.gm button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:8px;min-height:58px;padding:6px 16px 6px 10px;cursor:pointer;border-radius:14px}
+.gm button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.gm .cur{width:22px;height:22px;opacity:0;transform:translateX(-8px);transition:opacity .25s var(--ease-out),transform .25s var(--ease-out)}
+.gm .t{font:300 clamp(1.6rem,2.6vw,2.15rem)/1.1 var(--serif);transition:transform .3s var(--ease-out)}
+.gm .m{font-size:.86rem;color:#f5f1eae6;white-space:nowrap;text-shadow:0 1px 10px #1B1D1B99}
+.gm li.on .cur{opacity:1;transform:none}
+.gm li.on .t{transform:translateX(4px)}
+.gm li.go .m{background:var(--linen);color:var(--forest);font-weight:600;padding:6px 12px;border-radius:999px}
+.hint{margin:16px 0 0 10px;font-size:.82rem;color:#f5f1eab3}
+.hint kbd{font:500 .78rem var(--sans);border:1px solid #f5f1ea66;border-radius:5px;padding:1px 6px;margin:0 2px}
+@media(hover:none){.hint{display:none}}
+.spot{position:absolute;z-index:2;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:8px;border:0;background:none;padding:0;cursor:pointer;color:#fff;min-width:44px;min-height:44px;transition:opacity .4s}
+.spot i{position:relative;display:block;width:18px;height:18px;border-radius:50%;background:#F5F1EA;transition:transform .3s var(--ease-out)}
+.spot i::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:1.5px solid #F5F1EA;animation:pulse 2s ease-in-out 3}
+.spot.lit i{transform:scale(1.35)}
+.spot.lit i::after{animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:0}50%{opacity:.85}}
+.spot .lbl{font:italic 400 1rem var(--serif);background:#1B1D1B66;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:4px 12px;border-radius:999px}
+.hero.away .spot{opacity:0;pointer-events:none}
+@media(max-width:760px){.spot{display:none}.hero .in{bottom:96px}.hero .lead{display:none}.gm button{min-height:50px;grid-template-columns:24px 1fr}.gm .t{font-size:1.55rem}.gm .m{display:none}.gm li.go .m{display:block;grid-column:2;justify-self:start;margin:2px 0 4px;font-size:.8rem}.hero h1{margin-bottom:18px}}
+
+/* ---------- intro + signature ---------- */
+.intro{padding:clamp(96px,12vw,170px) 0 0;text-align:center}
+.intro p{max-width:34em;margin:0 auto;color:var(--slate);font-size:1.08rem}
+.xp{position:relative;height:280vh;background:var(--linen)}
+.xp-stage{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
+.xp h2{font-size:clamp(2.8rem,8vw,7.5rem);text-align:center;line-height:1.1;padding:0 18px;position:relative;z-index:1}
+.xp .w{display:inline-block}
+.slot{display:inline-block;vertical-align:middle;width:2.2em;height:1.24em;margin:0 .12em;position:relative;top:-.06em;overflow:hidden;background:#8d9a8f}
+.slot img{width:100%;height:100%;object-fit:cover}
+.big{position:absolute;inset:0;z-index:2;visibility:hidden}
+.big img{width:100%;height:100%;object-fit:cover}
+.big::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#1B1D1B00 40%,#1B1D1Bbf);opacity:var(--shade,0)}
+.cap{position:absolute;z-index:3;left:0;right:0;bottom:clamp(40px,9vh,90px);color:#fff;opacity:0}
+.cap h3{font-size:clamp(2rem,4vw,3.4rem);margin-bottom:12px}
+.cap p{max-width:32em;color:#f5f1eae6}
+.js-xp .slot img{visibility:hidden}
+.js-xp .big{visibility:visible}
+
+/* ---------- chambres : sélection ---------- */
+.rooms{padding:clamp(80px,9vw,130px) 0 clamp(60px,7vw,100px);min-height:100svh}
+.rooms .head{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:36px}
+.rooms .head p{max-width:26em;margin:0;color:var(--slate)}
+.cards{display:flex;gap:14px;height:min(68vh,640px);padding:0 clamp(18px,5vw,64px);max-width:1400px;margin:0 auto}
+.rc{all:unset;box-sizing:border-box;position:relative;flex:1;border-radius:12px;overflow:hidden;cursor:pointer;color:#fff;transition:flex-grow .6s var(--panel);background:#5e6b66}
+.rc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease-out),filter .5s}
+.rc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#1B1D1B00 45%,#1B1D1Bd9);transition:background .5s}
+.rc .ri{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:22px;display:grid;gap:6px}
+.rc b{font:italic 300 clamp(2.2rem,3.4vw,3rem)/1 var(--serif)}
+.rc .rm{font-size:.9rem;color:#f5f1eae6}
+.rc .rp{font-size:.95rem}
+.rc .rp .price{color:#f5d9b8}
+.rc .go{justify-self:start;margin-top:8px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--linen);color:var(--forest);font-weight:600;font-size:.92rem;transition:transform .3s var(--ease-out)}
+.rc:focus-visible{outline:3px solid var(--glacier);outline-offset:3px}
+@media(hover:hover) and (min-width:761px){
+ .cards:hover .rc{flex-grow:.8}
+ .cards .rc:hover,.cards .rc:focus-visible{flex-grow:1.7}
+ .cards:hover .rc:not(:hover) img{filter:brightness(.6) saturate(.8)}
+ .rc:hover img{transform:scale(1.05)}
+ .rc:hover .go{transform:translateX(6px)}
+}
+@media(max-width:760px){.cards{overflow-x:auto;scroll-snap-type:x mandatory;height:66svh;scrollbar-width:none}.cards::-webkit-scrollbar{display:none}.rc{flex:none;width:80vw;scroll-snap-align:center}}
+
+/* ---------- chambre plein écran ---------- */
+.rv{position:fixed;inset:0;z-index:85;background:var(--ink);display:grid;grid-template-columns:minmax(0,1.65fr) minmax(340px,1fr);overscroll-behavior:contain}
+.rv[hidden]{display:none}
+.rv-media{position:relative;overflow:hidden;background:#222}
+.rv-media .sl{position:absolute;inset:0;opacity:0;transition:opacity .9s var(--ease-out)}
+.rv-media .sl.on{opacity:1}
+.rv-media .sl img{width:100%;height:100%;object-fit:cover}
+.rv-bars{position:absolute;top:18px;left:18px;right:18px;display:flex;gap:6px;z-index:2}
+.rv-bars i{flex:1;height:3px;border-radius:2px;background:#ffffff4d;overflow:hidden}
+.rv-bars i b{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:left}
+.rv-bars i.done b{transform:scaleX(1)}
+.rv-nav{position:absolute;bottom:20px;right:20px;display:flex;gap:8px;z-index:2}
+.rv-nav button,.rv-x{width:48px;height:48px;border-radius:50%;border:1px solid #ffffff88;background:#1B1D1B55;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;cursor:pointer;font-size:1.1rem}
+.rv-cap{position:absolute;left:20px;bottom:26px;z-index:2;color:#fff;font:italic 300 1.1rem var(--serif);text-shadow:0 1px 12px #0008}
+.rv-info{position:relative;background:var(--linen);overflow-y:auto;padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;gap:14px}
+.rv-x{position:absolute;top:18px;right:18px;border-color:#1B1D1B33;background:transparent;color:var(--ink)}
+.rv-info h2{font:italic 300 clamp(3rem,5vw,4.6rem)/.95 var(--serif);margin-top:30px}
+.rv-meta{font-size:.95rem;color:var(--slate);margin:0}
+.rv-txt{font-size:1.05rem;margin:6px 0 0}
+.rv-eq{list-style:none;padding:0;margin:4px 0;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;font-size:.92rem}
+.rv-eq li{border-top:1px solid var(--line);padding-top:8px}
+.rv-price{font-size:1.05rem;margin-top:6px}
+.rv-price .price{font-size:1.5rem}
+.rv-other{margin-top:auto;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:.88rem;color:var(--slate)}
+.rv-other button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #1B1D1B44;background:transparent;cursor:pointer;font:italic 400 1.05rem var(--serif);color:var(--ink)}
+@media(hover:hover){.rv-other button:hover{background:var(--ink);color:var(--linen)}}
+@media(max-width:860px){.rv{grid-template-columns:1fr;grid-template-rows:56svh 1fr}.rv-info{padding:24px 20px calc(24px + env(safe-area-inset-bottom))}.rv-info h2{margin-top:0}.rv-x{position:fixed;top:14px;right:14px;z-index:3;background:#1B1D1B55;color:#fff;border-color:#ffffff88}}
+
+/* ---------- saisons lentes ---------- */
+.seasons{height:100svh;color:#fff;background:#33403a}
+.seasons .dz{height:100%}
+.sl4{position:absolute;inset:0;z-index:0}
+.sl4 .ph{position:absolute;inset:0}
+.seasons .shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#1B1D1B66,#1B1D1B40 25%,#1B1D1Bb3 52%,#1B1D1Bf2);pointer-events:none}
+.seasons .in{position:absolute;left:0;right:0;bottom:clamp(36px,7vh,72px);z-index:2}
+.seasons h2{text-shadow:0 1px 24px #1B1D1B80}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:20px 0 26px;padding:4px}
+.tabs button{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #ffffff77;background:transparent;color:#fff;cursor:pointer;font:500 .92rem var(--sans);transition:background .3s,color .3s,border-color .3s}
+.tabs button[aria-selected=true]{background:#F5F1EA;color:var(--forest);border-color:#F5F1EA}
+.stx{position:relative;min-height:150px}
+.stx .acts{position:absolute;inset:0 0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}
+.acts div{border-top:1px solid #ffffff55;padding-top:16px}
+.acts b{display:block;font:italic 400 1.5rem/1.15 var(--serif);margin-bottom:6px}
+.acts span{color:#f5f1eacc;font-size:.92rem}
+.sprog{position:absolute;right:clamp(18px,4vw,48px);top:50%;transform:translateY(-50%);z-index:2;display:grid;gap:10px}
+.sprog i{display:block;width:3px;height:44px;border-radius:2px;background:#ffffff40;overflow:hidden}
+.sprog i b{display:block;width:100%;height:100%;background:#fff;transform:scaleY(0);transform-origin:top}
+@media(max-width:760px){.stx{min-height:200px}.sprog{display:none}.acts div:nth-child(3){display:none}.seasons .in{bottom:92px}}
+
+/* ---------- la table ---------- */
+.table{padding:clamp(90px,10vw,150px) 0}
+.table .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:48px 72px;align-items:center}
+.table .ph.main{aspect-ratio:4/5;border-radius:12px}
+.menu-list{border-top:1px solid var(--line);margin:24px 0}
+.dishrow{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:1fr auto;gap:4px 20px;padding:16px 0;border-bottom:1px solid var(--line);cursor:pointer;transition:color .25s ease-out}
+.dishrow .n{transition:transform .3s var(--ease-out)}
+.dishrow span.n{font:400 1.2rem var(--serif)}
+.dishrow small{display:block;color:var(--slate);font:400 .85rem var(--sans)}
+.dishrow:focus-visible{outline:2px solid var(--glacier)}
+.dishrow.on{color:var(--forest)}.dishrow.on .n{transform:translateX(12px)}
+@media(hover:hover){.dishrow:hover{color:var(--forest)}.dishrow:hover .n{transform:translateX(12px)}}
+.dishrow:active .n{transform:translateX(12px) scale(.99)}
+#tframe>img{opacity:0;transform:scale(1.08);transition:opacity .6s var(--ease-out),transform 1.2s var(--ease-out)}
+#tframe>img.on{opacity:1;transform:scale(1)}
+#tframe figcaption{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:40px 22px 20px;background:linear-gradient(180deg,#1B1D1B00,#1B1D1Bb3);color:#fff;display:flex;justify-content:space-between;align-items:end;gap:16px;font:italic 300 1.35rem/1.2 var(--serif);opacity:0;transform:translateY(10px);transition:opacity .35s var(--ease-out),transform .35s var(--ease-out)}
+#tframe figcaption b{font:600 1rem var(--sans);font-style:normal;white-space:nowrap}
+#tframe.dish figcaption{opacity:1;transform:none}
+@media(max-width:860px){.table .g>figure{order:2}}
+.tip{font-size:.85rem;color:var(--slate);margin:-8px 0 18px}
+
+/* ---------- les bains ---------- */
+.bains{background:var(--forest);color:var(--linen)}
+.b-stage{position:relative;height:100svh;overflow:hidden}
+.b-out,.b-in{position:absolute;inset:0}
+.b-out img,.b-in img{width:100%;height:100%;object-fit:cover}
+.b-out img{filter:saturate(.6) brightness(.7)}
+.b-in{clip-path:inset(100% 0 0 0)}
+.b-in::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#1B1D1B00 40%,#1B1D1Bb3)}
+.wave{position:absolute;left:0;right:0;top:0;height:70px;z-index:2;pointer-events:none;overflow:hidden}
+.wave svg{width:200%;height:100%;animation:drift 7s linear infinite}
+@keyframes drift{to{transform:translateX(-50%)}}
+.off .wave svg,.off .steam i,.off .spot i::after{animation-play-state:paused}
+.steam{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0}
+.steam i{position:absolute;bottom:-10%;width:34vmax;height:34vmax;border-radius:50%;background:radial-gradient(#ffffff40,#ffffff00 65%);animation:rise 9s ease-in-out infinite}
+.steam i:nth-child(2){left:30%;animation-delay:-3s}.steam i:nth-child(3){left:60%;animation-delay:-6s}.steam i:nth-child(1){left:-5%}
+@keyframes rise{0%{transform:translateY(0) scale(.8);opacity:0}30%{opacity:1}100%{transform:translateY(-70vh) scale(1.3);opacity:0}}
+.b-copy{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:4;text-align:center}
+.temp{font:300 clamp(5rem,16vw,13rem)/1 var(--serif);font-variant-numeric:tabular-nums;letter-spacing:-.03em;text-shadow:0 2px 40px #0006}
+.temp sup{font-size:.35em;vertical-align:top;margin-left:.08em}
+.bsteps{position:relative;height:3.2em;margin-top:10px;font:italic 300 clamp(1.4rem,2.6vw,2.2rem)/1.2 var(--serif)}
+.bsteps p{position:absolute;inset:0;margin:0;text-shadow:0 1px 20px #0008}
+.bsteps p+p{opacity:0}
+.b-tiles{padding:clamp(80px,9vw,130px) 0}
+.b-tiles .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:34px}
+.b-tiles .head p{max-width:26em;margin:0;color:#cfd9d2}
+.tiles{display:grid;grid-template-columns:2.4fr 1fr 1fr 1fr;gap:12px;height:min(62vh,560px);transition:grid-template-columns .6s var(--panel)}
+.tiles[data-a="1"]{grid-template-columns:1fr 2.4fr 1fr 1fr}.tiles[data-a="2"]{grid-template-columns:1fr 1fr 2.4fr 1fr}.tiles[data-a="3"]{grid-template-columns:1fr 1fr 1fr 2.4fr}
+.tile{all:unset;box-sizing:border-box;position:relative;border-radius:12px;overflow:hidden;cursor:pointer;background:#2b4a3c}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease-out),filter .5s}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#1B1D1B1a 30%,#1B1D1Be0)}
+.tile .tc{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:20px;display:grid;gap:8px}
+.tile .tt{font:italic 300 1.7rem/1.05 var(--serif)}
+.tile .td{font-size:.95rem;color:#f5f1eae6;max-width:30em;opacity:0;transform:translateY(8px);transition:opacity .35s var(--ease-out),transform .35s var(--ease-out)}
+.tile .td dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:6px 0 0}
+.tile .td dt{color:#cfd9d2}.tile .td dd{margin:0}
+.tile[aria-expanded=true] .td{opacity:1;transform:none;transition-delay:.18s}
+.tile[aria-expanded=false] img{filter:brightness(.75)}
+.tile .plus{position:absolute;top:14px;right:14px;z-index:1;width:36px;height:36px;border-radius:50%;border:1px solid #ffffffaa;display:grid;place-items:center;font-size:1.2rem;transition:transform .35s var(--ease-out)}
+.tile[aria-expanded=true] .plus{transform:rotate(45deg)}
+.tile:focus-visible{outline:3px solid var(--thermal);outline-offset:3px}
+@media(hover:hover){.tile:hover img{transform:scale(1.05)}}
+@media(max-width:760px){.tiles,.tiles[data-a]{grid-template-columns:1fr;height:auto}.tile{height:96px;transition:height .5s var(--panel)}.tile[aria-expanded=true]{height:380px}.tile .tt{font-size:1.5rem}}
+.b-tiles .btn{margin-top:28px}
+
+/* ---------- avis, accès, pied ---------- */
+.avis{padding:clamp(90px,10vw,140px) 0 0}
+.avis .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px;margin:40px 0 18px}
+.avis figure{border-top:1px solid var(--ink);padding-top:18px}
+.avis blockquote{margin:0;font:300 1.45rem/1.32 var(--serif)}
+.avis figcaption{margin-top:14px;font-size:.88rem;color:var(--slate)}
+.access{padding:clamp(90px,10vw,140px) 0}
+.access .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;margin-top:40px}
+.access .c{border-top:1px solid var(--ink);padding-top:18px}
+.access .c b{display:block;font:300 2.6rem/1 var(--serif);margin-bottom:8px}
+.access .c span{color:var(--slate);font-size:.92rem}
+footer{position:relative;background:var(--ink);color:#d8d6cf;padding:72px 0 36px;font-size:.9rem}
+footer .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:32px}
+footer .lab{color:#a9b3ad;font-weight:500;margin:0 0 12px}
+footer .nl{display:flex;gap:8px;margin-top:8px}
+footer .nl input::placeholder{color:#b9c2bd}
+footer .nl input{flex:1;min-height:44px;padding:0 14px;border:1px solid #ffffff33;background:#ffffff0d;color:#fff;font:16px var(--sans);border-radius:999px}
+footer .nl button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #f5f1ea;background:none;cursor:pointer}
+footer .legal{margin-top:52px;padding-top:20px;border-top:1px solid #ffffff22;color:#9aa29e;font-size:.78rem;display:grid;gap:6px}
+
+/* ---------- réservation ---------- */
+.pill{position:fixed;z-index:35;right:clamp(16px,3vw,36px);bottom:calc(24px + env(safe-area-inset-bottom));transform:translateY(140%);opacity:0;transition:transform .45s var(--panel),opacity .45s var(--panel);box-shadow:0 10px 30px #1B1D1B33}
+.pill.on{transform:none;opacity:1}
+.mbar{display:none}
+@media(max-width:760px){.pill{display:none}.mbar{display:flex;position:fixed;z-index:35;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(245,241,234,.94);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--line);align-items:center;justify-content:space-between;gap:12px;transform:translateY(110%);transition:transform .45s var(--panel)}.mbar.on{transform:none}.mbar .btn{flex:1}.mbar span{font-size:.85rem;color:var(--slate);white-space:nowrap}}
+.scrim{position:fixed;inset:0;z-index:80;background:#1B1D1B66;opacity:0;pointer-events:none;transition:opacity .45s var(--panel)}
+.scrim.on{opacity:1;pointer-events:auto}
+.panel{position:fixed;z-index:88;top:0;right:0;bottom:0;width:min(600px,100%);background:var(--linen);display:flex;flex-direction:column;transform:translateX(102%);transition:transform .45s var(--panel);overscroll-behavior:contain}
+.panel.on{transform:none}
+@media(max-width:760px){.panel{width:100%;top:auto;height:100%;transform:translateY(102%)}}
+.panel header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 24px;border-bottom:1px solid var(--line)}
+.panel header b{font:400 1.5rem var(--serif)}
+.steps{display:flex;gap:6px;padding:14px 24px 0;font-size:.8rem;color:var(--slate);list-style:none;margin:0}
+.steps li{flex:1;border-top:2px solid var(--booked);padding-top:8px;transition:border-color .3s}
+.steps li.on{border-color:var(--forest);color:var(--ink);font-weight:500}
+.pbody{flex:1;overflow-y:auto;padding:20px 24px 24px}
+.pfoot{border-top:1px solid var(--line);padding:14px 24px calc(14px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--snow)}
+.pfoot .sum{font-size:.88rem;color:var(--slate);line-height:1.35}
+.pfoot .sum b{display:block;color:var(--ink);font-size:1.15rem;font-variant-numeric:tabular-nums}
+.x{width:44px;height:44px;border-radius:50%;border:1px solid #1B1D1B33;background:transparent;cursor:pointer;font-size:1.2rem}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal-nav button{width:44px;height:44px;border-radius:50%;border:1px solid #1B1D1B33;background:transparent;cursor:pointer}
+.cal-nav button:disabled{opacity:.3;cursor:default}
+.months{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:560px){.months{grid-template-columns:1fr}.months .m:nth-child(2){display:none}}
+.m h4{margin:0 0 8px;font:400 1.15rem var(--serif);text-transform:capitalize}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.grid .dow{font-size:.72rem;color:var(--slate);text-align:center;padding:4px 0}
+.day{all:unset;box-sizing:border-box;display:grid;place-items:center;align-content:center;min-height:46px;border-radius:4px;cursor:pointer;font-variant-numeric:tabular-nums;font-size:.9rem;line-height:1.1}
+.day small{font-size:.7rem;color:var(--free)}
+.day:focus-visible{outline:2px solid var(--glacier)}
+@media(hover:hover){.day:not([disabled]):hover{background:#1F3A2E14}}
+.day[disabled]{cursor:default;color:#1B1D1B55}
+.day.bk{text-decoration:line-through;color:#1B1D1B66}
+.day.bk small{color:transparent}
+.day.in{background:#1F3A2E1f}
+.day.sel{background:var(--forest);color:var(--linen)}
+.day.sel small{color:#cfe0d4}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.8rem;color:var(--slate);margin:14px 0 18px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.guests{display:grid;gap:10px;margin-top:8px}
+.guests div{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)}
+.stp{display:flex;align-items:center;gap:12px}
+.stp button{width:44px;height:44px;border-radius:50%;border:1px solid #1B1D1B44;background:transparent;cursor:pointer;font-size:1.1rem}
+.stp output{min-width:1.5em;text-align:center;font-variant-numeric:tabular-nums}
+.opt{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:6px;margin-bottom:10px;cursor:pointer;background:var(--snow);transition:border-color .2s,box-shadow .2s}
+.opt:has(input:checked){border-color:var(--forest);box-shadow:inset 0 0 0 1px var(--forest)}
+.opt input{position:absolute;opacity:0}
+.opt .ph{aspect-ratio:1;border-radius:4px}
+.opt b{font:italic 400 1.4rem var(--serif)}
+.opt small{display:block;color:var(--slate);font-size:.82rem}
+.opt .t{text-align:right;font-size:.82rem;color:var(--slate)}
+.opt .t b{font:600 1rem var(--sans);color:var(--larch);font-style:normal;display:block}
+.opt.full{opacity:.45;cursor:not-allowed}
+.recap{background:var(--snow);border-radius:6px;padding:18px;margin-bottom:18px}
+.recap div{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:.95rem}
+.recap div.tot{border-top:1px solid var(--line);margin-top:6px;padding-top:12px;font-weight:600}
+.fld{display:grid;gap:6px;font-size:.85rem;color:var(--slate);margin-bottom:12px}
+.fld input,.fld textarea{font:16px var(--sans);min-height:48px;padding:10px 12px;border:1px solid #1B1D1B44;border-radius:6px;background:#fff;color:var(--ink)}
+.ok{border:1px solid var(--free);color:var(--free);padding:14px;border-radius:6px;margin-top:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.xp{height:auto}.xp-stage{position:relative;height:auto;padding:80px 0}.big,.cap{display:none}.b-in{clip-path:none}.steam,.wave{display:none}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#chambres">Aller au contenu</a>
+
+<nav id="nav" aria-label="Navigation principale">
+  <a class="logo" href="#top" translate="no"><b>Hôtel des Sources</b><small>Ovronnaz, 1'350 m</small></a>
+  <ul>
+    <li><a href="#chambres" data-i="n1">Chambres</a></li>
+    <li><a href="#saisons" data-i="n2">Saisons</a></li>
+    <li><a href="#table" data-i="n3">La table</a></li>
+    <li><a href="#bains" data-i="n4">Bains</a></li>
+  </ul>
+  <div class="side">
+    <div class="lang" role="group" aria-label="Langue"><button type="button" data-l="fr" aria-pressed="true">FR</button><button type="button" data-l="de" aria-pressed="false">DE</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+    <button class="btn book" type="button" data-open="1" data-i="cta">Réserver</button>
+    <button class="btn menu" type="button" id="menu" aria-expanded="false" aria-controls="sheet">Menu</button>
+  </div>
+</nav>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Menu">
+  <button class="btn ghost" type="button" id="close" style="position:absolute;top:16px;right:clamp(18px,6vw,48px)">Fermer</button>
+  <a href="#chambres" data-i="n1">Chambres</a><a href="#saisons" data-i="n2">Saisons</a><a href="#table" data-i="n3">La table</a><a href="#bains" data-i="n4">Bains</a>
+  <div class="lang" role="group" aria-label="Langue"><button type="button" data-l="fr" aria-pressed="true">FR</button><button type="button" data-l="de" aria-pressed="false">DE</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+</div>
+
+<main>
+<header class="hero st" id="top">
+  <div class="dz">
+    <div class="bgs" id="bgs">
+      <figure class="ph on"><img width="1600" height="1200" src="img/hero-1600.jpg" srcset="img/hero-1000.jpg 1000w, img/hero-1600.jpg 1600w, img/hero-2400.jpg 2400w" sizes="100vw" alt="Bassin extérieur chauffé devant l'hôtel en bois, sous la neige" fetchpriority="high"></figure>
+      <figure class="ph"><img width="1600" height="1067" src="img/menu-chambres-1600.jpg" alt="" decoding="async"></figure>
+      <figure class="ph"><img width="1600" height="1000" src="img/menu-bains-1600.jpg" alt="" decoding="async"></figure>
+      <figure class="ph"><img width="1600" height="1000" src="img/menu-table-1600.jpg" alt="" decoding="async"></figure>
+      <figure class="ph"><img width="1600" height="1000" src="img/menu-saisons-1600.jpg" alt="" decoding="async"></figure>
+    </div>
+    <div class="shade"></div>
+    <button class="spot" type="button" data-k="2" style="left:88%;top:67%" aria-label="Les bains"><i></i><span class="lbl">bains</span></button>
+    <button class="spot" type="button" data-k="1" style="left:22%;top:34%" aria-label="Les chambres"><i></i><span class="lbl">suites</span></button>
+    <button class="spot" type="button" data-k="3" style="left:44%;top:40%" aria-label="La table"><i></i><span class="lbl">table</span></button>
+    <div class="in wrap">
+      <h1 data-i="h1">Le temps <em>ralentit</em>.</h1>
+      <p class="lead" data-i="lead">Vingt-quatre chambres à trois minutes des bains thermaux d’Ovronnaz, face au Grand Muveran.</p>
+      <ul class="gm" id="gm" aria-label="Que voulez-vous faire ?">
+        <li class="hl" aria-hidden="true"></li>
+      </ul>
+      <p class="hint" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> pour choisir, <kbd>Entrée</kbd> pour ouvrir</p>
+    </div>
+  </div>
+  <i class="dk"></i>
+</header>
+
+<section class="intro st over" aria-labelledby="eau-t">
+  <div class="wrap"><p>Vingt-quatre chambres en bois de mélèze et d'arolle, une table de saison, et les bains au bout du chemin. On vient pour deux nuits, on reste pour quatre.</p></div>
+</section>
+<section class="xp" id="eau">
+  <div class="xp-stage">
+    <h2 id="eau-t"><span class="w l">là</span> <span class="w l">où</span> <span class="w l"><em>l’eau</em></span> <span class="slot" aria-hidden="true"><img src="img/bains-1000.jpg" alt="" loading="lazy" decoding="async"></span> <span class="w r">se</span> <span class="w r"><em>réchauffe</em></span></h2>
+    <figure class="big ph" aria-hidden="true"><img width="1600" height="1067" src="img/bains-1600.jpg" srcset="img/bains-1000.jpg 1000w, img/bains-1600.jpg 1600w, img/bains-2400.jpg 2400w" sizes="100vw" alt="" loading="lazy" decoding="async"></figure>
+    <div class="cap wrap"><h3>Les bains, à trois minutes à pied.</h3><p>Eau à 34 °C, bassins intérieur et extérieur. L'accès est compris dès deux nuits, peignoir et serviettes vous attendent en chambre.</p></div>
+  </div>
+</section>
+
+<section class="rooms st" id="chambres" aria-labelledby="ch-t">
+  <div class="dz">
+    <div class="wrap head">
+      <h2 id="ch-t">Trois façons de se poser</h2>
+      <p>Toutes en bois clair, toutes avec balcon, petit-déjeuner compris. <b>Choisissez une chambre pour la visiter en grand.</b></p>
+    </div>
+    <div class="cards" id="cards"></div>
+  </div>
+  <i class="dk"></i>
+</section>
+
+<section class="seasons st over" id="saisons" aria-labelledby="s-t">
+  <div class="dz">
+    <div class="sl4" id="sl4"></div>
+    <div class="shade"></div>
+    <div class="sprog" id="sprog" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+    <div class="in wrap">
+      <h2 id="s-t">La montagne, toute l'année</h2>
+      <div class="tabs" role="tablist" aria-label="Saison" id="tabs"></div>
+      <div class="stx" id="stx"></div>
+    </div>
+  </div>
+  <i class="dk"></i>
+</section>
+
+<section class="table st over" id="table" aria-labelledby="t-t">
+  <div class="dz">
+    <div class="wrap g">
+      <figure class="ph main" id="tframe"><img class="base on" width="1000" height="1250" src="img/table-1000.jpg" srcset="img/table-1000.jpg 1000w, img/table-1600.jpg 1600w" sizes="(max-width:900px) 92vw, 560px" alt="Verre de vin rouge sur la terrasse, montagnes au loin" loading="lazy" decoding="async"><figcaption id="tcap"></figcaption></figure>
+      <div>
+        <h2 id="t-t">Ce que la saison apporte</h2>
+        <p style="margin-top:20px;color:var(--slate)">Une carte courte qui change chaque semaine, des vins de Leytron et de Chamoson, à dix minutes en contrebas.</p>
+        <div class="menu-list" id="dishes"></div>
+        <p class="tip" id="tip"></p>
+        <p><b>Menu des Sources, 4 plats</b>, <span class="price">CHF&nbsp;89.–</span>, tous les soirs de 18&nbsp;h&nbsp;30 à 21&nbsp;h&nbsp;30</p>
+      </div>
+    </div>
+  </div>
+  <i class="dk"></i>
+</section>
+
+<section class="bains st over" id="bains" aria-labelledby="b-t">
+  <div class="b-stage" id="bstage">
+    <figure class="b-out"><img width="1600" height="1000" src="img/bains-dehors-1600.jpg" alt="Forêt sous la neige en hiver" loading="lazy" decoding="async"></figure>
+    <figure class="b-in" id="bin"><img width="1600" height="1000" src="img/bains-dedans-1600.jpg" alt="Bassin chaud à débordement au milieu de la neige" loading="lazy" decoding="async"></figure>
+    <div class="wave" id="wave" aria-hidden="true"><svg viewBox="0 0 2880 70" preserveAspectRatio="none"><path d="M0 35 Q180 5 360 35 T720 35 T1080 35 T1440 35 T1800 35 T2160 35 T2520 35 T2880 35 V70 H0Z" fill="#8FB3B0" fill-opacity=".55"/><path d="M0 45 Q240 20 480 45 T960 45 T1440 45 T1920 45 T2400 45 T2880 45 V70 H0Z" fill="#8FB3B0" fill-opacity=".35"/></svg></div>
+    <div class="steam" id="steam" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="b-copy">
+      <h2 class="sr" id="b-t">Les bains thermaux</h2>
+      <div class="temp" aria-hidden="true"><span id="tval">−4</span><sup>°C</sup></div>
+      <div class="bsteps" id="bsteps"><p>Dehors, la neige et −4 °C.</p><p>Trois minutes à pied, en peignoir.</p><p>Dans l’eau, 34 °C toute l’année.</p></div>
+    </div>
+  </div>
+  <div class="b-tiles">
+    <div class="wrap">
+      <div class="head"><h2>Choisissez votre bain</h2><p>Compris dès deux nuits, peignoir et serviettes en chambre. Touchez un bloc pour en savoir plus.</p></div>
+      <div class="tiles" id="tiles" data-a="0"></div>
+      <button class="btn light" type="button" data-open="1">Réserver un séjour avec les bains</button>
+    </div>
+  </div>
+</section>
+
+<section class="avis st over" id="avis" aria-labelledby="avis-t">
+  <div class="wrap">
+    <h2 id="avis-t">Ce qu’en disent les hôtes</h2>
+    <div class="g">
+      <figure><blockquote>« Se baigner dehors sous la neige, puis remonter en peignoir jusqu’à la chambre. Le plus beau week-end de notre hiver. »</blockquote><figcaption>Claire, France, en février</figcaption></figure>
+      <figure><blockquote>« Chambre névé : on voit le Grand Muveran depuis le lit. Petit-déjeuner avec la confiture d’abricot du Valais. »</blockquote><figcaption>Jonas, Allemagne, en juillet</figcaption></figure>
+      <figure><blockquote>« Accueil simple et précis, la navette pour Jorasse est à l’heure. Les enfants n’ont plus voulu sortir du bassin. »</blockquote><figcaption>Marco, Suisse, en décembre</figcaption></figure>
+    </div>
+    <p class="fine">Avis d’exemple, à remplacer par de vrais avis vérifiés (Google, Booking).</p>
+  </div>
+  <div class="access" id="acces">
+    <div class="wrap">
+      <h2>Au-dessus de la plaine, pas loin</h2>
+      <div class="g">
+        <div class="c"><b>25 min</b><span>de Sion ou de Martigny en voiture, sortie Riddes</span></div>
+        <div class="c"><b>30 min</b><span>en car postal depuis la gare de Riddes</span></div>
+        <div class="c"><b>5 min</b><span>en navette jusqu'aux pistes de Jorasse, l'hiver</span></div>
+        <div class="c"><b>2</b><span>bornes de recharge au parking couvert</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="g">
+      <div><div style="font:400 1.7rem var(--serif);color:#fff">Hôtel des Sources</div><p>Route des Bains 8, 1911 Ovronnaz<br>+41 27 000 00 00</p></div>
+      <div><p class="lab">Séjour</p><p>Chambres, bains, la table, saisons</p></div>
+      <div><p class="lab">Conditions</p><p>Annulation gratuite jusqu'à 7 jours avant l'arrivée. Taxe de séjour CHF&nbsp;3.50 par adulte et par nuit.</p></div>
+      <div><p class="lab">Lettre de l'hôtel</p><p style="margin:0">Quatre saisons, quatre nouvelles.</p><form class="nl" id="nl"><label for="em" class="sr">E-mail</label><input id="em" name="email" type="email" placeholder="nom@exemple.ch" autocomplete="email" spellcheck="false"><button type="submit">S'inscrire</button></form></div>
+    </div>
+    <div class="legal"><span>Client fictif, maquette VALAIS. Prix, disponibilités et horaires donnés à titre d'exemple.</span><span>Photos d'ambiance Pexels (médiathèque VALAIS et compléments), à remplacer par celles de l'hôtel.</span></div>
+  </div>
+</footer>
+<div class="note">Maquette, client fictif</div>
+
+
+<div class="rv" id="rv" role="dialog" aria-modal="true" aria-labelledby="rv-t" hidden>
+  <div class="rv-media" id="rvm">
+    <div id="rvs"></div>
+    <div class="rv-bars" id="rvb"></div>
+    <p class="rv-cap" id="rvc"></p>
+    <div class="rv-nav"><button type="button" id="rvp" aria-label="Photo précédente">←</button><button type="button" id="rvn" aria-label="Photo suivante">→</button></div>
+  </div>
+  <div class="rv-info" id="rvi">
+    <button class="rv-x" type="button" id="rvx" aria-label="Fermer la chambre">×</button>
+    <h2 id="rv-t"></h2>
+    <p class="rv-meta" id="rvmeta"></p>
+    <p class="rv-txt" id="rvtxt"></p>
+    <ul class="rv-eq" id="rveq"></ul>
+    <p class="rv-price" id="rvpr"></p>
+    <div><button class="btn" type="button" id="rvbook">Réserver cette chambre</button></div>
+    <div class="rv-other" id="rvo"></div>
+  </div>
+</div>
+
+<button class="btn pill" type="button" id="pill" data-open="1">Réserver, dès CHF&nbsp;260.–</button>
+<div class="mbar" id="mbar"><span>dès <b class="price">CHF&nbsp;260.–</b> / nuit</span><button class="btn" type="button" data-open="1">Voir les disponibilités</button></div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="ptitle" aria-hidden="true" inert>
+  <header><b id="ptitle">Votre séjour</b><button class="x" type="button" id="pclose" aria-label="Fermer">×</button></header>
+  <ol class="steps" id="steps"><li class="on">Dates</li><li>Chambre</li><li>Récapitulatif</li></ol>
+  <div class="pbody" id="pbody"></div>
+  <div class="pfoot"><div class="sum" id="sum"></div><div style="display:flex;gap:8px"><button class="btn ghost" type="button" id="back">Retour</button><button class="btn" type="button" id="fwd">Continuer</button></div></div>
+</aside>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const G = !RM && !!window.gsap;
+const HOVER = matchMedia('(hover:hover)').matches;
+const MOB = () => innerWidth <= 760;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const chf2 = n => 'CHF\u00a0' + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, "'");
+const chf = n => 'CHF\u00a0' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, "'") + '.–';
+if (G) { gsap.registerPlugin(ScrollTrigger); ScrollTrigger.config({ ignoreMobileResize: true }); }
+
+/* ---------- données client (variables du template) ---------- */
+const ROOMS = [
+  { id: 'mélèze', m2: 22, view: 'vue sur la vallée', beds: '2 personnes', max: 2, base: 260,
+    txt: 'Bois clair de mélèze, édredon en lin, un balcon sur la vallée du Rhône. La plus simple, la plus demandée.',
+    eq: ['Lit 160 × 200', 'Douche à l’italienne', 'Balcon plein sud', 'Peignoirs pour les bains'],
+    imgs: [['room1-1000', 'La chambre au petit matin'], ['room2-1000', 'Lits jumeaux possibles'], ['ch-meleze-3-1600', 'Linge à carreaux, fenêtre sur le village'], ['ch-meleze-4-1600', 'Sous le toit, tout en bois']] },
+  { id: 'névé', m2: 28, view: 'face au Grand Muveran', beds: '2 + 1 personnes', max: 3, base: 320,
+    txt: 'Une grande baie vitrée, le Grand Muveran dans l’axe du lit, et une baignoire tournée vers les sommets.',
+    eq: ['Baie vitrée 3 m', 'Baignoire face aux sommets', 'Canapé-lit', 'Machine à café'],
+    imgs: [['room3-1000', 'La baie sur les sommets'], ['ch-neve-2-1600', 'Le lit face au balcon'], ['ch-neve-3-1600', 'Le bain avec vue']] },
+  { id: 'arolle', m2: 42, view: 'suite, poêle et bain', beds: '2 + 2 personnes', max: 4, base: 460,
+    txt: 'Deux pièces en arolle qui sentent la forêt, un poêle à bois et un bain bouillonnant pour la fin de journée.',
+    eq: ['Deux pièces', 'Poêle à bois', 'Bain bouillonnant', 'Terrasse privative'],
+    imgs: [['room4-1000', 'Le salon en arolle'], ['ch-arolle-3-1600', 'La chambre et son lit en rondins'], ['ch-arolle-4-1600', 'Le bain bouillonnant'], ['room5-1000', 'Coin lecture près du poêle']] },
+];
+const SEASONS = [
+  { k: 'Hiver', img: 'hiver', acts: [['Ski à Jorasse', 'Navette à 5 minutes, retour skis aux pieds au village.'], ['Raquettes vers Loutze', 'Deux heures dans les mélèzes, thé chaud au chalet.'], ['Bains au crépuscule', 'Le bassin extérieur sous la neige, jusqu’à 20 h 30.']] },
+  { k: 'Printemps', img: 'printemps', acts: [['Le long des bisses', 'Sentiers plats au bord de l’eau, dès la fonte des neiges.'], ['Alpages en fleurs', 'Gentianes et crocus au-dessus de 1’600 m.'], ['Caves de Leytron', 'Dégustations chez les vignerons, à dix minutes.']] },
+  { k: 'Été', img: 'ete', acts: [['Cabane Rambert, 2’580 m', 'Une journée de marche, la vue sur les Alpes bernoises.'], ['Petit-déjeuner à l’alpage', 'Fromage du jour et confiture d’abricot.'], ['Nuits fraîches', 'Dormir à 1’350 m quand la plaine étouffe.']] },
+  { k: 'Automne', img: 'automne', acts: [['Vendanges à Leytron', 'Une matinée dans les vignes avec un vigneron voisin.'], ['Mélèzes dorés', 'La forêt vire au jaune fin octobre.'], ['Brisolée', 'Châtaignes, fromage et vin nouveau en terrasse.']] },
+];
+const DISHES = [
+  ['Velouté de courge, châtaigne grillée', 'entrée', 16, 'plat-veloute'],
+  ['Omble chevalier, beurre noisette, poireau', 'poisson', 39, 'plat-omble'],
+  ['Filet de bœuf d’Hérens, pommes de terre de montagne', 'viande', 52, 'plat-boeuf'],
+  ['Poire à botzi pochée, glace au génépi', 'dessert', 14, 'plat-poires'],
+];
+const TILES = [
+  ['Bassin extérieur', 'bassin-ext-1000', 'L’eau à 34 °C, la neige au bord du bassin, le Grand Muveran en face. Le plus beau moment : le soir, quand la vapeur monte.'],
+  ['Bain nordique', 'bain-nordique-1000', 'Une cuve en bois chauffée au feu, sur la terrasse de l’hôtel. Sur réservation, pour deux à quatre personnes.'],
+  ['Bain en chambre', 'bain-prive-1000', 'La suite arolle a son propre bain bouillonnant. Pour les autres chambres : baignoire face aux sommets dans la névé.'],
+  ['Infos pratiques', 'spa-1000', '<dl><dt>Distance</dt><dd>3 minutes à pied, chemin déneigé</dd><dt>Horaires</dt><dd>Tous les jours, 8 h à 20 h 30</dd><dt>Accès</dt><dd>Compris dès deux nuits, sinon CHF 24.– la journée</dd></dl>'],
+];
+const MENU = [
+  { t: 'Réserver un séjour', m: 'dès CHF\u00a0260.– / nuit', go: 'book', cls: 'go' },
+  { t: 'Les chambres', m: 'trois façons de se poser', go: '#chambres' },
+  { t: 'Les bains', m: '34 °C, à 3 min', go: '#bains' },
+  { t: 'La table', m: 'menu de saison', go: '#table' },
+  { t: 'Les saisons', m: 'que faire ici', go: '#saisons' },
+];
+
+/* ---------- défilement doux (ordinateur) ---------- */
+let lenis = null;
+if (G && window.Lenis && matchMedia('(pointer:fine) and (min-width:900px)').matches) {
+  lenis = new Lenis({ lerp: .09 });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(t => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+}
+const toY = (y, d = 1.2) => { if (lenis) lenis.scrollTo(y, { duration: d }); else scrollTo({ top: y, behavior: RM ? 'auto' : 'smooth' }); };
+const go = h => { const t = document.querySelector(h); if (!t) return; const y = t.getBoundingClientRect().top + scrollY + (h === '#saisons' || h === '#bains' ? 30 : -60); toY(Math.max(0, y), 1.4); };
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault(); closeSheet(); go(a.getAttribute('href')); });
+
+/* ---------- menu mobile ---------- */
+const sheet = $('#sheet'), menu = $('#menu');
+function closeSheet() { if (!sheet.classList.contains('open')) return; sheet.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); menu.focus(); }
+menu.onclick = () => { sheet.classList.add('open'); menu.setAttribute('aria-expanded', 'true'); $('#close').focus(); };
+$('#close').onclick = closeSheet;
+
+/* ---------- langues ---------- */
+const T = {
+  de: { n1: 'Zimmer', n2: 'Jahreszeiten', n3: 'Restaurant', n4: 'Bäder', cta: 'Buchen', h1: 'Die Zeit wird langsamer.', lead: 'Vierundzwanzig Zimmer, drei Minuten von den Thermalbädern von Ovronnaz, mit Blick auf den Grand Muveran.' },
+  en: { n1: 'Rooms', n2: 'Seasons', n3: 'Dining', n4: 'Baths', cta: 'Book', h1: 'Time slows down.', lead: 'Twenty-four rooms, three minutes from the Ovronnaz thermal baths, facing the Grand Muveran.' }
+};
+const fr = {}; $$('[data-i]').forEach(el => fr[el.dataset.i] ??= el.innerHTML);
+$$('.lang button').forEach(b => b.onclick = () => {
+  const l = b.dataset.l; document.documentElement.lang = l;
+  $$('.lang button').forEach(x => x.setAttribute('aria-pressed', x.dataset.l === l));
+  $$('[data-i]').forEach(el => { const v = (T[l] || {})[el.dataset.i]; el.innerHTML = v ? esc(v) : fr[el.dataset.i]; });
+});
+
+/* ---------- accueil : menu de jeu ---------- */
+const cur = '<svg class="cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l9 8-9 8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const gm = $('#gm'), hl = gm.querySelector('.hl'), hero = $('.hero');
+gm.insertAdjacentHTML('beforeend', MENU.map((m, i) => `<li class="${m.cls || ''}" data-k="${i}"><button type="button">${cur}<span class="t">${esc(m.t)}</span><span class="m">${esc(m.m)}</span></button></li>`).join(''));
+const items = $$('#gm li[data-k]'), bgs = $$('#bgs .ph');
+let sel = 0;
+function select(i) {
+  sel = (i + items.length) % items.length;
+  items.forEach((li, k) => li.classList.toggle('on', k === sel));
+  const li = items[sel]; hl.style.transform = `translateY(${li.offsetTop}px)`; hl.style.height = li.offsetHeight + 'px';
+  bgs.forEach((f, k) => f.classList.toggle('on', k === sel));
+  hero.classList.toggle('away', sel !== 0);
+  $$('.spot').forEach(s => s.classList.toggle('lit', +s.dataset.k === sel));
+}
+function activate(i) { const m = MENU[i]; if (m.go === 'book') openPanel(); else go(m.go); }
+items.forEach((li, i) => {
+  const b = li.querySelector('button');
+  if (HOVER) li.addEventListener('mouseenter', () => select(i));
+  b.addEventListener('focus', () => select(i));
+  b.addEventListener('click', () => { select(i); activate(i); });
+});
+$$('.spot').forEach(s => {
+  s.addEventListener('mouseenter', () => { items.forEach((li, k) => li.classList.toggle('on', k === +s.dataset.k)); s.classList.add('lit'); });
+  s.addEventListener('mouseleave', () => select(sel));
+  s.addEventListener('click', () => activate(+s.dataset.k));
+});
+addEventListener('keydown', e => {
+  if (scrollY > innerHeight * .5 || $('.panel.on') || !$('#rv').hidden || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+  if (e.key === 'ArrowDown') { e.preventDefault(); select(sel + 1); items[sel].querySelector('button').focus({ preventScroll: true }); }
+  if (e.key === 'ArrowUp') { e.preventDefault(); select(sel - 1); items[sel].querySelector('button').focus({ preventScroll: true }); }
+});
+addEventListener('resize', () => select(sel));
+document.fonts?.ready.then(() => select(sel));
+select(0);
+
+/* ---------- nav, pastille, barre mobile ---------- */
+const nav = $('#nav'), pill = $('#pill'), mbar = $('#mbar');
+const onScroll = () => { const y = scrollY; nav.classList.toggle('solid', y > innerHeight * .75); pill.classList.toggle('on', y > innerHeight * .9); mbar.classList.toggle('on', y > innerHeight * .6); };
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+/* ---------- chambres : sélection ---------- */
+$('#cards').innerHTML = ROOMS.map((r, i) => `<button type="button" class="rc" data-rv="${i}" aria-label="Visiter la chambre ${esc(r.id)}"><img width="1000" height="1250" src="img/${r.imgs[0][0]}.jpg" alt="" loading="lazy" decoding="async"><span class="ri"><b>${esc(r.id)}</b><span class="rm">${r.m2} m², ${esc(r.view)}, ${esc(r.beds)}</span><span class="rp" data-pr="${i}">dès <span class="price">${chf(r.base)}</span> / nuit</span><span class="go">Visiter la chambre</span></span></button>`).join('');
+
+/* ---------- chambre plein écran ---------- */
+const rv = $('#rv');
+let rvRoom = 0, rvSlide = 0, rvTimer = null, rvFrom = null, rvTl = null;
+const SLIDE = 4.5;
+function fillRoom(i) {
+  rvRoom = i; const r = ROOMS[i];
+  $('#rvs').innerHTML = r.imgs.map(([f, a], k) => `<figure class="sl${k ? '' : ' on'}"><img src="img/${f}.jpg" alt="${esc(a)}"${k ? ' loading="lazy"' : ''} decoding="async"></figure>`).join('');
+  $('#rvb').innerHTML = r.imgs.map(() => '<i><b></b></i>').join('');
+  $('#rv-t').textContent = r.id;
+  $('#rvmeta').textContent = `${r.m2} m², ${r.view}, ${r.beds}`;
+  $('#rvtxt').textContent = r.txt;
+  $('#rveq').innerHTML = r.eq.map(x => `<li>${esc(x)}</li>`).join('');
+  const n = S.ci && S.co ? nightsBetween(S.ci, S.co) : 0;
+  $('#rvpr').innerHTML = n >= 2 && S.touched ? (free(i) ? `<span class="price">${chf(total(i))}</span> pour vos ${n} nuits` : 'Complète à vos dates, essayez d’autres dates') : `dès <span class="price">${chf(r.base)}</span> la nuit, petit-déjeuner compris`;
+  $('#rvo').innerHTML = 'Autres chambres : ' + ROOMS.map((x, k) => k === i ? '' : `<button type="button" data-sw="${k}">${esc(x.id)}</button>`).join('');
+  show(0);
+}
+function show(k) {
+  const n = ROOMS[rvRoom].imgs.length; rvSlide = (k + n) % n;
+  $$('#rvs .sl').forEach((s, j) => s.classList.toggle('on', j === rvSlide));
+  $('#rvc').textContent = ROOMS[rvRoom].imgs[rvSlide][1];
+  $$('#rvb i').forEach((b, j) => { b.classList.toggle('done', j < rvSlide); b.firstChild.style.transform = j < rvSlide ? 'scaleX(1)' : 'scaleX(0)'; });
+  clearTimeout(rvTimer); if (rvTl) rvTl.kill();
+  const img = $$('#rvs .sl img')[rvSlide];
+  if (G) {
+    gsap.fromTo(img, { scale: 1.1 }, { scale: 1, duration: SLIDE + 1, ease: 'none' });
+    rvTl = gsap.fromTo($$('#rvb i b')[rvSlide], { scaleX: 0 }, { scaleX: 1, duration: SLIDE, ease: 'none', onComplete: () => show(rvSlide + 1) });
+  }
+}
+const cardRect = i => { const c = $(`.rc[data-rv="${i}"]`); if (!c) return null; const r = c.getBoundingClientRect(); return `inset(${Math.max(0, r.top)}px ${Math.max(0, innerWidth - r.right)}px ${Math.max(0, innerHeight - r.bottom)}px ${Math.max(0, r.left)}px round 12px)`; };
+function openRoom(i) {
+  rvFrom = document.activeElement; fillRoom(i);
+  rv.hidden = false; document.body.style.overflow = 'hidden'; if (lenis) lenis.stop();
+  if (G) {
+    gsap.fromTo(rv, { clipPath: cardRect(i) || 'inset(0 0 0 0 round 0px)' }, { clipPath: 'inset(0px 0px 0px 0px round 0px)', duration: .6, ease: 'expo.inOut', overwrite: true });
+    gsap.from('#rvi > *', { opacity: 0, y: 20, duration: .5, stagger: .04, delay: .28, ease: 'power3.out' });
+  }
+  setTimeout(() => $('#rvx').focus({ preventScroll: true }), 60);
+}
+let rvClosing = false;
+function closeRoom(then) {
+  if (rv.hidden || rvClosing) return;
+  rvClosing = true;
+  if (rvTl) rvTl.kill();
+  const done = () => { rvClosing = false; rv.hidden = true; rv.style.clipPath = ''; document.body.style.overflow = ''; if (lenis) lenis.start(); if (then) then(); else if (rvFrom) rvFrom.focus({ preventScroll: true }); };
+  if (G) gsap.to(rv, { clipPath: cardRect(rvRoom) || 'inset(50% 50% 50% 50%)', duration: .45, ease: 'expo.in', overwrite: true, onComplete: done }); else done();
+}
+$('#cards').addEventListener('click', e => { const c = e.target.closest('[data-rv]'); if (c) openRoom(+c.dataset.rv); });
+$('#rvx').onclick = () => closeRoom();
+$('#rvn').onclick = () => show(rvSlide + 1);
+$('#rvp').onclick = () => show(rvSlide - 1);
+$('#rvo').addEventListener('click', e => { const b = e.target.closest('[data-sw]'); if (!b) return; const k = +b.dataset.sw; if (G) gsap.to('#rvs, #rvi > *:not(.rv-x)', { opacity: 0, duration: .2, onComplete: () => { fillRoom(k); gsap.to('#rvs, #rvi > *', { opacity: 1, duration: .45, stagger: .03 }); } }); else fillRoom(k); });
+$('#rvbook').onclick = () => { const k = rvRoom; closeRoom(() => openPanel(k)); };
+$('#rvm').addEventListener('mouseenter', () => rvTl && rvTl.pause());
+$('#rvm').addEventListener('mouseleave', () => rvTl && rvTl.resume());
+let sx = null; $('#rvm').addEventListener('pointerdown', e => { sx = e.clientX; });
+$('#rvm').addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) show(rvSlide + (dx < 0 ? 1 : -1)); });
+rv.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') show(rvSlide + 1); if (e.key === 'ArrowLeft') show(rvSlide - 1);
+  if (e.key === 'Tab') { const f = [...rv.querySelectorAll('button')].filter(x => x.offsetParent); const a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
+});
+
+/* ---------- saisons ---------- */
+$('#sl4').innerHTML = SEASONS.map((s, i) => `<figure class="ph" style="z-index:${i}"><img width="1600" height="900" src="img/${s.img}-1600.jpg" srcset="img/${s.img}-1000.jpg 1000w, img/${s.img}-1600.jpg 1600w" sizes="100vw" alt="" loading="lazy" decoding="async"></figure>`).join('');
+$('#tabs').innerHTML = SEASONS.map((s, i) => `<button type="button" role="tab" id="tab${i}" aria-controls="stx" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${s.k}</button>`).join('');
+$('#stx').innerHTML = SEASONS.map((s, i) => `<div class="acts" data-s="${i}" ${i ? 'aria-hidden="true"' : ''}>${s.acts.map(([t, d]) => `<div><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join('')}</div>`).join('');
+let sIdx = 0, sST = null;
+function markSeason(i) {
+  if (i === sIdx) return; sIdx = i;
+  $$('#tabs button').forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; });
+  $$('#stx .acts').forEach((a, k) => a.toggleAttribute('aria-hidden', k !== i));
+}
+function staticSeason(i) { // sans animation
+  markSeason(i); sIdx = i;
+  $$('#sl4 .ph').forEach((f, k) => { f.style.opacity = k === i ? 1 : 0; f.style.transition = 'opacity .6s'; });
+  $$('#stx .acts').forEach((a, k) => { a.style.opacity = k === i ? 1 : 0; a.style.visibility = k === i ? 'visible' : 'hidden'; });
+}
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const i = +b.id.slice(3); if (sST) toY(sST.start + (sST.end - sST.start) * i / 3, 1.6); else staticSeason(i); });
+$('#tabs').addEventListener('keydown', e => { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; const i = (sIdx + (e.key === 'ArrowRight' ? 1 : 3)) % 4; $$('#tabs button')[i].click(); $$('#tabs button')[i].focus(); });
+
+/* ---------- la table ---------- */
+$('#dishes').innerHTML = DISHES.map(([n, k, p, img]) => `<button type="button" class="dishrow" data-img="${img}" aria-expanded="false"><span class="n">${esc(n)}<small>${k}</small></span><b class="price">CHF&nbsp;${p}.–</b></button>`).join('');
+$('#tframe').insertAdjacentHTML('afterbegin', DISHES.map(([n, k, p, img]) => `<img class="d" data-d="${img}" src="img/${img}-800.jpg" width="800" height="1000" alt="${esc(n)}" loading="lazy" decoding="async">`).join(''));
+$('#tip').textContent = HOVER ? 'Survolez un plat pour le voir.' : 'Touchez un plat pour le voir.';
+const tframe = $('#tframe'), tcap = $('#tcap');
+function plate(img) { // le cadre du verre de vin devient le plat choisi
+  $$('#tframe > img').forEach(i => i.classList.toggle('on', img ? i.dataset.d === img : i.classList.contains('base')));
+  tframe.classList.toggle('dish', !!img);
+  $$('.dishrow').forEach(r => { const on = r.dataset.img === img; r.classList.toggle('on', on); r.setAttribute('aria-expanded', on); });
+  const d = DISHES.find(x => x[3] === img); if (d) tcap.innerHTML = `<span>${esc(d[0])}</span><b>CHF ${d[2]}.–</b>`;
+}
+const dl = $('#dishes');
+if (HOVER) {
+  dl.addEventListener('mouseover', e => { const r = e.target.closest('.dishrow'); if (r) plate(r.dataset.img); });
+  dl.addEventListener('mouseleave', () => plate(null));
+  DISHES.forEach(d => { const i = new Image(); i.src = `img/${d[3]}-800.jpg`; });
+}
+dl.addEventListener('focusin', e => { const r = e.target.closest('.dishrow'); if (r) plate(r.dataset.img); });
+dl.addEventListener('click', e => { const r = e.target.closest('.dishrow'); if (r) plate(r.dataset.img); });
+
+/* ---------- les bains : blocs cliquables ---------- */
+const tiles = $('#tiles');
+tiles.innerHTML = TILES.map(([t, img, d], i) => `<button type="button" class="tile" data-t="${i}" aria-expanded="${i === 0}"><img src="img/${img}.jpg" alt="" loading="lazy" decoding="async"><span class="plus" aria-hidden="true">+</span><span class="tc"><span class="tt">${t}</span><span class="td">${d}</span></span></button>`).join('');
+const setTile = i => { tiles.dataset.a = i; $$('.tile').forEach((t, k) => t.setAttribute('aria-expanded', k === i)); };
+tiles.addEventListener('click', e => { const t = e.target.closest('.tile'); if (t) setTile(+t.dataset.t); });
+if (HOVER) tiles.addEventListener('mouseover', e => { const t = e.target.closest('.tile'); if (t && !MOB()) setTile(+t.dataset.t); });
+
+/* ---------- moteur de réservation (prix et disponibilités d'exemple) ---------- */
+const now = new Date();
+const day0 = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+const today = day0(now);
+const addD = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+const nightsBetween = (a, b) => Math.round((b - a) / 864e5);
+const fmt = d => `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}.${d.getFullYear()}`;
+const high = d => { const m = d.getMonth() + 1, x = d.getDate(); return (m === 12 && x >= 19) || (m === 1 && x <= 4) || (m === 2 && x >= 6) || (m === 3 && x === 1); };
+const factor = d => (high(d) ? 1.35 : 1) * ([5, 6].includes(d.getDay()) ? 1.15 : 1);
+const nightly = (r, d) => Math.round(ROOMS[r].base * factor(d) / 5) * 5;
+const seed = d => { const x = Math.sin(d.getFullYear() * 400 + d.getMonth() * 37 + d.getDate() * 13) * 1e4; return x - Math.floor(x); };
+const booked = d => seed(d) < .14;
+const roomFull = (r, d) => booked(d) || seed(addD(d, r * 3)) < .08;
+const S = { ci: null, co: null, ad: 2, ch: 0, room: null, step: 1, touched: false, m0: new Date(today.getFullYear(), today.getMonth(), 1) };
+(() => { let d = addD(today, 7); for (let k = 0; k < 60; k++, d = addD(d, 1)) if (!booked(d) && !booked(addD(d, 1))) { S.ci = d; S.co = addD(d, 2); break; } })();
+const total = r => { let t = 0; for (let d = S.ci; d < S.co; d = addD(d, 1)) t += nightly(r, d); return t; };
+const free = r => { for (let d = S.ci; d < S.co; d = addD(d, 1)) if (roomFull(r, d)) return false; return ROOMS[r].max >= S.ad + S.ch; };
+const guestsTxt = () => `${S.ad} adulte${S.ad > 1 ? 's' : ''}${S.ch ? `, ${S.ch} enfant${S.ch > 1 ? 's' : ''}` : ''}`;
+function syncCards() {
+  const n = S.ci && S.co ? nightsBetween(S.ci, S.co) : 0;
+  $$('[data-pr]').forEach(el => { const r = +el.dataset.pr; el.innerHTML = n >= 2 && S.touched ? (free(r) ? `<span class="price">${chf(total(r))}</span> pour ${n} nuits` : 'complète à vos dates') : `dès <span class="price">${chf(ROOMS[r].base)}</span> / nuit`; });
+}
+const monthHTML = m => {
+  const first = new Date(m.getFullYear(), m.getMonth(), 1), n = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
+  const off = (first.getDay() + 6) % 7;
+  let h = `<div class="m"><h4>${first.toLocaleDateString('fr-CH', { month: 'long', year: 'numeric' })}</h4><div class="grid">` + ['lu', 'ma', 'me', 'je', 've', 'sa', 'di'].map(x => `<span class="dow">${x}</span>`).join('') + '<span></span>'.repeat(off);
+  for (let i = 1; i <= n; i++) {
+    const d = new Date(m.getFullYear(), m.getMonth(), i), past = d < today, bk = booked(d);
+    const sel = (S.ci && +d === +S.ci) || (S.co && +d === +S.co), inn = S.ci && S.co && d > S.ci && d < S.co;
+    const label = `${d.toLocaleDateString('fr-CH', { weekday: 'long', day: 'numeric', month: 'long' })}${bk ? ', complet' : `, dès ${nightly(0, d)} francs`}`;
+    h += `<button type="button" class="day${bk ? ' bk' : ''}${sel ? ' sel' : ''}${inn ? ' in' : ''}" data-d="${+d}" ${past ? 'disabled' : ''} aria-label="${label}" aria-pressed="${!!sel}">${i}<small>${past || bk ? '' : nightly(0, d)}</small></button>`;
+  }
+  return h + '</div></div>';
+};
+function render() {
+  const b = $('#pbody');
+  $$('#steps li').forEach((li, k) => li.classList.toggle('on', k < S.step));
+  const nights = S.ci && S.co ? nightsBetween(S.ci, S.co) : 0;
+  if (S.step === 1) {
+    const m1 = new Date(S.m0.getFullYear(), S.m0.getMonth() + 1, 1);
+    b.innerHTML = `<div class="cal-nav"><button type="button" id="mprev" aria-label="Mois précédent" ${+S.m0 <= +new Date(today.getFullYear(), today.getMonth(), 1) ? 'disabled' : ''}>←</button><span class="fine">${S.ci && !S.co ? 'Choisissez le départ' : 'Choisissez l’arrivée'}, 2 nuits minimum</span><button type="button" id="mnext" aria-label="Mois suivant">→</button></div>
+      <div class="months">${monthHTML(S.m0)}${monthHTML(m1)}</div>
+      <div class="legend"><span><i style="background:var(--free)"></i>prix par nuit, chambre mélèze</span><span><i style="background:var(--booked)"></i>complet</span><span><i style="background:var(--forest)"></i>votre séjour</span></div>
+      <div class="guests"><div><span>Adultes</span><span class="stp"><button type="button" data-g="ad" data-v="-1" aria-label="Un adulte de moins">−</button><output>${S.ad}</output><button type="button" data-g="ad" data-v="1" aria-label="Un adulte de plus">+</button></span></div>
+      <div><span>Enfants <small class="fine">(0 à 12 ans)</small></span><span class="stp"><button type="button" data-g="ch" data-v="-1" aria-label="Un enfant de moins">−</button><output>${S.ch}</output><button type="button" data-g="ch" data-v="1" aria-label="Un enfant de plus">+</button></span></div></div>`;
+    $('#fwd').textContent = 'Continuer'; $('#fwd').disabled = !(nights >= 2); $('#back').style.display = 'none';
+    $('#sum').innerHTML = nights ? `${fmt(S.ci)} au ${fmt(S.co)}, ${nights} nuits<b>dès ${chf(total(0))}</b>` : 'Choisissez vos dates<b>dès CHF\u00a0260.– / nuit</b>';
+  } else if (S.step === 2) {
+    b.innerHTML = `<p class="fine" style="margin-top:0">${fmt(S.ci)} au ${fmt(S.co)}, ${nights} nuits, ${guestsTxt()}</p>` + ROOMS.map((r, i) => { const ok = free(i); return `<label class="opt${ok ? '' : ' full'}"><input type="radio" name="room" value="${i}" ${S.room === i ? 'checked' : ''} ${ok ? '' : 'disabled'}><span><b>${esc(r.id)}</b><small>${r.m2} m², ${esc(r.view)}</small><small>${esc(r.beds)}</small></span><span class="t">${ok ? `<b>${chf(total(i))}</b>${nights} nuits` : 'complète<br>ces dates'}</span></label>`; }).join('');
+    $('#fwd').textContent = 'Continuer'; $('#fwd').disabled = S.room === null || !free(S.room); $('#back').style.display = '';
+    $('#sum').innerHTML = S.room !== null && free(S.room) ? `${esc(ROOMS[S.room].id)}, ${nights} nuits<b>${chf(total(S.room))}</b>` : 'Choisissez une chambre<b>&nbsp;</b>';
+  } else {
+    const t = total(S.room), tax = 3.5 * S.ad * nights;
+    b.innerHTML = `<div class="recap"><div><span>Chambre</span><b style="font:italic 400 1.2rem var(--serif)">${esc(ROOMS[S.room].id)}</b></div><div><span>Dates</span><span>${fmt(S.ci)} au ${fmt(S.co)}</span></div><div><span>Personnes</span><span>${guestsTxt()}</span></div><div><span>${nights} nuits, petit-déjeuner et bains compris</span><span>${chf(t)}</span></div><div><span>Taxe de séjour</span><span>${chf2(tax)}</span></div><div class="tot"><span>Total</span><span>${chf2(t + tax)}</span></div></div>
+      <form id="req" novalidate><label class="fld">Nom et prénom<input id="r-name" name="name" autocomplete="name" required></label><label class="fld">E-mail<input id="r-mail" name="email" type="email" autocomplete="email" spellcheck="false" required></label><label class="fld">Une demande ? (optionnel)<textarea id="r-note" name="note" rows="3"></textarea></label></form>
+      <p class="fine">Annulation gratuite jusqu'à 7 jours avant l'arrivée. Paiement à l'hôtel.</p><div id="okmsg" role="status"></div>`;
+    $('#fwd').textContent = 'Demander la réservation'; $('#fwd').disabled = false; $('#back').style.display = '';
+    $('#sum').innerHTML = `${esc(ROOMS[S.room].id)}, ${nights} nuits<b>${chf2(t + tax)}</b>`;
+  }
+  syncCards();
+}
+$('#pbody').addEventListener('click', e => {
+  const d = e.target.closest('.day'); const g = e.target.closest('[data-g]');
+  if (d && !d.disabled) {
+    const x = new Date(+d.dataset.d);
+    if (!S.ci || S.co || x <= S.ci) { if (booked(x)) return; S.ci = x; S.co = null; }
+    else { let ok = nightsBetween(S.ci, x) >= 2; for (let k = S.ci; k < x; k = addD(k, 1)) if (booked(k)) ok = false; if (ok) S.co = x; else if (!booked(x)) { S.ci = x; S.co = null; } }
+    S.room = null; S.touched = true; render(); const again = $(`.day[data-d="${+x}"]`); if (again) again.focus();
+  }
+  if (g) { const k = g.dataset.g; S[k] = Math.max(k === 'ad' ? 1 : 0, Math.min(k === 'ad' ? 6 : 4, S[k] + +g.dataset.v)); render(); }
+  if (e.target.id === 'mprev') { S.m0 = new Date(S.m0.getFullYear(), S.m0.getMonth() - 1, 1); render(); }
+  if (e.target.id === 'mnext') { S.m0 = new Date(S.m0.getFullYear(), S.m0.getMonth() + 1, 1); render(); }
+});
+$('#pbody').addEventListener('change', e => { if (e.target.name === 'room') { S.room = +e.target.value; render(); } });
+$('#fwd').onclick = () => {
+  if (S.step < 3) { S.step++; render(); $('#pbody').scrollTop = 0; return; }
+  const n = $('#r-name'), m = $('#r-mail');
+  if (!n.value.trim() || !/^\S+@\S+\.\S+$/.test(m.value)) { $('#okmsg').innerHTML = '<p class="fine" style="color:#8a2b2b">Indiquez votre nom et un e-mail valide.</p>'; (!n.value.trim() ? n : m).focus(); return; }
+  $('#okmsg').innerHTML = `<div class="ok">Demande envoyée (maquette). L'hôtel confirme par e-mail à ${esc(m.value)} sous 24 h.</div>`;
+  $('#fwd').disabled = true;
+};
+$('#back').onclick = () => { S.step = Math.max(1, S.step - 1); render(); };
+let lastFocus = null;
+const panel = $('#panel'), scrim = $('#scrim');
+function openPanel(room) {
+  lastFocus = document.activeElement;
+  if (room !== undefined) { S.room = room; S.step = S.ci && S.co && S.touched ? (free(room) ? 3 : 2) : 1; } else S.step = 1;
+  render(); panel.inert = false; panel.setAttribute('aria-hidden', 'false'); panel.classList.add('on'); scrim.classList.add('on');
+  document.body.style.overflow = 'hidden'; if (lenis) lenis.stop();
+  setTimeout(() => $('#pclose').focus(), 50);
+}
+function closePanel() {
+  panel.classList.remove('on'); scrim.classList.remove('on'); panel.inert = true; panel.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = ''; if (lenis) lenis.start(); if (lastFocus) lastFocus.focus({ preventScroll: true });
+}
+document.addEventListener('click', e => { const o = e.target.closest('[data-open]'); if (o) openPanel(); });
+$('#pclose').onclick = closePanel; scrim.onclick = closePanel;
+addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (panel.classList.contains('on')) closePanel(); else if (!rv.hidden) closeRoom(); else closeSheet(); });
+panel.addEventListener('keydown', e => { if (e.key !== 'Tab') return; const f = [...panel.querySelectorAll('button:not([disabled]),input:not([disabled]),textarea,[tabindex="0"]')].filter(x => x.offsetParent); if (!f.length) return; const a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } });
+syncCards();
+$('#nl').addEventListener('submit', e => { e.preventDefault(); e.target.querySelector('button').textContent = 'Merci !'; });
+
+/* ---------- motion ---------- */
+// ordre d'empilement : chaque bloc passe au-dessus du précédent
+$$('main > *').forEach((s, i) => { s.style.zIndex = i + 1; });
+
+if (!G) { staticSeason(0); $('#tval').textContent = '34'; $$('#bsteps p').forEach((p, k) => { p.style.opacity = k === 2 ? 1 : 0; }); }
+else {
+  // entrée de l'accueil : le menu se compose ligne par ligne
+  gsap.from('.hero h1', { opacity: 0, y: 30, duration: .9, ease: 'power3.out', delay: .1 });
+  gsap.from('.hero .lead', { opacity: 0, y: 20, duration: .8, ease: 'power3.out', delay: .25 });
+  gsap.from('#gm li[data-k]', { opacity: 0, x: -24, duration: .6, ease: 'power3.out', stagger: .07, delay: .4 });
+  gsap.from('#gm .hl', { opacity: 0, duration: .5, delay: .8 });
+  gsap.from('.spot', { opacity: 0, scale: .6, duration: .6, stagger: .12, delay: 1, ease: 'expo.out' });
+
+  // PROFONDEUR : le bloc reste en place, recule et s'assombrit pendant que le suivant glisse par-dessus
+  const depth = el => {
+    const dz = el.querySelector('.dz'), dk = el.querySelector('.dk');
+    ScrollTrigger.create({ trigger: el, start: () => el.offsetHeight > innerHeight ? 'bottom bottom' : 'top top', end: () => '+=' + innerHeight, pin: true, pinSpacing: false });
+    gsap.timeline({ scrollTrigger: { trigger: el, start: () => el.offsetHeight > innerHeight ? 'bottom bottom' : 'top top', end: () => '+=' + innerHeight, scrub: true } })
+      .to(dz, { scale: .9, yPercent: -3, ease: 'none' }, 0)
+      .to(dk, { opacity: .6, ease: 'none' }, 0);
+  };
+  depth($('.hero'));
+
+  // SIGNATURE : la photo entre les mots s'ouvre en plein écran
+  document.documentElement.classList.add('js-xp');
+  const slot = $('.slot'), big = $('.big'), stage = $('.xp-stage');
+  const geo = () => { const s = slot.getBoundingClientRect(), g = stage.getBoundingClientRect(); return { sc: s.width / g.width, x: s.left + s.width / 2 - (g.left + g.width / 2), y: s.top + s.height / 2 - (g.top + g.height / 2) }; };
+  const fitSlot = () => { const g = stage.getBoundingClientRect(); slot.style.height = (slot.offsetWidth * g.height / g.width) + 'px'; };
+  fitSlot();
+  gsap.timeline({ scrollTrigger: { trigger: '.xp', start: 'top top', end: 'bottom bottom', scrub: .6, invalidateOnRefresh: true, onRefreshInit: fitSlot } })
+    .fromTo(big, { x: () => geo().x, y: () => geo().y, scale: () => geo().sc }, { x: 0, y: 0, scale: 1, ease: 'power2.inOut', duration: 1 }, 0)
+    .to('.xp .l', { xPercent: -60, opacity: 0, ease: 'power2.in', duration: .55, stagger: .03 }, 0)
+    .to('.xp .r', { xPercent: 60, opacity: 0, ease: 'power2.in', duration: .55, stagger: .03 }, 0)
+    .to(big, { '--shade': 1, duration: .3 }, .75)
+    .fromTo('.cap', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .3 }, .8)
+    .to({}, { duration: .25 });
+
+  // chambres : les cartes montent en éventail, puis le bloc recule sous les saisons
+  gsap.from('.rc', { y: 80, opacity: 0, rotation: (i) => (i - 1) * 2, duration: 1, stagger: .1, ease: 'expo.out', scrollTrigger: { trigger: '#cards', start: 'top 85%', once: true } });
+  depth($('.rooms'));
+
+  // SAISONS LENTES : section tenue à l'écran, chaque saison se lève lentement (retard de 1,8 s sur le scroll) et se cale toute seule
+  const layers = $$('#sl4 .ph'), acts = $$('#stx .acts'), bars = $$('#sprog i b');
+  gsap.set(layers.slice(1), { clipPath: 'inset(100% 0% 0% 0%)' });
+  gsap.set(layers.map(l => l.querySelector('img')), { scale: 1.18 });
+  gsap.set(layers[0].querySelector('img'), { scale: 1.05 });
+  gsap.set(acts.slice(1), { opacity: 0, y: 40 });
+  const stl = gsap.timeline({ defaults: { ease: 'none' } });
+  for (let i = 1; i < 4; i++) {
+    const at = i - 1;
+    stl.to(layers[i], { clipPath: 'inset(0% 0% 0% 0%)', duration: 1, ease: 'power1.inOut' }, at)
+      .to(layers[i].querySelector('img'), { scale: 1.05, duration: 1 }, at)
+      .to(layers[i - 1].querySelector('img'), { yPercent: -8, duration: 1 }, at)
+      .to(acts[i - 1], { opacity: 0, y: -30, duration: .35 }, at + .1)
+      .to(acts[i], { opacity: 1, y: 0, duration: .4 }, at + .55)
+      .fromTo(bars[i - 1], { scaleY: 0 }, { scaleY: 1, duration: 1 }, at);
+  }
+  stl.set(bars[3], { scaleY: 1 }, 3);
+  sST = ScrollTrigger.create({ trigger: '.seasons', start: 'top top', end: () => '+=' + innerHeight * 3.2, pin: true, scrub: 1.8, animation: stl,
+    onUpdate: self => markSeason(Math.min(3, Math.round(self.progress * 3))) });
+  ScrollTrigger.addEventListener('scrollEnd', () => {
+    if (!sST || !sST.isActive || !$('#rv').hidden) return;
+    const k = Math.round(sST.progress * 3), y = sST.start + (sST.end - sST.start) * k / 3;
+    if (Math.abs(scrollY - y) > 6) toY(y, 1.3);
+  });
+
+  // la table glisse sur les saisons, puis recule sous les bains
+  depth($('.table'));
+  gsap.from('.dishrow', { opacity: 0, x: -20, duration: .6, stagger: .08, ease: 'power3.out', scrollTrigger: { trigger: '#dishes', start: 'top 85%', once: true } });
+
+  // BAINS : l'eau monte avec le scroll, la température passe de −4 à 34 °C
+  const tv = { v: -4 }, tval = $('#tval'), stepsB = $$('#bsteps p');
+  const btl = gsap.timeline({ defaults: { ease: 'none' } })
+    .to('#bin', { clipPath: 'inset(0% 0% 0% 0%)', duration: 1 }, 0)
+    .fromTo('#wave', { y: () => $('#bstage').offsetHeight - 35 }, { y: -80, duration: 1 }, 0)
+    .to(tv, { v: 34, duration: 1, onUpdate: () => { const v = Math.round(tv.v); tval.textContent = (v < 0 ? '−' : '') + Math.abs(v); tval.parentNode.style.color = v < 10 ? '#cfe3ec' : v < 25 ? '#e8efe9' : '#ffffff'; } }, 0)
+    .to('#steam', { opacity: 1, duration: .5 }, .5)
+    .to(stepsB[0], { opacity: 0, y: -16, duration: .15 }, .25).fromTo(stepsB[1], { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .15 }, .32)
+    .to(stepsB[1], { opacity: 0, y: -16, duration: .15 }, .62).fromTo(stepsB[2], { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .15 }, .7)
+    .to({}, { duration: .2 });
+  ScrollTrigger.create({ trigger: '#bstage', start: 'top top', end: () => '+=' + innerHeight * 1.8, pin: true, scrub: 1, animation: btl, invalidateOnRefresh: true });
+  gsap.from('.tile', { y: 60, opacity: 0, duration: .9, stagger: .08, ease: 'expo.out', scrollTrigger: { trigger: '#tiles', start: 'top 85%', once: true } });
+
+  // boucles CSS en pause hors écran (vague, vapeur, pulsation des points)
+  if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(x => x.target.classList.toggle('off', !x.isIntersecting))); [hero, $('#bstage')].forEach(el => io.observe(el)); }
+  document.fonts?.ready.then(() => ScrollTrigger.refresh());
+}
+}
+</script>
+</body>
+</html>
