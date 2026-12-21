@@ -10,7 +10,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.55 var(--texte);overflow-x:clip}
 h1,h2{font:400 clamp(32px,4.5vw,56px)/1.05 var(--titre);margin:0 0 .4em}
-main > section{padding:10vh 6vw;max-width:70ch}
+.intro{padding:10vh 6vw;max-width:70ch}
 .bouton{min-height:44px;padding:0 22px;border:1px solid currentColor;border-radius:var(--rayon);background:transparent;color:inherit;font:inherit;cursor:pointer}
 .bouton--plein{background:var(--accent);border-color:var(--accent);color:var(--fond)}
 .bouton:focus-visible,.cc__onglet:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
@@ -24,7 +24,7 @@ footer{padding:4vh 6vw;font-size:13px;opacity:.7}
 .cc__sejour{margin:0;font-size:14px;opacity:.7}
 
 /* Les fiches : toutes dans la même case, une seule visible */
-.cc__scene{display:grid}
+.cc__scene{display:grid;grid-row:2}
 .cc__fiche{grid-area:1/1;display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(20px,3vw,48px);align-items:center;
   opacity:0;visibility:hidden;transition:opacity var(--duree) var(--courbe),visibility 0s linear var(--duree)}
 .cc__fiche.est-active{opacity:1;visibility:visible;transition-delay:0s}
@@ -38,7 +38,7 @@ footer{padding:4vh 6vw;font-size:13px;opacity:.7}
 .cc__fiche.est-active .cc__infos > *{opacity:1;transform:none}
 .cc__infos h3{font:400 clamp(30px,3.4vw,48px)/1.05 var(--titre);margin-bottom:.5em}
 .cc__jauges{display:grid;gap:14px;margin-bottom:22px!important}
-.cc__jauge{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:14px}
+.cc__jauge{margin:0;display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:14px}
 .cc__jauge b{font-weight:600}
 /* La jauge : une barre pleine réduite par scaleX à la valeur --v (0 à 1), jamais une largeur animée */
 .cc__jauge span{grid-column:1/-1;height:4px;background:color-mix(in srgb,var(--encre) 12%,transparent);overflow:hidden}
@@ -48,11 +48,11 @@ footer{padding:4vh 6vw;font-size:13px;opacity:.7}
 .cc__equipements li{padding:6px 0;border-top:1px solid color-mix(in srgb,var(--encre) 15%,transparent)}
 .cc__prix{font:400 28px/1.1 var(--titre);margin-bottom:16px!important}
 .cc__prix small{font:14px var(--texte);opacity:.7}
-[data-etat="complet"] .cc__prix{opacity:.45;text-decoration:line-through}
+[data-etat="complet"] .cc__prix{opacity:.45}
 .cc__message{min-height:1.5em;margin-top:10px!important;font-size:14px}
 
 /* La rangée : des plaques, pas de photos (une photo ne sert qu'une fois par page) */
-.cc__rangee{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr);gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:10px}
+.cc__rangee{grid-row:3;position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr);gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:10px}
 .cc__rangee::-webkit-scrollbar{display:none}
 .cc__onglet{display:grid;gap:2px;min-height:64px;padding:10px 14px;border:1px solid color-mix(in srgb,var(--encre) 18%,transparent);border-radius:var(--rayon);background:transparent;color:inherit;font:14px/1.3 var(--texte);text-align:left;cursor:pointer;opacity:.55;transition:opacity .25s}
 .cc__onglet b{font:400 18px/1.2 var(--titre)}
@@ -77,7 +77,7 @@ footer{padding:4vh 6vw;font-size:13px;opacity:.7}
 </head>
 <body>
 <main id="contenu">
-  <section>
+  <section class="intro">
     <h1>Choix de chambre façon garage de jeu</h1>
     <p>Comme dans le garage d'un jeu de course : un gros aperçu, les caractéristiques à côté, la rangée de chambres en bas. Cliquez ou touchez une plaque, ou utilisez les flèches ← → une fois sur la rangée. Les chambres complètes restent visibles, et proposent la suivante qui est libre.</p>
   </section>
@@ -108,7 +108,7 @@ footer{padding:4vh 6vw;font-size:13px;opacity:.7}
           <p class="cc__jauge"><b>Couchages</b>2 personnes<span style="--v:.5"></span></p>
         </div>
         <ul class="cc__equipements" style="--i:2"><li>Douche à l'italienne</li><li>Balcon sur la forêt</li><li>Poêle à bois</li></ul>
-        <p class="cc__prix" style="--i:3">CHF 290.– <small>la nuit, dès</small></p>
+        <p class="cc__prix" style="--i:3"><small>dès</small> CHF 290.– <small>/ nuit</small></p>
         <div style="--i:4"><button class="bouton bouton--plein cc__choisir" type="button">Choisir cette chambre</button><p class="cc__message" aria-live="polite"></p></div>
       </div>
     </article>
@@ -122,7 +122,7 @@ footer{padding:4vh 6vw;font-size:13px;opacity:.7}
           <p class="cc__jauge"><b>Couchages</b>2 personnes<span style="--v:.5"></span></p>
         </div>
         <ul class="cc__equipements" style="--i:2"><li>Lit king size</li><li>Lambris d'arolle</li><li>Machine à café</li></ul>
-        <p class="cc__prix" style="--i:3">CHF 340.– <small>la nuit, dès</small></p>
+        <p class="cc__prix" style="--i:3"><small>dès</small> CHF 340.– <small>/ nuit</small></p>
         <div style="--i:4"><button class="bouton bouton--plein cc__choisir" type="button">Choisir cette chambre</button><p class="cc__message" aria-live="polite"></p></div>
       </div>
     </article>
@@ -136,7 +136,7 @@ footer{padding:4vh 6vw;font-size:13px;opacity:.7}
           <p class="cc__jauge"><b>Couchages</b>4 personnes<span style="--v:1"></span></p>
         </div>
         <ul class="cc__equipements" style="--i:2"><li>Baie vitrée plein sud</li><li>Coin salon</li><li>Canapé-lit</li></ul>
-        <p class="cc__prix" style="--i:3">CHF 520.– <small>la nuit, dès</small></p>
+        <p class="cc__prix" style="--i:3"><small>dès</small> CHF 520.– <small>/ nuit</small></p>
         <div style="--i:4"><button class="bouton cc__suivante" type="button">Voir la chambre libre suivante</button><p class="cc__message">Complet aux dates choisies.</p></div>
       </div>
     </article>
@@ -150,7 +150,7 @@ footer{padding:4vh 6vw;font-size:13px;opacity:.7}
           <p class="cc__jauge"><b>Couchages</b>2 personnes<span style="--v:.5"></span></p>
         </div>
         <ul class="cc__equipements" style="--i:2"><li>Poutres apparentes</li><li>Plaids en laine</li><li>Bureau sous la lucarne</li></ul>
-        <p class="cc__prix" style="--i:3">CHF 260.– <small>la nuit, dès</small></p>
+        <p class="cc__prix" style="--i:3"><small>dès</small> CHF 260.– <small>/ nuit</small></p>
         <div style="--i:4"><button class="bouton bouton--plein cc__choisir" type="button">Choisir cette chambre</button><p class="cc__message" aria-live="polite"></p></div>
       </div>
     </article>
@@ -164,7 +164,7 @@ footer{padding:4vh 6vw;font-size:13px;opacity:.7}
           <p class="cc__jauge"><b>Couchages</b>2 personnes<span style="--v:.5"></span></p>
         </div>
         <ul class="cc__equipements" style="--i:2"><li>Baignoire en pierre</li><li>Douche pluie</li><li>Peignoirs et chaussons</li></ul>
-        <p class="cc__prix" style="--i:3">CHF 1'120.– <small>la nuit, dès</small></p>
+        <p class="cc__prix" style="--i:3"><small>dès</small> CHF 1'120.– <small>/ nuit</small></p>
         <div style="--i:4"><button class="bouton cc__suivante" type="button">Voir la chambre libre suivante</button><p class="cc__message">Complet aux dates choisies.</p></div>
       </div>
     </article>
@@ -172,7 +172,7 @@ footer{padding:4vh 6vw;font-size:13px;opacity:.7}
 </section>
 <!-- RECETTE : fin -->
 
-  <section>
+  <section class="intro">
     <h2>Après le choix</h2>
     <p>Dans un site, « Choisir cette chambre » ouvre le panneau de réservation (recette <code>micro-panneau-lateral</code>). Ici, la démo l'indique seulement : aucune demande n'est envoyée.</p>
   </section>

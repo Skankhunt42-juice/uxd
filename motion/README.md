@@ -26,8 +26,9 @@ Chaque `demo.html` suit le même plan :
 | [`menu-jeu`](menu-jeu/demo.html) | à valider | UX · navigation | 1 micro-interaction | Menu plein écran façon jeu vidéo : entrée sélectionnée éclairée, barre qui la suit, aperçu photo qui change, flèches du clavier | Rien |
 | [`micro-panneau-lateral`](micro-panneau-lateral/demo.html) | à valider | UX · réservation | 1 micro-interaction | Panneau qui glisse depuis la droite (0,45 s), page inactive derrière, Échap ferme | Rien |
 | [`micro-carte-plein-ecran`](micro-carte-plein-ecran/demo.html) | à valider | UX · galerie | 1 micro-interaction | La photo d'une carte grandit jusqu'au plein écran sans se déformer (transform seul), et revient | Rien |
+| [`ux-choix-chambre`](ux-choix-chambre/demo.html) | à valider | UX · réservation | 1 micro-interaction | Choix de chambre façon garage de jeu : gros aperçu, caractéristiques en jauges, rangée de chambres en bas, états disponible / complet, flèches du clavier | Rien |
 
-Toutes passent `npm run verifier` sans bloquant (ordinateur, mobile, mouvement réduit). Les trois recettes UX passent aussi `node scripts/interactions.mjs` (clics, flèches, Échap, focus).
+Toutes passent `npm run verifier` sans bloquant (ordinateur, mobile, mouvement réduit). Les quatre recettes UX passent aussi `node scripts/interactions.mjs` (clics, flèches, Échap, focus).
 
 ## Fiches
 
@@ -67,6 +68,15 @@ Toutes passent `npm run verifier` sans bloquant (ordinateur, mobile, mouvement r
 - **Comment** : technique *FLIP*. Le cadre est étiré de la taille de la carte jusqu'à l'écran, et l'image est contre-étirée pour ne jamais se déformer. Seul `transform` est animé, sans bibliothèque, en 450 ms.
 - **Remplace** l'ancienne recette « clip-path, 0,6 s », qui contredisait les règles (transform et opacity seulement, micro-interactions sous 450 ms).
 - **Pièges** : si le format de la carte (4:5) est très loin de celui de l'écran, on voit un léger saut de cadrage au premier instant.
+
+### ux-choix-chambre : choix de chambre façon garage de jeu
+
+- **Ce qui vient des jeux** : le garage d'un jeu de course. Un gros aperçu, les caractéristiques à côté (surface et couchages en jauges), une rangée de plaques en bas avec une barre qui suit la plaque choisie, les flèches ← → et Début / Fin.
+- **Ce qui reste du web** : c'est un vrai jeu d'onglets (`tablist`, `tab`, `tabpanel`, un seul arrêt de Tab sur la rangée). Un clic ou un toucher choisit tout de suite. Les fiches inactives sont `inert`.
+- **Complet** : la chambre reste visible et consultable. Son prix est grisé, et le bouton « Voir la chambre libre suivante » remplace « Choisir ». « Choisir » affiche « aucune réservation n'est faite », jamais un faux succès ; dans un site, il ouvre `micro-panneau-lateral`.
+- **Mouvement** : fondu de la fiche, lignes qui montent de 10 px l'une après l'autre (25 ms d'écart), jauges en `scaleX`. Tout tient sous 450 ms, avec `--duree: .35s`.
+- **Paramètres** : `--v` (0 à 1) sur chaque jauge, rapporté à la plus grande chambre de la liste ; `data-etat="libre"` ou `"complet"` sur la plaque et sur la fiche.
+- **Pièges** : les plaques n'ont pas de photo, car une photo ne sert qu'une fois par page. Sur mobile, la rangée passe sous le titre et défile seule à l'horizontale : la page ne bouge jamais. Les jauges ne montrent que des faits (m², personnes), jamais une note inventée (« calme », « vue »).
 
 ## Ajouter une recette
 
