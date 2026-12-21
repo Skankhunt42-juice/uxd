@@ -7,6 +7,7 @@ La liste des tâches en cours, et qui fait quoi. Chaque session commence par lir
 | Rôle | Qui | Ce qu'il fait |
 |---|---|---|
 | Propriétaire | Le propriétaire du projet (seul sur le dépôt pour l'instant) | Lance les sessions, **valide les recettes** et les maquettes. Rien n'est « validé » sans lui. |
+| Manager | La session principale de Claude (elle reste ouverte) | Garde l'essence du projet, gère GitHub (relit ce qui est poussé, tient ce fichier à jour), contrôle le travail avant validation et rédige les chantiers suivants. Elle n'exécute pas les chantiers elle-même. |
 | Traduction motion | Agent `traducteur-motion`, via `/traduire-motion` | Réécrit les démos repérées en recettes `motion/`, testées, statut « à valider ». |
 | Veille | Agent `veilleur`, via `/veille` (programmable) | Repère les nouveaux effets et écrans, les note dans `references/veille.md`. |
 | Références | Agent `curateur` | Transforme des liens (Dribbble, Pinterest…) en fiches lisibles par les agents. |
@@ -19,7 +20,7 @@ La liste des tâches en cours, et qui fait quoi. Chaque session commence par lir
 - Ouvrir la session sur le dépôt `Skankhunt42-juice/uxd`, environnement **uxd**.
 - Un chantier par session. Chaque recette dans son propre dossier `motion/<recette>/`.
 - Les fichiers communs (`CLAUDE.md`, `design/`, agents) ne changent qu'à la demande du propriétaire.
-- Finir par : mettre à jour ce fichier, commiter, pousser.
+- Finir par : mettre à jour ce fichier, commiter, pousser. Le manager relit ensuite ce qui a été poussé.
 
 ## Valider une recette
 
