@@ -44,6 +44,7 @@ GitHub Pages sert le dépôt : https://skankhunt42-juice.github.io/uxd/ (galerie
 | 6 | Fiches de références Location | « Lance le curateur sur les 10 meilleurs exemples Location du classeur Drive "UI et motion – exemples vérifiés" » | à faire |
 | 7 | Nouvel essai complet | « /generer-site hôtel Ovronnaz tours=2 » (une fois les recettes validées) | plus tard |
 | 8 | Génération d'images et de vidéos par IA | Higgsfield, Muse ou autre | plus tard |
+| 9 | Analyser les épingles Pinterest | « Analyse les épingles de `references/pinterest.md` : pour chacune, télécharge la vidéo ou l'image hors du dépôt, fais une planche d'images avec ffmpeg, regarde-la, puis remplis le tableau « Analysées » (nom de l'effet, ce qui bouge, réalisable dans nos règles, recette prévue). Aucune image d'épingle dans le dépôt. Commite et pousse. » | à faire (5 épingles) |
 
 ## Démos traduites
 
