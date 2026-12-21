@@ -86,12 +86,17 @@ for (const vue of VUES) {
   const deplacements = [];
   const captures = [];
   let n = 0;
-  for (let y = 0; y <= max && n < (vue.rapide ? 3 : 40); y += pas, n++) {
+  // Paliers réguliers, plus un dernier palier tout en bas pour voir le pied de page.
+  const paliers = [];
+  for (let y = 0; y < max; y += pas) paliers.push(y);
+  paliers.push(max);
+  for (const y of paliers.slice(0, 40)) {
+    n++;
     await page.evaluate(v => window.scrollTo(0, v), y);
     await attendre(vue.rapide ? 300 : 1300);
     const reel = await page.evaluate(() => Math.round(scrollY));
     if (Math.abs(reel - y) > 8 && y < max - 8) deplacements.push(`demandé ${y} px, la page est allée à ${reel} px`);
-    const chemin = `${sortie}/${vue.nom}-${String(n).padStart(2, '0')}.png`;
+    const chemin = `${sortie}/${vue.nom}-${String(n - 1).padStart(2, '0')}.png`;
     await page.screenshot({ path: chemin });
     captures.push(chemin);
   }

@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L'Adret, hôtel · Ovronnaz (maquette, client fictif)</title>
+<meta name="description" content="L'Adret, hôtel à Ovronnaz, au soleil au-dessus du brouillard de la plaine du Rhône. Maquette, client fictif.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+  // Le motion n'est activé que si l'utilisateur ne demande pas de mouvement réduit.
+  // Sans cette classe (mouvement réduit, ou GSAP absent), la page affiche l'état final.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+</script>
+<style>
+/* ===== Tokens de la fiche DA (liste fermée) ===== */
+:root {
+  /* Couleurs */
+  --adret: #F4EEE3;
+  --neige: #FBF9F4;
+  --brume: #DADDDC;
+  --ardoise: #1E2A30;
+  --pierre: #5C6468;
+  --meleze: #8A5420;
+  --voile: rgb(30 42 48 / 0.45);
+
+  /* Polices */
+  --serif: 'Instrument Serif', Georgia, serif;
+  --sans: 'Manrope', system-ui, sans-serif;
+
+  /* Échelle typo */
+  --t-display: clamp(3rem, 7vw, 6.5rem);
+  --lh-display: 0.95;
+  --ls-display: -0.02em;
+  --t-h2: clamp(2rem, 4vw, 3.25rem);
+  --lh-h2: 1.05;
+  --t-h3: 1.5rem;
+  --lh-h3: 1.15;
+  --t-corps: 1.0625rem;
+  --lh-corps: 1.6;
+  --t-petit: 0.875rem;
+  --lh-petit: 1.5;
+  --t-label: 0.75rem;
+  --ls-label: 0.14em;
+  --t-prix: 1.125rem;
+
+  /* Rayons */
+  --r-photo: 0;
+  --r-carte: 4px;
+  --r-bouton: 999px;
+
+  /* Espacements */
+  --s1: 8px;
+  --s2: 16px;
+  --s3: 24px;
+  --s4: 40px;
+  --s5: 64px;
+  --s6: 104px;
+  --s7: 160px;
+  --section: var(--s6);
+  --marge: var(--s4);
+  --gouttiere: var(--s3);
+  --largeur-max: 1320px;
+  --trait: 1px;
+
+  /* Durées et courbes */
+  --d-bouton: 240ms;
+  --d-carte: 400ms;
+  --d-panneau: 450ms;
+  --d-apparition: 800ms;
+  --decalage: 80ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-panel: cubic-bezier(0.32, 0.72, 0, 1);
+}
+@media (max-width: 767px) {
+  :root { --section: var(--s5); --marge: var(--s2); }
+}
+
+/* ===== Base ===== */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--adret);
+  color: var(--ardoise);
+  font: 400 var(--t-corps)/var(--lh-corps) var(--sans);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; border-radius: var(--r-photo); }
+a { color: inherit; }
+button, input, select { font: inherit; color: inherit; }
+::selection { background: var(--ardoise); color: var(--neige); }
+:focus-visible { outline: calc(var(--trait) * 2) solid var(--meleze); outline-offset: calc(var(--trait) * 2); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.wrap { width: 100%; max-width: var(--largeur-max); margin-inline: auto; padding-inline: var(--marge); }
+.grille { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gouttiere); row-gap: var(--s4); }
+.section { padding-block: var(--section); }
+
+.display { font: 400 var(--t-display)/var(--lh-display) var(--serif); letter-spacing: var(--ls-display); margin: 0; }
+h2, .h2 { font: 400 var(--t-h2)/var(--lh-h2) var(--serif); margin: 0; }
+h3, .h3 { font: 400 var(--t-h3)/var(--lh-h3) var(--serif); margin: 0; }
+em { font-style: italic; }
+p { margin: 0; }
+.petit { font-size: var(--t-petit); line-height: var(--lh-petit); }
+.label { font: 600 var(--t-label)/var(--lh-petit) var(--sans); text-transform: uppercase; letter-spacing: var(--ls-label); }
+.prix { font: 600 var(--t-prix)/var(--lh-petit) var(--sans); color: var(--meleze); }
+.legende { font-size: var(--t-petit); line-height: var(--lh-petit); color: var(--pierre); margin-top: var(--s1); }
+.ex { font: 600 var(--t-label)/1 var(--sans); text-transform: uppercase; letter-spacing: var(--ls-label); white-space: nowrap; }
+.pile > * + * { margin-top: var(--s3); }
+
+/* ===== Bouton (micro 1) ===== */
+.btn {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s1);
+  padding: var(--s2) var(--s3);
+  border: 0; border-radius: var(--r-bouton);
+  background: var(--ardoise); color: var(--neige);
+  font: 600 var(--t-petit)/1 var(--sans);
+  text-decoration: none; cursor: pointer; white-space: nowrap;
+}
+.btn::after {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: var(--meleze); opacity: 0;
+  transition: opacity var(--d-bouton) var(--ease-out);
+}
+.btn:hover::after, .btn:focus-visible::after { opacity: 1; }
+
+/* ===== En-tête fixe ===== */
+.entete { position: fixed; inset: 0 0 auto 0; z-index: 30; background: var(--adret); }
+.entete .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); padding-block: var(--s2); }
+.logo { display: flex; align-items: baseline; gap: var(--s1); text-decoration: none; }
+.logo strong { font: 400 var(--t-h3)/1 var(--serif); }
+.logo span { color: var(--pierre); }
+.nav { display: flex; align-items: center; gap: var(--s3); }
+.nav a { text-decoration: none; font-weight: 500; font-size: var(--t-petit); }
+.nav a:hover { text-decoration: underline; text-underline-offset: calc(var(--trait) * 4); }
+.langues { display: flex; gap: var(--s1); color: var(--pierre); }
+.langues [aria-current] { color: var(--ardoise); }
+@media (max-width: 899px) { .nav a { display: none; } }
+
+/* ===== Hero : « La percée » ===== */
+.percee { position: relative; height: 100svh; overflow: hidden; background: var(--ardoise); color: var(--neige); }
+.percee__calque { position: absolute; inset: 0; }
+.percee__bas { z-index: 2; }
+.percee__haut { z-index: 1; }
+.percee__photo { position: absolute; inset: 0; overflow: hidden; }
+.percee__photo img { width: 100%; height: 100%; object-fit: cover; }
+.percee__photo::after { content: ''; position: absolute; inset: 0; background: var(--voile); }
+.percee__bas .percee__photo img { object-position: 50% 55%; }
+.motion .percee__bas .percee__photo img { transform: scale(1.6); transform-origin: 50% 50%; }
+.percee__haut .percee__photo img { object-position: 50% 62%; }
+.percee__contenu {
+  position: relative; z-index: 1; height: 100%;
+  display: flex; flex-direction: column; justify-content: flex-end; gap: var(--s2);
+  padding-bottom: var(--s7);
+}
+.percee__contenu .display { max-width: 12ch; }
+.percee__barre { position: absolute; z-index: 3; inset: auto 0 var(--s4) 0; }
+.barre {
+  display: flex; align-items: flex-end; flex-wrap: wrap; gap: var(--s2);
+  padding: var(--s2); border-radius: var(--r-carte);
+  background: var(--neige); color: var(--ardoise);
+}
+.barre .champ { flex: 1 1 10rem; }
+.barre__prix { flex: 0 0 auto; align-self: center; text-align: right; }
+
+/* Mouvement réduit ou sans GSAP : une bande de brouillard de 40 vh au-dessus du hero au soleil. */
+html:not(.motion) .percee { height: auto; display: flex; flex-direction: column; }
+html:not(.motion) .percee__calque { position: relative; }
+html:not(.motion) .percee__bas { order: -1; height: 40vh; }
+html:not(.motion) .percee__bas .percee__contenu { padding-bottom: var(--s4); }
+html:not(.motion) .percee__bas .display { font-size: var(--t-h2); line-height: var(--lh-h2); }
+html:not(.motion) .percee__haut { height: 100svh; }
+
+@media (max-width: 767px) {
+  .percee__barre { display: none; }
+  .percee__contenu { padding-bottom: var(--s6); }
+}
+
+/* ===== Champs ===== */
+.champ { display: flex; flex-direction: column; gap: var(--s1); }
+.champ label { font: 600 var(--t-label)/1 var(--sans); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--pierre); }
+.champ input, .champ select {
+  width: 100%; padding: var(--s1) var(--s2);
+  background: var(--adret); border: var(--trait) solid var(--brume); border-radius: var(--r-carte);
+  min-height: calc(var(--s4) + var(--s1));
+}
+
+/* ===== Au soleil, au-dessus ===== */
+.soleil__texte { grid-column: 1 / span 5; align-self: center; }
+.soleil__photo { grid-column: 7 / span 6; margin: 0; }
+.soleil__photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.phrases { list-style: none; margin: 0; padding: 0; }
+.phrases li + li { margin-top: var(--s2); }
+.phrases li { padding-left: var(--s3); position: relative; }
+.phrases li::before { content: ''; position: absolute; left: 0; top: 0.7em; width: var(--s1); height: var(--s1); border-radius: var(--r-bouton); background: var(--meleze); }
+
+/* ===== Chambres (micro 2) ===== */
+.entete-section { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--s3); margin-bottom: var(--s5); }
+.entete-section p { max-width: 38ch; }
+.chambres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gouttiere); list-style: none; margin: 0; padding: 0; }
+.chambre { position: relative; background: var(--neige); border-radius: var(--r-carte); overflow: hidden; display: flex; flex-direction: column; }
+.chambre__photo { overflow: hidden; }
+.chambre__photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform var(--d-carte) var(--ease-out); }
+.chambre:hover .chambre__photo img, .chambre:focus-within .chambre__photo img { transform: scale(1.03); }
+.chambre__corps { padding: var(--s3); display: flex; flex-direction: column; gap: var(--s1); flex: 1; }
+.chambre__infos { color: var(--pierre); }
+.chambre__pied { margin-top: auto; padding-top: var(--s2); display: flex; justify-content: space-between; align-items: baseline; gap: var(--s2); }
+.chambre__ouvrir { all: unset; cursor: pointer; }
+.chambre__ouvrir::before { content: ''; position: absolute; inset: 0; z-index: 1; }
+.chambre__ouvrir:focus-visible { outline: none; }
+.chambre:focus-within { outline: calc(var(--trait) * 2) solid var(--meleze); outline-offset: calc(var(--trait) * 2); }
+.chambre__lien { font-weight: 600; font-size: var(--t-petit); text-decoration: underline; text-underline-offset: calc(var(--trait) * 4); }
+.chambre .legende { margin: 0; }
+
+/* ===== Les bains ===== */
+.sombre { background: var(--ardoise); color: var(--neige); }
+.sombre .legende { color: var(--neige); }
+.bains__photo { grid-column: 1 / span 7; margin: 0; }
+.bains__photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.bains__texte { grid-column: 9 / span 4; align-self: end; }
+
+/* ===== La table ===== */
+.brume { background: var(--brume); }
+.brume .legende { color: var(--ardoise); }
+.table__texte { grid-column: 1 / span 6; }
+.table__photo { grid-column: 8 / span 5; margin: 0; }
+.table__photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.carte { list-style: none; margin: 0; padding: 0; }
+.carte li { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s2); padding-block: var(--s2); border-top: var(--trait) solid var(--ardoise); }
+.carte li:last-child { border-bottom: var(--trait) solid var(--ardoise); }
+.carte .prix { color: var(--ardoise); white-space: nowrap; }
+
+/* ===== L'été aussi ===== */
+.ete__photo { grid-column: 1 / span 12; margin: 0; }
+.ete__photo img { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; }
+.ete__titre { grid-column: 1 / span 5; }
+.ete__texte { grid-column: 7 / span 5; }
+
+/* ===== Accès ===== */
+.acces__texte { grid-column: 1 / span 5; }
+.acces__photo { grid-column: 7 / span 6; margin: 0; }
+.acces__photo img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.reperes { grid-column: 1 / span 12; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gouttiere); list-style: none; margin: 0; padding: 0; }
+.reperes li { border-top: var(--trait) solid var(--ardoise); padding-top: var(--s2); }
+.reperes strong { display: block; font: 400 var(--t-h2)/var(--lh-h2) var(--serif); }
+.reperes span { color: var(--pierre); }
+
+/* ===== Pied de page ===== */
+.pied { background: var(--ardoise); color: var(--neige); padding-block: var(--s5); }
+.pied .grille { row-gap: var(--s4); }
+.pied__col { grid-column: span 4; }
+.pied__credits { grid-column: 1 / span 12; font-size: var(--t-petit); line-height: var(--lh-petit); overflow-wrap: anywhere; }
+.pied__credits ul { margin: var(--s1) 0 0; padding-left: var(--s2); }
+.pied address { font-style: normal; }
+
+/* ===== Panneau de réservation (micro 3) ===== */
+.fond {
+  position: fixed; inset: 0; z-index: 40; background: var(--voile);
+  opacity: 0; pointer-events: none;
+  transition: opacity var(--d-panneau) var(--ease-panel);
+}
+.panneau {
+  position: fixed; z-index: 50; top: 0; right: 0; bottom: 0;
+  width: min(28rem, 100%); overflow-y: auto;
+  background: var(--neige); color: var(--ardoise);
+  padding: var(--s4); display: flex; flex-direction: column; gap: var(--s3);
+  transform: translateX(100%); visibility: hidden;
+  transition: transform var(--d-panneau) var(--ease-panel), visibility 0s linear var(--d-panneau);
+}
+.ouvert .fond { opacity: 1; pointer-events: auto; }
+.ouvert .panneau { transform: none; visibility: visible; transition: transform var(--d-panneau) var(--ease-panel); }
+.panneau__haut { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--s2); }
+.fermer { all: unset; cursor: pointer; font-weight: 600; font-size: var(--t-petit); text-decoration: underline; text-underline-offset: calc(var(--trait) * 4); }
+.fermer:focus-visible { outline: calc(var(--trait) * 2) solid var(--meleze); }
+.panneau__dates { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
+.total { display: flex; justify-content: space-between; align-items: baseline; padding-top: var(--s2); border-top: var(--trait) solid var(--brume); }
+.panneau .btn { width: 100%; }
+.panneau__note { color: var(--pierre); }
+
+/* Bouton fixe mobile */
+.reserver-mobile { display: none; }
+@media (max-width: 767px) {
+  .entete .btn { display: none; }
+  .reserver-mobile { display: flex; position: fixed; z-index: 35; inset: auto var(--s2) var(--s2) var(--s2); width: auto; }
+  body { padding-bottom: calc(var(--s6) - var(--s2)); }
+  .panneau {
+    top: auto; left: 0; width: 100%; max-height: 92svh;
+    padding: var(--s3) var(--s2); border-radius: var(--r-carte) var(--r-carte) 0 0;
+    transform: translateY(100%);
+  }
+}
+
+/* ===== Recette d'apparition unique ===== */
+.motion [data-reveal] {
+  opacity: 0; transform: translateY(var(--s3));
+  transition: opacity var(--d-apparition) var(--ease-out), transform var(--d-apparition) var(--ease-out);
+}
+.motion [data-reveal="2"] { transition-delay: var(--decalage); }
+.motion [data-reveal="3"] { transition-delay: calc(var(--decalage) * 2); }
+.motion [data-reveal].vu { opacity: 1; transform: none; }
+
+/* ===== Mobile ===== */
+@media (max-width: 899px) {
+  .soleil__texte, .soleil__photo, .bains__photo, .bains__texte, .table__texte, .table__photo,
+  .ete__titre, .ete__texte, .acces__texte, .acces__photo { grid-column: 1 / -1; }
+  .chambres { grid-template-columns: 1fr; }
+  .reperes { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s4); }
+  .pied__col { grid-column: 1 / -1; }
+  .ete__photo img { aspect-ratio: 4 / 3; }
+}
+</style>
+</head>
+<body>
+
+<header class="entete">
+  <div class="wrap">
+    <a class="logo" href="#percee"><strong data-t="nom"></strong><span class="label" data-t="sousTitre"></span></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="#chambres">Chambres</a>
+      <a href="#bains">Bains</a>
+      <a href="#table">Table</a>
+      <a href="#acces">Accès</a>
+      <span class="langues label"><span aria-current="true" lang="fr">FR</span><span lang="de">DE</span><span lang="en">EN</span></span>
+      <button class="btn" type="button" data-reserver>Réserver</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- 2. Hero : « La percée » (effet signature) -->
+  <section class="percee" id="percee" aria-labelledby="titre-site">
+    <h1 class="sr" id="titre-site" data-t="titreSite"></h1>
+
+    <div class="percee__calque percee__haut">
+      <div class="percee__photo"><img data-photo="heroHaut" alt="" fetchpriority="high"></div>
+      <div class="percee__contenu wrap">
+        <p class="label"><span data-t="hero.hautLieu"></span> <span class="ex">· altitude à vérifier</span></p>
+        <p class="display" data-t="hero.hautTitre"></p>
+      </div>
+    </div>
+
+    <div class="percee__calque percee__bas">
+      <div class="percee__photo"><img data-photo="heroBas" alt=""></div>
+      <div class="percee__contenu wrap">
+        <p class="label" data-t="hero.basLieu"></p>
+        <p class="display" data-t="hero.basTitre"></p>
+      </div>
+    </div>
+
+    <div class="percee__barre">
+      <div class="wrap">
+        <form class="barre" id="barre" aria-label="Disponibilités">
+          <div class="champ"><label for="b-arrivee">Arrivée</label><input id="b-arrivee" name="arrivee" type="date"></div>
+          <div class="champ"><label for="b-depart">Départ</label><input id="b-depart" name="depart" type="date"></div>
+          <div class="champ"><label for="b-personnes">Personnes</label><select id="b-personnes" name="personnes"></select></div>
+          <button class="btn" type="submit">Voir les disponibilités</button>
+          <p class="barre__prix petit">dès <span class="prix" data-prix-des></span> / nuit<br><span class="ex">exemple</span></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Au soleil, au-dessus -->
+  <section class="section" aria-labelledby="t-soleil">
+    <div class="wrap grille">
+      <div class="soleil__texte pile">
+        <p class="label" data-reveal="1" data-t="soleil.surtitre"></p>
+        <h2 id="t-soleil" data-reveal="2" data-t="soleil.titre"></h2>
+        <ul class="phrases" data-reveal="3" data-liste="soleil.phrases"></ul>
+      </div>
+      <figure class="soleil__photo" data-reveal="1">
+        <img data-photo="soleil" alt="" loading="lazy">
+        <figcaption class="legende" data-legende="soleil"></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 4. Chambres -->
+  <section class="section" id="chambres" aria-labelledby="t-chambres">
+    <div class="wrap">
+      <div class="entete-section">
+        <h2 id="t-chambres" data-reveal="1" data-t="chambresIntro.titre"></h2>
+        <p data-reveal="2"><span data-t="chambresIntro.texte"></span> <span class="ex">· exemple</span></p>
+      </div>
+      <ul class="chambres" id="liste-chambres"></ul>
+    </div>
+  </section>
+
+  <!-- 5. Les bains -->
+  <section class="section sombre" id="bains" aria-labelledby="t-bains">
+    <div class="wrap grille">
+      <figure class="bains__photo" data-reveal="1">
+        <img data-photo="bains" alt="" loading="lazy">
+        <figcaption class="legende" data-legende="bains"></figcaption>
+      </figure>
+      <div class="bains__texte pile">
+        <p class="label" data-reveal="1" data-t="bains.surtitre"></p>
+        <h2 id="t-bains" data-reveal="2" data-t="bains.titre"></h2>
+        <p data-reveal="3"><span data-t="bains.texte"></span> <span class="ex">· exemple</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. La table -->
+  <section class="section brume" id="table" aria-labelledby="t-table">
+    <div class="wrap grille">
+      <div class="table__texte pile">
+        <p class="label" data-reveal="1" data-t="table.surtitre"></p>
+        <h2 id="t-table" data-reveal="2" data-t="table.titre"></h2>
+        <p data-reveal="3" data-t="table.texte"></p>
+        <ul class="carte" id="carte" data-reveal="3"></ul>
+        <p class="petit"><span data-t="table.vins"></span> <span class="ex">· plats et prix : exemple</span></p>
+      </div>
+      <figure class="table__photo" data-reveal="1">
+        <img data-photo="table" alt="" loading="lazy">
+        <figcaption class="legende" data-legende="table"></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 7. L'été aussi -->
+  <section class="section" aria-labelledby="t-ete">
+    <div class="wrap grille">
+      <figure class="ete__photo" data-reveal="1">
+        <img data-photo="ete" alt="" loading="lazy">
+        <figcaption class="legende" data-legende="ete"></figcaption>
+      </figure>
+      <div class="ete__titre pile">
+        <p class="label" data-reveal="1" data-t="ete.surtitre"></p>
+        <h2 id="t-ete" data-reveal="2" data-t="ete.titre"></h2>
+      </div>
+      <p class="ete__texte" data-reveal="3" data-t="ete.texte"></p>
+    </div>
+  </section>
+
+  <!-- 8. Accès -->
+  <section class="section" id="acces" aria-labelledby="t-acces">
+    <div class="wrap grille">
+      <div class="acces__texte pile">
+        <p class="label" data-reveal="1" data-t="acces.surtitre"></p>
+        <h2 id="t-acces" data-reveal="2" data-t="acces.titre"></h2>
+        <p data-reveal="3" data-t="acces.texte"></p>
+      </div>
+      <figure class="acces__photo" data-reveal="1">
+        <img data-photo="acces" alt="" loading="lazy">
+        <figcaption class="legende" data-legende="acces"></figcaption>
+      </figure>
+      <ul class="reperes" id="reperes" data-reveal="1"></ul>
+    </div>
+  </section>
+</main>
+
+<!-- 9. Pied de page -->
+<footer class="pied">
+  <div class="wrap grille">
+    <div class="pied__col pile">
+      <p class="h3" data-t="nom"></p>
+      <address class="petit"><span data-t="contact.adresse"></span><br><span class="ex">adresse fictive</span></address>
+    </div>
+    <div class="pied__col petit pile">
+      <p><span data-t="contact.tel"></span> <span class="ex">· exemple</span><br><span data-t="contact.email"></span></p>
+      <p class="label"><span lang="fr">Français</span> · <span lang="de">Deutsch</span> · <span lang="en">English</span></p>
+    </div>
+    <div class="pied__col petit pile">
+      <p class="label">Maquette, client fictif</p>
+      <p>Prix, plats, chambres et repères chiffrés : exemples, à vérifier.</p>
+    </div>
+    <div class="pied__credits">
+      <p class="label">Crédits photo</p>
+      <ul id="credits"></ul>
+    </div>
+  </div>
+</footer>
+
+<!-- Panneau de réservation -->
+<div class="fond" data-fermer></div>
+<aside class="panneau" id="panneau" role="dialog" aria-modal="true" aria-labelledby="t-panneau" data-lenis-prevent>
+  <div class="panneau__haut">
+    <div>
+      <p class="label" data-t="nom"></p>
+      <h2 class="h3" id="t-panneau">Réserver</h2>
+    </div>
+    <button class="fermer" type="button" data-fermer>Fermer</button>
+  </div>
+  <form class="pile" id="form-reservation">
+    <div class="panneau__dates">
+      <div class="champ"><label for="p-arrivee">Arrivée</label><input id="p-arrivee" type="date"></div>
+      <div class="champ"><label for="p-depart">Départ</label><input id="p-depart" type="date"></div>
+    </div>
+    <div class="champ"><label for="p-personnes">Personnes</label><select id="p-personnes"></select></div>
+    <div class="champ"><label for="p-chambre">Chambre</label><select id="p-chambre"></select></div>
+    <div class="total">
+      <span><span id="p-nuits"></span> <span class="ex">· exemple</span></span>
+      <span class="prix" id="p-total"></span>
+    </div>
+    <button class="btn" type="submit">Demander ces dates</button>
+    <p class="panneau__note petit">Maquette : aucune demande n'est envoyée.</p>
+  </form>
+</aside>
+
+<button class="btn reserver-mobile" type="button" data-reserver>Réserver · dès <span data-prix-des></span> <span class="ex">exemple</span></button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+/* ===== Données du client : tout ce qui change d'un hôtel à l'autre ===== */
+const CLIENT = {
+  nom: "L'Adret",
+  sousTitre: 'Hôtel · Ovronnaz',
+  titreSite: "L'Adret, hôtel à Ovronnaz, au soleil au-dessus du brouillard",
+  prixDes: 240,                                   // exemple
+  personnesMax: 4,
+  hero: {
+    basTitre: 'En bas, le brouillard.',
+    basLieu: 'Plaine du Rhône, env. 500 m',
+    hautTitre: "En haut, L'Adret.",
+    hautLieu: "Ovronnaz, 1'350 m",                // altitude à vérifier
+  },
+  soleil: {
+    surtitre: 'Au soleil, au-dessus',
+    titre: "L'hiver, la plaine reste grise. Ici, on la regarde d'en haut.",
+    phrases: [
+      'Toutes les chambres regardent le sud, et le soleil entre jusqu\'au lit.',
+      'Les bains d\'Ovronnaz sont voisins : on y va en peignoir, ou presque.',
+      'La plaine est à 25 min (exemple) : on monte le soir, on change de ciel.',
+    ],
+  },
+  chambresIntro: {
+    titre: 'Trois chambres, toutes au sud',
+    texte: 'Surfaces, couchages et prix sont indiqués à titre d\'exemple.',
+  },
+  chambres: [
+    { id: 'sud', nom: 'Sud', surface: 24, couchages: '2 personnes', prix: 240, photo: 'chambreSud' },
+    { id: 'sud-balcon', nom: 'Sud balcon', surface: 30, couchages: '2 personnes', prix: 290, photo: 'chambreBalcon' },
+    { id: 'sous-le-toit', nom: 'Sous le toit', surface: 38, couchages: '2 à 4 personnes', prix: 340, photo: 'chambreToit' },
+  ],
+  bains: {
+    surtitre: 'Les bains',
+    titre: "L'eau chaude, la tête au soleil.",
+    texte: 'Les bains thermaux d\'Ovronnaz sont à quelques minutes à pied. On y passe l\'après-midi, puis on remonte dîner.',
+  },
+  table: {
+    surtitre: 'La table',
+    titre: 'Une carte courte, les vins du coteau.',
+    texte: 'Trois plats à la fois, qui changent avec ce que livrent les alpages et la plaine.',
+    vins: 'Vins de Leytron et de Chamoson, les deux villages viticoles au pied d\'Ovronnaz.',
+    plats: [
+      { nom: 'Raclette au feu de bois, fromage d\'alpage', prix: 36 },
+      { nom: 'Truite de la région, beurre noisette, pommes de terre', prix: 42 },
+      { nom: 'Tarte aux abricots du Valais', prix: 14 },
+    ],
+  },
+  ete: {
+    surtitre: "L'été aussi",
+    titre: 'Au frais, au-dessus de la plaine.',
+    texte: 'Quand la chaleur reste dans la vallée, les sentiers partent de la porte vers les alpages. On rentre pour le bain, puis pour la table.',
+  },
+  acces: {
+    surtitre: 'Accès',
+    titre: '25 min depuis la plaine, et on change de ciel.',
+    texte: 'La route monte de la plaine du Rhône par Leytron jusqu\'à Ovronnaz. Les chiffres ci-dessous sont des repères à vérifier.',
+    reperes: [
+      { chiffre: 'env. 500 m', texte: 'la plaine du Rhône, sous le brouillard', note: 'à vérifier' },
+      { chiffre: "1'350 m", texte: 'Ovronnaz, au soleil', note: 'à vérifier' },
+      { chiffre: '850 m', texte: 'de dénivelé entre les deux', note: 'à vérifier' },
+      { chiffre: '25 min', texte: 'en voiture depuis la plaine', note: 'exemple' },
+    ],
+  },
+  contact: {
+    adresse: "Route de l'Adret 1, 1911 Ovronnaz",
+    tel: '+41 27 000 00 00',
+    email: 'bonjour@ladret.example',
+  },
+  photos: {
+    heroBas: { src: 'img/TER-04_sion_plaine-brouillard-hiver_WM-52812804.jpg', legende: 'La plaine du Rhône sous une mer de brouillard, en hiver' },
+    heroHaut: { src: 'img/LOC-04_ambiance_hotel-montagne-panorama_PX-30151209.jpg', legende: 'Un hôtel dans les mélèzes, au soleil d\'hiver' },
+    soleil: { src: 'img/TER-05_valais-central_hiver-vallee-rhone-aube-rose_WM-96745430.jpg', legende: 'La vallée du Rhône en hiver, à l\'aube' },
+    chambreSud: { src: 'img/LOC-03_ambiance_chambre-baie-vitree_PX-30835932.jpg', legende: 'Une chambre et sa baie vitrée' },
+    chambreBalcon: { src: 'img/LOC-03_ambiance_ombres-fenetre-lit_PX-33312314.jpg', legende: 'L\'ombre d\'une fenêtre sur un lit' },
+    chambreToit: { src: 'img/LOC-03_ambiance_chambre-bois-fenetre_PX-30070551.jpg', legende: 'Une chambre en bois sous la fenêtre' },
+    bains: { src: 'img/LOC-04_ambiance_piscine-exterieure-vue-hiver_PX-41691113.jpg', legende: 'Une piscine extérieure, face aux sommets en hiver' },
+    table: { src: 'img/VIT-05_valais_raclette-feu-de-bois_WM-106505865.jpg', legende: 'Une raclette au feu de bois' },
+    ete: { src: 'img/LOC-05_ambiance_sentier-prairie-sommets_PX-37220632.jpg', legende: 'Un sentier dans la prairie, sous les sommets' },
+    acces: { src: 'img/TER-03_ovronnaz_station-village_WM-6402704.jpg', legende: 'Ovronnaz, le village' },
+  },
+  credits: [
+    { photo: 'Plaine sous le brouillard', texte: 'qwesy qwesy, via Wikimedia Commons', licence: 'CC BY 3.0', url: 'https://creativecommons.org/licenses/by/3.0/' },
+    { photo: 'Vallée du Rhône à l\'aube', texte: 'Beaupeep99, via Wikimedia Commons', licence: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+    { photo: 'Raclette au feu de bois', texte: 'Ka23 13, via Wikimedia Commons', licence: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+    { photo: 'Ovronnaz, le village', texte: 'Earth explorer, via Wikimedia Commons', licence: 'domaine public' },
+    { photo: 'Hôtel dans les mélèzes', texte: 'Alexandru MnM / Pexels' },
+    { photo: 'Chambres', texte: 'zeng jinwen, Diana, Amar Preciado / Pexels' },
+    { photo: 'Piscine extérieure', texte: 'Oğuzhan Albuz / Pexels' },
+    { photo: 'Sentier dans la prairie', texte: 'Gaetan THURIN / Pexels' },
+  ],
+};
+
+/* ===== Remplissage du template ===== */
+const $ = (s, c = document) => c.querySelector(s);
+const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+const lire = chemin => chemin.split('.').reduce((o, k) => o?.[k], CLIENT);
+const chf = n => `CHF ${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "'")}.–`;
+const el = (tag, attrs = {}, enfants = []) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) k === 'text' ? (e.textContent = v) : e.setAttribute(k, v);
+  for (const c of [].concat(enfants)) e.append(c);
+  return e;
+};
+const exemple = (texte = 'exemple') => el('span', { class: 'ex', text: ` · ${texte}` });
+
+$$('[data-t]').forEach(n => { n.textContent = lire(n.dataset.t) ?? ''; });
+$$('[data-prix-des]').forEach(n => { n.textContent = chf(CLIENT.prixDes); });
+$$('[data-photo]').forEach(n => { const p = CLIENT.photos[n.dataset.photo]; n.src = p.src; if (!n.closest('.percee')) n.alt = p.legende; });
+$$('[data-legende]').forEach(n => { n.textContent = CLIENT.photos[n.dataset.legende].legende; });
+$$('[data-liste]').forEach(n => lire(n.dataset.liste).forEach(t => n.append(el('li', { text: t }))));
+$('.percee__bas .percee__contenu').setAttribute('aria-hidden', 'true');
+
+// Chambres
+CLIENT.chambres.forEach((c, i) => {
+  const p = CLIENT.photos[c.photo];
+  $('#liste-chambres').append(el('li', { class: 'chambre', 'data-reveal': String(i + 1) }, [
+    el('div', { class: 'chambre__photo' }, el('img', { src: p.src, alt: p.legende, loading: 'lazy' })),
+    el('div', { class: 'chambre__corps' }, [
+      el('h3', {}, el('button', { class: 'chambre__ouvrir', type: 'button', 'data-reserver': c.id, text: c.nom })),
+      el('p', { class: 'chambre__infos petit' }, [`${c.surface} m² · ${c.couchages}`, exemple()]),
+      el('p', { class: 'legende', text: p.legende }),
+      el('div', { class: 'chambre__pied' }, [
+        el('p', { class: 'petit' }, ['dès ', el('span', { class: 'prix', text: chf(c.prix) }), ' / nuit']),
+        el('span', { class: 'chambre__lien', 'aria-hidden': 'true', text: 'Réserver' }),
+      ]),
+    ]),
+  ]));
+});
+
+// Carte
+CLIENT.table.plats.forEach(p => $('#carte').append(el('li', {}, [el('span', { text: p.nom }), el('span', { class: 'prix', text: chf(p.prix) })])));
+
+// Repères
+CLIENT.acces.reperes.forEach(r => $('#reperes').append(el('li', {}, [
+  el('strong', { text: r.chiffre }), el('span', { class: 'petit', text: r.texte }), el('br'), el('span', { class: 'ex', text: r.note }),
+])));
+
+// Crédits
+CLIENT.credits.forEach(c => {
+  const li = el('li', {}, `${c.photo} : ${c.texte}`);
+  if (c.licence) {
+    li.append(', ');
+    li.append(c.url ? el('a', { href: c.url, rel: 'license noopener', target: '_blank', text: c.licence }) : c.licence);
+  }
+  $('#credits').append(li);
+});
+
+/* ===== Réservation : barre du hero et panneau ===== */
+const iso = d => d.toISOString().slice(0, 10);
+const dans = j => { const d = new Date(); d.setDate(d.getDate() + j); return d; };
+const champs = {
+  arrivee: [$('#b-arrivee'), $('#p-arrivee')],
+  depart: [$('#b-depart'), $('#p-depart')],
+  personnes: [$('#b-personnes'), $('#p-personnes')],
+};
+champs.personnes.forEach(s => { for (let n = 1; n <= CLIENT.personnesMax; n++) s.append(el('option', { value: n, text: `${n} personne${n > 1 ? 's' : ''}` })); s.value = 2; });
+champs.arrivee.forEach(i => { i.value = iso(dans(14)); i.min = iso(dans(0)); });
+champs.depart.forEach(i => { i.value = iso(dans(16)); i.min = iso(dans(1)); });
+CLIENT.chambres.forEach(c => $('#p-chambre').append(el('option', { value: c.id, text: `${c.nom} · dès ${chf(c.prix)} / nuit` })));
+
+function total() {
+  const c = CLIENT.chambres.find(c => c.id === $('#p-chambre').value);
+  const nuits = Math.round((new Date($('#p-depart').value) - new Date($('#p-arrivee').value)) / 864e5);
+  const ok = Number.isFinite(nuits) && nuits > 0;
+  $('#p-nuits').textContent = ok ? `${nuits} nuit${nuits > 1 ? 's' : ''}, ${c.nom}` : 'Choisissez vos dates';
+  $('#p-total').textContent = ok ? chf(nuits * c.prix) : '';
+}
+$('#form-reservation').addEventListener('input', total);
+$('#form-reservation').addEventListener('submit', e => { e.preventDefault(); $('.panneau__note').textContent = 'Merci. Maquette : aucune demande n\'est envoyée.'; });
+
+let declencheur = null;
+function ouvrir(chambre, source) {
+  declencheur = source || document.activeElement;
+  if (chambre) $('#p-chambre').value = chambre;
+  total();
+  document.body.classList.add('ouvert');
+  window.lenis?.stop();
+  $('#panneau').setAttribute('aria-hidden', 'false');
+  setTimeout(() => $('#p-arrivee').focus({ preventScroll: true }), 50);
+}
+function fermer() {
+  document.body.classList.remove('ouvert');
+  window.lenis?.start();
+  $('#panneau').setAttribute('aria-hidden', 'true');
+  declencheur?.focus({ preventScroll: true });
+}
+$('#panneau').setAttribute('aria-hidden', 'true');
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-reserver]');
+  if (b) ouvrir(b.dataset.reserver, b);
+  if (e.target.closest('[data-fermer]')) fermer();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('ouvert')) fermer(); });
+$('#barre').addEventListener('submit', e => {
+  e.preventDefault();
+  champs.arrivee[1].value = champs.arrivee[0].value;
+  champs.depart[1].value = champs.depart[0].value;
+  champs.personnes[1].value = champs.personnes[0].value;
+  ouvrir(null, e.submitter);
+});
+
+/* ===== Motion ===== */
+const html = document.documentElement;
+if (!window.gsap || !window.ScrollTrigger) html.classList.remove('motion');
+
+if (html.classList.contains('motion')) {
+  gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });
+  const mm = gsap.matchMedia();
+
+  // Lenis : ordinateur seulement, jamais en mouvement réduit.
+  mm.add('(min-width: 768px) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
+    if (!window.Lenis) return;
+    const lenis = new Lenis();
+    window.lenis = lenis;
+    lenis.on('scroll', ScrollTrigger.update);
+    const tic = t => lenis.raf(t * 1000);
+    gsap.ticker.add(tic);
+    gsap.ticker.lagSmoothing(0);
+    return () => { gsap.ticker.remove(tic); lenis.destroy(); window.lenis = null; };
+  });
+
+  // Signature « La percée » : épinglée, liée au scroll sans retard (scrub: true), linéaire.
+  mm.add({
+    ordinateur: '(min-width: 768px) and (prefers-reduced-motion: no-preference)',
+    mobile: '(max-width: 767px) and (prefers-reduced-motion: no-preference)',
+  }, ctx => {
+    const ecrans = ctx.conditions.ordinateur ? 1.5 : 1;
+    const montee = parseFloat(getComputedStyle(html).getPropertyValue('--s3')); // 24 px, token d'espacement
+    const tl = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: {
+        trigger: '#percee', start: 'top top', end: () => `+=${innerHeight * ecrans}`,
+        pin: true, scrub: true, invalidateOnRefresh: true,
+      },
+    });
+    tl.fromTo('.percee__bas', { yPercent: 0, opacity: 1 }, { yPercent: 12, opacity: 0, duration: 0.7 }, 0)
+      .fromTo('.percee__haut', { opacity: 0 }, { opacity: 1, duration: 0.7 }, 0)
+      .fromTo('.percee__haut .percee__photo img', { scale: 1.08 }, { scale: 1, duration: 0.7 }, 0);
+    if (ctx.conditions.ordinateur) {
+      tl.fromTo('.percee__barre', { opacity: 0, y: montee }, { opacity: 1, y: 0, duration: 0.3 }, 0.7);
+    } else {
+      tl.to({}, { duration: 0.3 }, 0.7);
+    }
+  });
+
+  // Recette d'apparition unique : la transition CSS (tokens) est déclenchée une fois, à 85 % de l'écran.
+  $$('[data-reveal]').forEach(n => ScrollTrigger.create({
+    trigger: n, start: 'top 85%', once: true, onEnter: () => n.classList.add('vu'),
+  }));
+
+  addEventListener('load', () => ScrollTrigger.refresh());
+}
+</script>
+</body>
+</html>
