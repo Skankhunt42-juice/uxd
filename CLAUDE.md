@@ -42,6 +42,12 @@ La boucle 2 → 3 → 4 tourne 1 fois par défaut (`tours=2` ou `tours=3` pour p
 
 `curateur` est à part : il transforme des liens de référence en captures annotées dans `references/`.
 
+## Les bibliothèques
+
+- `/traduire-motion` (agent `traducteur-motion`) : réécrit les démos de `references/motion-code.csv` et de `references/veille.md` en recettes `motion/`, statut « à valider ».
+- `/veille` (agent `veilleur`) : repère les nouveaux effets et écrans, et les note dans `references/veille.md`.
+- Seul le propriétaire du projet valide une recette. Les tâches en cours et les rôles sont dans `chantiers.md` : chaque session le lit et ne prend qu'un chantier.
+
 ## Conventions
 
 - Motion : les recettes testées sont dans `motion/` (catalogue `motion/README.md`). On copie une recette plutôt que de réinventer l'effet.

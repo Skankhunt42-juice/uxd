@@ -1,0 +1,49 @@
+# Chantiers
+
+La liste des tâches en cours, et qui fait quoi. Chaque session commence par lire ce fichier, travaille sur **un seul chantier**, et le met à jour avant de pousser.
+
+## Rôles
+
+| Rôle | Qui | Ce qu'il fait |
+|---|---|---|
+| Propriétaire | Le propriétaire du projet (seul sur le dépôt pour l'instant) | Lance les sessions, **valide les recettes** et les maquettes. Rien n'est « validé » sans lui. |
+| Traduction motion | Agent `traducteur-motion`, via `/traduire-motion` | Réécrit les démos repérées en recettes `motion/`, testées, statut « à valider ». |
+| Veille | Agent `veilleur`, via `/veille` (programmable) | Repère les nouveaux effets et écrans, les note dans `references/veille.md`. |
+| Références | Agent `curateur` | Transforme des liens (Dribbble, Pinterest…) en fiches lisibles par les agents. |
+| Production de sites | `directeur-artistique`, `integrateur`, `verificateur`, `critique`, via `/generer-site` | Génère un site complet à partir d'un brief et le note. |
+
+À terme, une seule équipe d'IA (l'équipe design) aura accès au dépôt.
+
+## Règles entre sessions
+
+- Ouvrir la session sur le dépôt `Skankhunt42-juice/uxd`, environnement **uxd**.
+- Un chantier par session. Chaque recette dans son propre dossier `motion/<recette>/`.
+- Les fichiers communs (`CLAUDE.md`, `design/`, agents) ne changent qu'à la demande du propriétaire.
+- Finir par : mettre à jour ce fichier, commiter, pousser.
+
+## Valider une recette
+
+1. Ouvrir la galerie `motion/index.html` (artifact « Bibliothèque motion UX.D »).
+2. Dans une session, écrire par exemple : « Je valide menu-jeu et micro-panneau-lateral ; refuse apparition-lignes-masquees parce que… ».
+3. La session passe leur statut à **validée** (ou **refusée**, avec la raison) dans `motion/README.md`, puis pousse. Seules les recettes validées servent aux sites générés.
+
+## Chantiers ouverts
+
+| # | Chantier | Premier message à coller dans une nouvelle session | État |
+|---|---|---|---|
+| 1 | Valider les 7 premières recettes | « Je valide … ; je refuse … parce que … » | à faire (propriétaire) |
+| 2 | Écran UX « choix de chambre » façon garage de jeu | « Crée la recette `motion/ux-choix-chambre` : choix de chambre façon garage de jeu vidéo (gros aperçu, caractéristiques à côté, rangée de chambres en bas, états disponible / complet), d'après la ligne "Choix de chambre ou de chalet" de `references/patterns-ux.csv`. Même plan que les autres recettes, teste avec verifier et interactions, ajoute-la au catalogue, commite et pousse. » | à faire |
+| 3 | Traduire les démos du Drive | « /traduire-motion » (toutes, les meilleures d'abord) ou « /traduire-motion Navigation » | à faire : 55 démos |
+| 4 | Veille programmée | « /veille » ; la version programmée tourne seule | à régler |
+| 5 | Autres écrans UX arcade | Comme le n° 2, avec : menu principal arcade, barre de réservation, calendrier de disponibilités | à faire |
+| 6 | Fiches de références Location | « Lance le curateur sur les 10 meilleurs exemples Location du classeur Drive "UI et motion – exemples vérifiés" » | à faire |
+| 7 | Nouvel essai complet | « /generer-site hôtel Ovronnaz tours=2 » (une fois les recettes validées) | plus tard |
+| 8 | Génération d'images et de vidéos par IA | Higgsfield, Muse ou autre | plus tard |
+
+## Démos traduites
+
+Tenue par `/traduire-motion`. Une ligne par démo de `references/motion-code.csv` ou `references/veille.md` traitée.
+
+| Démo d'origine | Recette | État |
+|---|---|---|
+| Grid To Full Preview (clip-path) | `micro-carte-plein-ecran` (réécrite sans clip-path) | à valider |
