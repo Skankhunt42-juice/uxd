@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Vesprée, hôtel de neuf chambres · Grimentz (maquette, client fictif)</title>
+<meta name="description" content="La Vesprée, hôtel de neuf chambres à Grimentz, val d'Anniviers. Le jour, les mélèzes ; le soir, la table, le feu et le vin du coteau. Maquette, client fictif.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Recette apparition-fondu-montant : sans JavaScript, tout reste visible -->
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* ===== Tokens de la fiche DA (liste fermée) ===== */
+:root{
+  /* Couleurs */
+  --lin:#F3ECDF;
+  --neige:#FBF8F2;
+  --encre:#1F1A16;
+  --schiste:#5E554B;
+  --meleze:#8C4A12;
+  --cave:#060302;
+  --halo:#F0C27A;
+  --grise:#CFC6B8;
+
+  /* Polices */
+  --titre:"Fraunces",Georgia,"Times New Roman",serif;
+  --texte:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+
+  /* Échelle typo */
+  --t-display:clamp(3rem,7.5vw,7rem);
+  --t-etape:clamp(2.25rem,5.5vw,4.5rem);
+  --t-h2:clamp(2rem,4vw,3.5rem);
+  --t-h3:1.5rem;
+  --t-corps:1.0625rem;
+  --t-petit:.875rem;
+  --t-label:.75rem;
+  --t-prix:1.125rem;
+
+  /* Rayons */
+  --r-photo:0;
+  --r-2:2px;
+  --r-bouton:999px;
+
+  /* Espacements */
+  --e-8:8px;--e-16:16px;--e-24:24px;--e-40:40px;--e-64:64px;--e-104:104px;--e-160:160px;
+  --e-20:20px;            /* marge latérale sur mobile (fiche DA) */
+  --section:var(--e-104);
+  --marge:var(--e-40);
+  --gouttiere:var(--e-24);
+  --max:1320px;
+  --entete:64px;
+
+  /* Durées et courbes */
+  --d-bouton:200ms;
+  --d-carte:400ms;
+  --d-panneau:450ms;
+  --d-apparition:800ms;
+  --ease-out:cubic-bezier(0.22,1,0.36,1);
+  --ease-panel:cubic-bezier(0.32,0.72,0,1);
+
+  /* Utilitaires (hors fiche, déclarés dans le journal) */
+  --filet:1px;            /* filets Grisé de 1 px (fiche) */
+  --focus:2px;            /* épaisseur du contour de focus */
+  --cible:44px;           /* hauteur minimale d'une cible tactile */
+  --voile:.4;             /* opacité du voile Cave derrière le menu mobile */
+}
+@media (max-width:700px){:root{--section:var(--e-64);--marge:var(--e-20)}}
+
+/* ===== Base ===== */
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--lin);color:var(--encre);font:400 var(--t-corps)/1.65 var(--texte);font-variant-numeric:tabular-nums;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul{padding:0;list-style:none}
+a{color:inherit}
+em{font-style:italic;font-weight:300}
+.display{font:300 var(--t-display)/.95 var(--titre);letter-spacing:-.02em}
+.h2{font:400 var(--t-h2)/1.05 var(--titre)}
+.h3{font:400 var(--t-h3)/1.15 var(--titre)}
+.petit{font-size:var(--t-petit);line-height:1.5}
+.label{font:600 var(--t-label)/1.5 var(--texte);letter-spacing:.14em;text-transform:uppercase}
+.prix{font:600 var(--t-prix)/1.5 var(--texte);color:var(--meleze)}
+.exemple{font-size:var(--t-petit);font-weight:400;color:var(--schiste)}
+.sur-cave{background:var(--cave);color:var(--lin)}
+.sur-cave .label,.sur-cave .prix{color:var(--halo)}
+.sur-cave .exemple{color:var(--lin)}
+figcaption{margin-top:var(--e-8);font-size:var(--t-petit);line-height:1.5;color:var(--schiste)}
+.sur-cave figcaption{color:var(--lin)}
+:focus-visible{outline:var(--focus) solid var(--meleze);outline-offset:var(--focus)}
+.sur-cave :focus-visible{outline-color:var(--halo)}
+.visuel-seul{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.contenu{width:min(100% - 2 * var(--marge),var(--max));margin-inline:auto}
+.section{padding-block:var(--section)}
+.grille{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gouttiere)}
+.groupe > * + *{margin-top:var(--e-24)}
+.groupe > .label + *{margin-top:var(--e-16)}
+[id]{scroll-margin-top:var(--entete)}
+#soir{scroll-margin-top:0}
+
+/* ===== Micro 1 : boutons, liens d'action, jours (calque en opacity, 200 ms) — nouvelle recette ===== */
+.btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:var(--e-8);min-height:var(--cible);padding:0 var(--e-24);
+  border:var(--filet) solid transparent;border-radius:var(--r-bouton);font:600 var(--t-petit)/1.2 var(--texte);text-decoration:none;text-align:center;cursor:pointer}
+.btn::before{content:"";position:absolute;inset:calc(-1 * var(--filet));z-index:-1;border-radius:inherit;opacity:0;transition:opacity var(--d-bouton) var(--ease-out)}
+.btn--plein{background:var(--meleze);color:var(--neige)}
+.btn--plein::before{background:var(--encre)}
+.btn--halo{background:var(--halo);color:var(--cave)}
+.btn--halo::before{background:var(--lin)}
+.btn--trait{background:transparent;color:inherit;border-color:currentColor}
+.btn--trait::before{box-shadow:inset 0 0 0 calc(2 * var(--filet)) currentColor}
+.lien{position:relative;display:inline-flex;align-items:center;min-height:var(--cible);text-decoration:none}
+.lien::after{content:"";position:absolute;left:0;right:0;bottom:calc(50% - .85em);height:var(--filet);background:currentColor;opacity:0;transition:opacity var(--d-bouton) var(--ease-out)}
+.btn:focus-visible::before,.lien:focus-visible::after{opacity:1}
+@media (hover:hover){.btn:hover::before,.lien:hover::after{opacity:1}}
+
+/* ===== En-tête fixe ===== */
+.entete{position:fixed;inset:0 0 auto;z-index:10;height:var(--entete);background:var(--lin);border-bottom:var(--filet) solid var(--grise)}
+.entete__in{height:100%;display:flex;align-items:center;gap:var(--e-24)}
+.mot{margin-right:auto;font:400 var(--t-h3)/1 var(--titre);text-decoration:none;min-height:var(--cible);display:inline-flex;align-items:center}
+.entete__nav{display:flex;gap:var(--e-24);font-size:var(--t-petit);font-weight:500}
+.entete__menu{display:none}
+main{padding-top:var(--entete)}
+@media (max-width:700px){
+  .entete__in{gap:var(--e-8)}
+  .entete__nav{display:none}
+  .entete__menu{display:inline-flex}
+  .entete .btn{padding:0 var(--e-16)}
+}
+
+/* ===== Menu mobile : recette micro-panneau-lateral ===== */
+/* RECETTE : début */
+html.panneau-ouvert{overflow:hidden}
+.pl__voile{position:fixed;inset:0;z-index:20;background:var(--cave);opacity:0;visibility:hidden;transition:opacity var(--d-panneau) var(--ease-panel),visibility 0s linear var(--d-panneau)}
+.pl{position:fixed;inset:0 0 0 auto;z-index:21;width:calc(100vw - var(--e-64));overflow-y:auto;padding:var(--e-8) var(--marge) var(--e-40);background:var(--lin);
+  transform:translateX(100%);visibility:hidden;transition:transform var(--d-panneau) var(--ease-panel),visibility 0s linear var(--d-panneau)}
+.pl-actif .pl__voile{opacity:var(--voile);visibility:visible;transition-delay:0s}
+.pl-actif .pl{transform:none;visibility:visible;transition-delay:0s}
+.pl__haut{display:flex;justify-content:space-between;align-items:center;min-height:calc(var(--entete) - var(--e-8));margin-bottom:var(--e-24)}
+.pl__haut h2{font:400 var(--t-h3)/1 var(--titre)}
+.pl__liens{display:grid;gap:var(--e-8)}
+.pl__liens .lien{font:400 var(--t-h2)/1.05 var(--titre)}
+@media (prefers-reduced-motion:reduce){.pl,.pl__voile{transition-duration:0s!important;transition-delay:0s!important}}
+/* RECETTE : fin */
+@media (min-width:701px){.pl,.pl__voile{display:none}}
+
+/* ===== Apparition : recette apparition-fondu-montant ===== */
+/* RECETTE : début */
+.js [data-apparition]{opacity:0;transform:translateY(24px);transition:opacity var(--d-apparition) var(--ease-out),transform var(--d-apparition) var(--ease-out)}
+.js [data-apparition].est-visible{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js [data-apparition]{opacity:1;transform:none;transition:none}}
+/* RECETTE : fin */
+
+/* ===== 1 · Hero ===== */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:1fr auto auto 1fr;column-gap:var(--gouttiere);min-height:calc(100vh - var(--entete));min-height:calc(100svh - var(--entete));
+  padding-left:max(var(--marge),calc((100% - var(--max)) / 2))}
+.hero__texte{grid-column:1;grid-row:2;padding-top:var(--e-64)}
+.hero__texte .display{margin-top:var(--e-16)}
+.hero__sous{max-width:34ch}
+.hero__photo{grid-column:2;grid-row:1 / 5;position:relative;display:flex;flex-direction:column}
+.hero__photo img{flex:1;width:100%;min-height:0;height:100%;object-fit:cover;object-position:55% 50%;border-radius:var(--r-photo)}
+.hero__photo figcaption{padding-inline:0 var(--marge);margin-block:var(--e-8)}
+.barre{grid-column:1;grid-row:3;justify-self:start;display:flex;flex-wrap:wrap;align-items:center;gap:var(--e-16);margin:var(--e-40) 0 var(--e-64);padding:var(--e-16);background:var(--neige);border:var(--filet) solid var(--grise);border-radius:var(--r-2)}
+.demande label{display:grid;gap:var(--e-8);font-size:var(--t-petit);font-weight:500}
+.demande input,.demande select{width:100%;min-height:var(--cible);padding:0 var(--e-8);border:var(--filet) solid var(--grise);border-radius:var(--r-2);background:var(--neige);color:var(--encre);font:400 var(--t-corps) var(--texte);font-variant-numeric:tabular-nums}
+@media (max-width:700px){
+  .hero{grid-template-columns:minmax(0,1fr);grid-template-rows:none;min-height:0;padding-inline:var(--marge)}
+  .hero__texte,.hero__photo,.barre{grid-column:1;grid-row:auto}
+  .hero__texte{padding:var(--e-40) 0 var(--e-24)}
+  .hero__photo img{aspect-ratio:4/3;height:auto;flex:none;object-position:50% 55%}
+  .hero__photo figcaption{padding-inline:0}
+  .barre{margin:var(--e-24) 0 var(--e-40)}
+}
+
+/* ===== 2 · Le jour ===== */
+.jour__texte{grid-column:1 / 6;grid-row:1;align-self:end;padding-bottom:var(--e-40)}
+.jour__texte p{max-width:44ch}
+.jour__village{grid-column:7 / 13;grid-row:1 / 3}
+.jour__village img{aspect-ratio:4/5;width:100%;object-fit:cover;object-position:40% 50%}
+.jour__coteau{grid-column:2 / 6;grid-row:2;margin-top:var(--e-40)}
+.jour__coteau img{aspect-ratio:4/3;width:100%;object-fit:cover}
+@media (max-width:700px){
+  .jour__texte,.jour__village,.jour__coteau{grid-column:1 / -1;grid-row:auto;padding:0}
+  .jour__village{margin-top:var(--e-40)}
+  .jour__coteau{margin-top:var(--e-24);width:80%;justify-self:end}
+}
+
+/* ===== 3 · Le seuil ===== */
+.seuil{padding-top:0}
+.seuil__photo img{width:100%;aspect-ratio:21/9;object-fit:cover;object-position:50% 30%}
+.seuil__ligne{margin-top:var(--e-40)}
+@media (max-width:700px){.seuil__photo img{aspect-ratio:4/5}}
+
+/* ===== 4 · Le soir se verse : recette signature-video-scroll ===== */
+/* RECETTE : début */
+.vs{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--cave);color:var(--lin)}
+.vs canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.vs__etape{position:absolute;left:max(var(--marge),calc((100% - var(--max)) / 2));top:calc(var(--entete) + var(--e-64));max-width:11ch;margin:0;transform:none;opacity:0;font:300 var(--t-etape)/1.05 var(--titre)}
+.vs__etape:first-of-type{opacity:1}
+@media (max-width:700px){.vs__etape{top:calc(var(--entete) + var(--e-24));transform:none;max-width:14ch}}
+/* Mouvement réduit : pas d'épinglage, la dernière image et les textes à la suite */
+.vs--statique{height:auto;padding-bottom:var(--section)}
+.vs--statique canvas{position:relative;height:auto;aspect-ratio:16/9}
+.vs--statique .vs__etape{position:static;transform:none;opacity:1;padding:0 var(--marge);max-width:none;font-size:var(--t-h2);margin-top:var(--e-24)}
+/* RECETTE : fin */
+
+/* ===== 5 · La table ===== */
+.table__texte{grid-column:1 / 6;grid-row:1 / 3}
+.table__raclette{grid-column:7 / 12;grid-row:1}
+.table__feu{grid-column:9 / 13;grid-row:2;margin-top:var(--e-64)}
+.table__raclette img,.table__feu img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.carte-mets{border-top:var(--filet) solid var(--grise)}
+.carte-mets li{display:flex;justify-content:space-between;align-items:baseline;gap:var(--e-16);padding-block:var(--e-16);border-bottom:var(--filet) solid var(--grise)}
+.carte-mets__prix{flex:none;display:flex;flex-direction:column;align-items:flex-end;text-align:right;white-space:nowrap}
+.vins li{padding-block:var(--e-8)}
+.vins strong{font-weight:600}
+@media (max-width:700px){
+  .table__texte,.table__raclette,.table__feu{grid-column:1 / -1;grid-row:auto}
+  .table__raclette{margin-top:var(--e-40)}
+  .table__feu{margin-top:var(--e-24);width:80%;justify-self:end}
+}
+
+/* ===== 6 · Les chambres ===== */
+.chambres__tete{grid-column:1 / 7;margin-bottom:var(--e-64)}
+.chambres__liste{grid-column:1 / -1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gouttiere)}
+.carte{display:flex;flex-direction:column;background:var(--neige);border-radius:var(--r-2);overflow:hidden}
+.carte__cadre{overflow:hidden;aspect-ratio:4/5}
+.carte__cadre img{width:100%;height:100%;object-fit:cover;transition:transform var(--d-carte) var(--ease-out)}
+.carte__corps{flex:1;display:flex;flex-direction:column;gap:var(--e-8);padding:var(--e-24)}
+.carte__corps .btn{margin-top:auto;align-self:flex-start;color:var(--meleze)}
+.carte__prix{margin-bottom:var(--e-16)}
+/* Micro 2 : carte chambre — nouvelle recette */
+.carte:focus-within .carte__cadre img{transform:scale(1.03)}
+@media (hover:hover){.carte:hover .carte__cadre img{transform:scale(1.03)}}
+@media (max-width:700px){
+  .chambres__tete{grid-column:1 / -1;margin-bottom:var(--e-40)}
+  .chambres__liste{grid-template-columns:minmax(0,1fr)}
+}
+
+/* ===== 7 · Réserver ===== */
+.reserver{background:var(--neige)}
+.reserver__corps{grid-column:1 / 9}
+.reserver__photo{grid-column:10 / 13}
+.reserver__photo img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.cal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--e-40);margin-top:var(--e-40)}
+.cal__mois h3{margin-bottom:var(--e-16)}
+.cal__grille{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--e-8) 0}
+.cal__jsem{font-size:var(--t-petit);color:var(--schiste);text-align:center;padding-bottom:var(--e-8)}
+.jour-btn{position:relative;isolation:isolate;min-height:var(--cible);width:100%;padding:0;border:0;border-radius:var(--r-2);background:transparent;color:var(--encre);font:400 var(--t-corps) var(--texte);font-variant-numeric:tabular-nums;cursor:pointer}
+.jour-btn::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;box-shadow:inset 0 0 0 var(--filet) var(--encre);opacity:0;transition:opacity var(--d-bouton) var(--ease-out)}
+.jour-btn:focus-visible::before{opacity:1}
+@media (hover:hover){.jour-btn:not(:disabled):hover::before{opacity:1}}
+.jour-btn:disabled{color:var(--schiste);background:transparent;text-decoration:line-through;cursor:not-allowed}
+.jour-btn.est-entre{background:var(--lin);color:var(--meleze);font-weight:600}
+.jour-btn.est-arrivee,.jour-btn.est-depart{background:var(--meleze);color:var(--neige);font-weight:600}
+.cal__legende{margin-top:var(--e-16);color:var(--schiste)}
+.cal__legende s{color:var(--schiste)}
+.demande{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--e-16);margin-top:var(--e-40);padding-top:var(--e-40);border-top:var(--filet) solid var(--grise)}
+.demande__choix{grid-column:1 / -1}
+.demande__recap{grid-column:1 / -1;padding:var(--e-16);background:var(--lin);border-radius:var(--r-2)}
+.demande__pied{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:var(--e-16)}
+.demande__message{min-height:1.5em}
+.demande input[aria-invalid]{border-color:var(--meleze)}
+@media (max-width:700px){
+  .reserver__corps{grid-column:1 / -1}
+  .reserver__photo{display:none}
+  .cal{grid-template-columns:minmax(0,1fr)}
+  .demande{grid-template-columns:minmax(0,1fr)}
+}
+
+/* ===== 8 · Accès et pied de page ===== */
+.pied{padding-block:var(--e-104) var(--e-40)}
+.pied__acces{grid-column:1 / 6}
+.pied__credits{grid-column:7 / 13}
+.pied__credits li + li{margin-top:var(--e-8)}
+.pied__bas{grid-column:1 / -1;margin-top:var(--e-64);padding-top:var(--e-24);border-top:var(--filet) solid var(--grise)}
+.pied a{text-underline-offset:.2em}
+@media (max-width:700px){
+  .pied{padding-block:var(--e-64) var(--e-40)}
+  .pied__acces,.pied__credits{grid-column:1 / -1}
+  .pied__credits{margin-top:var(--e-40)}
+}
+</style>
+</head>
+<body>
+<div id="page">
+<header class="entete">
+  <div class="entete__in contenu">
+    <a class="mot" href="#haut" data-c="nom">La Vesprée</a>
+    <nav class="entete__nav" aria-label="Sections">
+      <a class="lien" href="#jour">Le jour</a>
+      <a class="lien" href="#soir">Le soir</a>
+      <a class="lien" href="#chambres">Chambres</a>
+    </nav>
+    <a class="btn btn--plein" href="#reserver">Réserver</a>
+    <button class="btn btn--trait entete__menu" type="button" data-ouvre-panneau aria-controls="menu" aria-expanded="false">Menu</button>
+  </div>
+</header>
+
+<main>
+  <!-- 1 · Hero -->
+  <section class="hero" id="haut" aria-labelledby="titre-hero">
+    <div class="hero__texte groupe" data-apparition>
+      <p class="label" data-c="lieu"></p>
+      <h1 class="display" id="titre-hero" data-c-html="accroche"></h1>
+      <p class="hero__sous" data-c="sousTitre"></p>
+    </div>
+    <figure class="hero__photo" data-apparition>
+      <img src="img/TER-05_valais_automne-melezes-dores_WM-120965882.jpg" alt="Mélèzes dorés en automne sur une pente, montagnes enneigées au fond" width="1920" height="832" fetchpriority="high">
+      <figcaption>Mélèzes en octobre, Valais.</figcaption>
+    </figure>
+    <div class="barre" data-apparition>
+      <p class="petit">dès <span class="prix" data-c="prixDes"></span> la nuit <span class="exemple">(exemple)</span></p>
+      <a class="btn btn--plein" href="#reserver">Voir les disponibilités</a>
+    </div>
+  </section>
+
+  <!-- 2 · Le jour -->
+  <section class="section" id="jour" aria-labelledby="titre-jour">
+    <div class="contenu grille">
+      <div class="jour__texte groupe" data-apparition>
+        <p class="label">Le jour</p>
+        <h2 class="h2" id="titre-jour" data-c-html="jour.titre"></h2>
+        <p data-c="jour.texte"></p>
+      </div>
+      <figure class="jour__village" data-apparition>
+        <img src="img/LOC-01_grimentz_raccard-village_WM-6994585.jpg" alt="Le village de Grimentz vu sous l'avant-toit d'un raccard, chalets de bois et montagne au soleil" width="1920" height="1440" loading="lazy">
+        <figcaption>Raccards et chalets de Grimentz.</figcaption>
+      </figure>
+      <figure class="jour__coteau" data-apparition>
+        <img src="img/TER-05_valais-central_automne-vignes-et-neige_WM-112350030.jpg" alt="Vignes en terrasses jaunies par l'automne, sommets enneigés au-dessus" width="1920" height="1440" loading="lazy">
+        <figcaption>Vignes en automne et premières neiges, Valais central.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 3 · Le seuil -->
+  <section class="section seuil" aria-label="Le seuil">
+    <div class="contenu">
+      <figure class="seuil__photo" data-apparition>
+        <img src="img/VIT-01_ambiance_feuilles-vigne-contre-jour_PX-5873803.jpg" alt="Feuilles de vigne à contre-jour dans la lumière basse de la fin de journée" width="1600" height="2400" loading="lazy">
+      </figure>
+      <p class="h2 seuil__ligne" data-apparition data-c="seuil"></p>
+    </div>
+  </section>
+
+  <!-- 4 · Le soir se verse (signature) -->
+  <!-- RECETTE : début -->
+  <section class="vs" id="soir" data-images="img/verre/" data-nombre="84" data-ecrans="2.5" aria-label="Un verre de vin rouge se remplit">
+    <canvas></canvas>
+    <!-- Les 4 étapes (h2.vs__etape) viennent de CLIENT.etapes -->
+  </section>
+  <!-- RECETTE : fin -->
+
+  <!-- 5 · La table -->
+  <section class="section sur-cave" id="table" aria-labelledby="titre-table">
+    <div class="contenu grille">
+      <div class="table__texte groupe" data-apparition>
+        <p class="label">La table</p>
+        <h2 class="h2" id="titre-table" data-c-html="table.titre"></h2>
+        <p data-c="table.texte"></p>
+        <ul class="carte-mets" id="plats"></ul>
+        <div>
+          <h3 class="h3">Au verre, le Valais central</h3>
+          <ul class="vins" id="vins"></ul>
+        </div>
+        <p class="petit">Carte d'exemple : plats, vins et prix sont fictifs.</p>
+      </div>
+      <figure class="table__raclette" data-apparition>
+        <img src="img/VIT-05_ambiance_raclette-fromage-racle_PX-32635150.jpg" alt="Fromage à raclette fondu, raclé dans l'assiette" width="1600" height="2844" loading="lazy">
+        <figcaption>Le fromage raclé, à table.</figcaption>
+      </figure>
+      <figure class="table__feu" data-apparition>
+        <img src="img/LOC-02_ambiance_feu-de-cheminee-gros-plan_PX-11070230.jpg" alt="Feu dans une cheminée, un fauteuil sombre au premier plan" width="1600" height="2844" loading="lazy">
+        <figcaption>Après la table, le salon et son feu.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 6 · Les chambres -->
+  <section class="section" id="chambres" aria-labelledby="titre-chambres">
+    <div class="contenu grille">
+      <div class="chambres__tete groupe" data-apparition>
+        <p class="label">Les chambres</p>
+        <h2 class="h2" id="titre-chambres" data-c-html="chambresTitre"></h2>
+        <p data-c="chambresTexte"></p>
+      </div>
+      <div class="chambres__liste" id="liste-chambres"></div>
+    </div>
+  </section>
+
+  <!-- 7 · Réserver -->
+  <section class="section reserver" id="reserver" aria-labelledby="titre-reserver">
+    <div class="contenu grille">
+      <div class="reserver__corps">
+        <div class="groupe" data-apparition>
+          <p class="label">Réserver</p>
+          <h2 class="h2" id="titre-reserver" data-c-html="reserver.titre"></h2>
+          <p data-c="reserver.texte"></p>
+        </div>
+        <div class="cal" id="calendrier" aria-describedby="cal-legende"></div>
+        <p class="petit cal__legende" id="cal-legende">Jours <s>barrés</s> : complets (exemple). Premier clic : l'arrivée. Second clic : le départ.</p>
+        <form class="demande" id="demande" aria-label="Demande de réservation" novalidate>
+          <p class="demande__choix" id="choix" aria-live="polite"></p>
+          <label>Chambre <select id="d-chambre" name="chambre"></select></label>
+          <label>Personnes <select id="d-personnes" name="personnes"></select></label>
+          <p class="demande__recap" id="recap" aria-live="polite"></p>
+          <label>Nom <input type="text" id="d-nom" name="nom" autocomplete="name" required aria-required="true"></label>
+          <label>E-mail <input type="email" id="d-email" name="email" autocomplete="email" required aria-required="true"></label>
+          <div class="demande__pied">
+            <button class="btn btn--plein" type="submit">Envoyer la demande</button>
+            <p class="petit demande__message" id="message" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+      <figure class="reserver__photo" data-apparition>
+        <img src="img/LOC-03_ambiance_livre-lit-plaid_PX-26797365.jpg" alt="Un livre ouvert sur un lit, entre un plaid et un coussin de laine" width="1600" height="2133" loading="lazy">
+      </figure>
+    </div>
+  </section>
+</main>
+
+<!-- 8 · Accès et pied de page -->
+<footer class="pied sur-cave">
+  <div class="contenu grille">
+    <div class="pied__acces groupe">
+      <p class="h3" data-c="nom"></p>
+      <p data-c="adresse"></p>
+      <p data-c="acces"></p>
+    </div>
+    <div class="pied__credits petit">
+      <p class="label">Crédits</p>
+      <ul>
+        <li>Mélèzes en octobre : Giles Laurent, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a>, via Wikimedia Commons.</li>
+        <li>Raccards de Grimentz : Zacharie Grossen, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr">CC BY-SA 3.0</a>, via Wikimedia Commons.</li>
+        <li>Vignes et premières neiges : Zacharie Grossen, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a>, via Wikimedia Commons.</li>
+        <li>Photos Pexels : Anna Hinckel (vigne), Kate Filatova (raclette), Erkan Sevencan (feu), Diana ✨ (« Sous le toit »), Jonathan Borba (« Côté vallée »), Amar Preciado (« Lambris »), Book Hut (livre).</li>
+        <li>Vidéo : Rūdolfs Klintsons / Pexels.</li>
+      </ul>
+    </div>
+    <p class="pied__bas petit">Maquette, client fictif. Prix, disponibilités, carte et adresse sont des exemples.</p>
+  </div>
+</footer>
+</div>
+
+<!-- Menu mobile : recette micro-panneau-lateral -->
+<!-- RECETTE : début -->
+<div class="pl__voile" data-ferme-panneau></div>
+<aside class="pl" id="menu" role="dialog" aria-modal="true" aria-labelledby="menu-titre">
+  <div class="pl__haut">
+    <h2 id="menu-titre">Menu</h2>
+    <button class="btn btn--trait" type="button" data-ferme-panneau>Fermer</button>
+  </div>
+  <nav aria-label="Sections">
+    <ul class="pl__liens">
+      <li><a class="lien" href="#jour" data-ferme-panneau>Le jour</a></li>
+      <li><a class="lien" href="#soir" data-ferme-panneau>Le soir</a></li>
+      <li><a class="lien" href="#chambres" data-ferme-panneau>Chambres</a></li>
+      <li><a class="lien" href="#reserver" data-ferme-panneau>Réserver</a></li>
+    </ul>
+  </nav>
+</aside>
+<!-- RECETTE : fin -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+/* ===== Données du client : tout ce qui change d'un hôtel à l'autre ===== */
+const CLIENT = {
+  nom: 'La Vesprée',
+  lieu: "Grimentz · val d'Anniviers · 1'570 m",
+  accroche: 'On monte pour le <em>soir</em>.',
+  sousTitre: 'Neuf chambres sous le toit. Le jour, les mélèzes. Le soir, la table, le feu et le vin du coteau.',
+  jour: {
+    titre: 'Le jour, la <em>montagne</em> suffit.',
+    texte: "Le village serre ses raccards de mélèze noirci entre les chalets et les ruelles. Au-dessus, les sentiers entrent dans les mélèzes, qui virent à l'or à l'automne. Mille mètres plus bas, le coteau de Sierre descend en terrasses, et c'est là qu'on vendange en octobre."
+  },
+  seuil: 'Vers 17 h, la lumière baisse.',
+  etapes: [
+    '17 h 30. On rentre des mélèzes.',
+    'Le vin vient du coteau, mille mètres plus bas.',
+    'Personne ne débarrasse avant vous.',
+    'Le soir dure ce que vous voulez.'
+  ],
+  table: {
+    titre: 'Un seul service, une carte <em>courte</em>.',
+    texte: 'On dîne ensemble, à un seul service. Trois plats, et les vins du coteau.',
+    plats: [
+      { nom: 'Assiette valaisanne : viande séchée, lard, pain de seigle', prix: 26 },
+      { nom: 'Raclette, pommes de terre en robe des champs', prix: 36 },
+      { nom: 'Tarte aux abricots', prix: 14 }
+    ],
+    vins: [
+      { cepage: 'Cornalin', couleur: 'rouge' },
+      { cepage: 'Humagne rouge', couleur: 'rouge' },
+      { cepage: 'Petite Arvine', couleur: 'blanc' }
+    ]
+  },
+  chambresTitre: 'Dormir sous le <em>toit</em>.',
+  chambresTexte: 'Neuf chambres, toutes sous les combles. Trois façons d’y dormir.',
+  chambres: [
+    { id: 'toit', nom: 'Sous le toit', surface: 24, personnes: 2, prix: 340,
+      photo: 'img/LOC-03_ambiance_ombres-fenetre-lit_PX-33312314.jpg', l: 1600, h: 2405,
+      alt: "Lit défait sous un lambris, traversé par l'ombre d'une fenêtre", cadrage: '50% 50%' },
+    { id: 'vallee', nom: 'Côté vallée', surface: 28, personnes: 2, prix: 380,
+      photo: 'img/LOC-03_ambiance_chambre-a-frame-vue_PX-19737838.jpg', l: 1600, h: 2400,
+      alt: 'Chambre en bois sous un toit en pointe, grande fenêtre ouverte sur les montagnes', cadrage: '50% 50%' },
+    { id: 'lambris', nom: 'Lambris', surface: 20, personnes: 2, prix: 290,
+      photo: 'img/LOC-03_ambiance_chambre-bois-fenetre_PX-30070551.jpg', l: 1600, h: 1067,
+      alt: 'Chambre lambrissée de bois, lit à carreaux devant une fenêtre à rideaux', cadrage: '58% 50%' }
+  ],
+  reserver: {
+    titre: 'Voir les nuits <em>libres</em>.',
+    texte: "Janvier et février 2027. Choisissez l'arrivée, puis le départ."
+  },
+  calendrier: {
+    mois: [[2027, 0], [2027, 1]],          // [année, mois (0 = janvier)]
+    complets: [                             // nuits complètes (exemple)
+      '2027-01-01', '2027-01-02', '2027-01-08', '2027-01-09', '2027-01-16',
+      '2027-01-22', '2027-01-23', '2027-01-30', '2027-02-05', '2027-02-06',
+      '2027-02-12', '2027-02-13', '2027-02-14', '2027-02-20', '2027-02-27'
+    ]
+  },
+  personnesMax: 2,
+  adresse: 'Rue du Vieux-Village, 3961 Grimentz (adresse fictive)',
+  acces: "Depuis Sierre, environ 35 min par la route du val d'Anniviers (à vérifier)."
+};
+
+/* ===== Rendu des données ===== */
+const chf = n => 'CHF ' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "'") + '.–';
+const dateCH = iso => iso.split('-').reverse().join('.');
+const lire = cle => cle.split('.').reduce((o, k) => o && o[k], CLIENT);
+CLIENT.prixDes = chf(Math.min(...CLIENT.chambres.map(c => c.prix)));
+
+document.querySelectorAll('[data-c]').forEach(el => { el.textContent = lire(el.dataset.c); });
+document.querySelectorAll('[data-c-html]').forEach(el => { el.innerHTML = lire(el.dataset.cHtml); });
+
+document.getElementById('soir').insertAdjacentHTML('beforeend',
+  CLIENT.etapes.map(t => `<h2 class="vs__etape">${t}</h2>`).join(''));
+
+document.getElementById('plats').innerHTML = CLIENT.table.plats.map(p =>
+  `<li><span>${p.nom}</span><span class="carte-mets__prix"><span class="prix">${chf(p.prix)}</span> <span class="exemple">(exemple)</span></span></li>`).join('');
+document.getElementById('vins').innerHTML = CLIENT.table.vins.map(v =>
+  `<li><strong>${v.cepage}</strong>, ${v.couleur}</li>`).join('');
+
+document.getElementById('liste-chambres').innerHTML = CLIENT.chambres.map(c => `
+  <article class="carte" data-apparition>
+    <div class="carte__cadre"><img src="${c.photo}" alt="${c.alt}" width="${c.l}" height="${c.h}" loading="lazy" style="object-position:${c.cadrage}"></div>
+    <div class="carte__corps">
+      <h3 class="h3">${c.nom}</h3>
+      <p class="petit">${c.surface} m² · ${c.personnes} personnes</p>
+      <p class="carte__prix">dès <span class="prix">${chf(c.prix)}</span> <span class="exemple">la nuit (exemple)</span></p>
+      <a class="btn btn--trait" href="#reserver" data-chambre="${c.id}">Réserver cette chambre</a>
+    </div>
+  </article>`).join('');
+
+const optionsPersonnes = Array.from({ length: CLIENT.personnesMax }, (_, i) =>
+  `<option value="${i + 1}"${i + 1 === CLIENT.personnesMax ? ' selected' : ''}>${i + 1}</option>`).join('');
+document.getElementById('d-personnes').innerHTML = optionsPersonnes;
+document.getElementById('d-chambre').innerHTML = CLIENT.chambres.map(c =>
+  `<option value="${c.id}">${c.nom} · ${chf(c.prix)} la nuit (exemple)</option>`).join('');
+
+/* ===== Calendrier et demande (les jours sont des boutons) ===== */
+{
+  const iso = (a, m, j) => `${a}-${String(m + 1).padStart(2, '0')}-${String(j).padStart(2, '0')}`;
+  const nomsMois = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+  const nomsJours = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
+  const complets = new Set(CLIENT.calendrier.complets);
+  const cal = document.getElementById('calendrier');
+
+  cal.innerHTML = CLIENT.calendrier.mois.map(([a, m]) => {
+    const decalage = (new Date(a, m, 1).getDay() + 6) % 7;
+    const nb = new Date(a, m + 1, 0).getDate();
+    let cases = ['lu', 'ma', 'me', 'je', 've', 'sa', 'di'].map(j => `<span class="cal__jsem" aria-hidden="true">${j}</span>`).join('');
+    cases += '<span></span>'.repeat(decalage);
+    for (let j = 1; j <= nb; j++) {
+      const d = iso(a, m, j), plein = complets.has(d);
+      const nomJour = nomsJours[(decalage + j - 1) % 7];
+      cases += `<button class="jour-btn" type="button" data-jour="${d}" aria-pressed="false"${plein ? ' disabled' : ''} aria-label="${nomJour} ${j} ${nomsMois[m]} ${a}${plein ? ', complet (exemple)' : ''}">${j}</button>`;
+    }
+    const titre = `${nomsMois[m][0].toUpperCase() + nomsMois[m].slice(1)} ${a}`;
+    return `<div class="cal__mois" role="group" aria-label="${titre}"><h3 class="h3">${titre}</h3><div class="cal__grille">${cases}</div></div>`;
+  }).join('');
+
+  const etat = { arrivee: null, depart: null };
+  const jours = [...cal.querySelectorAll('.jour-btn')];
+  const choix = document.getElementById('choix');
+  const recap = document.getElementById('recap');
+  const message = document.getElementById('message');
+  const selChambre = document.getElementById('d-chambre');
+  const nuits = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+  const traverseComplet = (a, b) => [...complets].some(c => c >= a && c < b);
+
+  function afficher() {
+    jours.forEach(b => {
+      const d = b.dataset.jour;
+      const arr = d === etat.arrivee, dep = d === etat.depart;
+      const entre = etat.arrivee && etat.depart && d > etat.arrivee && d < etat.depart;
+      b.classList.toggle('est-arrivee', arr);
+      b.classList.toggle('est-depart', dep);
+      b.classList.toggle('est-entre', !!entre);
+      b.setAttribute('aria-pressed', String(arr || dep || !!entre));
+    });
+    choix.textContent = `Arrivée : ${etat.arrivee ? dateCH(etat.arrivee) : 'à choisir'} · Départ : ${etat.depart ? dateCH(etat.depart) : 'à choisir'}`;
+    const chambre = CLIENT.chambres.find(c => c.id === selChambre.value);
+    if (etat.arrivee && etat.depart) {
+      const n = nuits(etat.arrivee, etat.depart);
+      recap.innerHTML = `${n} nuit${n > 1 ? 's' : ''} × ${chf(chambre.prix)} = <span class="prix">${chf(n * chambre.prix)}</span> <span class="exemple">(exemple)</span>`;
+    } else {
+      recap.textContent = `${chambre.nom} : ${chf(chambre.prix)} la nuit (exemple). Choisissez l'arrivée, puis le départ.`;
+    }
+  }
+
+  function choisir(d) {
+    message.textContent = '';
+    if (!etat.arrivee || etat.depart || d <= etat.arrivee) { etat.arrivee = d; etat.depart = null; }
+    else if (traverseComplet(etat.arrivee, d)) {
+      etat.arrivee = d; etat.depart = null;
+      message.textContent = 'Une nuit complète se trouve dans cette période : ce jour devient la nouvelle arrivée.';
+    } else etat.depart = d;
+    afficher();
+  }
+
+  cal.addEventListener('click', e => { const b = e.target.closest('.jour-btn'); if (b && !b.disabled) choisir(b.dataset.jour); });
+  selChambre.addEventListener('change', afficher);
+
+  // Carte chambre : présélectionne la chambre, le saut reste celui, natif, de l'ancre
+  document.querySelectorAll('[data-chambre]').forEach(a => a.addEventListener('click', () => { selChambre.value = a.dataset.chambre; afficher(); }));
+
+  // Envoi : validation maison (novalidate), pour que la bulle native ne fasse pas défiler la page
+  const champs = [document.getElementById('d-nom'), document.getElementById('d-email')];
+  champs.forEach(c => c.addEventListener('input', () => c.removeAttribute('aria-invalid')));
+  document.getElementById('demande').addEventListener('submit', e => {
+    e.preventDefault();
+    const invalides = champs.filter(c => !c.checkValidity());
+    champs.forEach(c => c.toggleAttribute('aria-invalid', invalides.includes(c)));
+    if (!etat.arrivee || !etat.depart) message.textContent = "Choisissez d'abord l'arrivée et le départ dans le calendrier.";
+    else if (invalides.length) { message.textContent = 'Indiquez votre nom et une adresse e-mail valide.'; invalides[0].focus({ preventScroll: true }); }
+    else message.textContent = 'Maquette : aucune demande n’est envoyée.';
+  });
+
+  afficher();
+}
+
+/* ===== Apparition : recette apparition-fondu-montant ===== */
+/* RECETTE : début */
+{
+  const blocs = document.querySelectorAll('[data-apparition]');
+  if (!('IntersectionObserver' in window)) {
+    blocs.forEach(el => el.classList.add('est-visible'));
+  } else {
+    const observateur = new IntersectionObserver(entrees => {
+      for (const e of entrees) {
+        if (!e.isIntersecting) continue;
+        e.target.classList.add('est-visible');
+        observateur.unobserve(e.target);
+      }
+    }, { rootMargin: '0px 0px -8% 0px' });
+    blocs.forEach(el => observateur.observe(el));
+  }
+}
+/* RECETTE : fin */
+
+/* ===== Menu mobile : recette micro-panneau-lateral ===== */
+/* RECETTE : début */
+{
+  const panneau = document.getElementById('menu');
+  const contenu = document.getElementById('page');
+  let declencheur = null;
+
+  function ouvrir(e) {
+    declencheur = e.currentTarget;
+    document.documentElement.classList.add('pl-actif', 'panneau-ouvert');
+    declencheur.setAttribute('aria-expanded', 'true');
+    contenu.inert = true;
+    window.lenis?.stop();
+    requestAnimationFrame(() => panneau.querySelector('a,button').focus({ preventScroll: true }));
+  }
+  function fermer() {
+    if (!document.documentElement.classList.contains('pl-actif')) return;
+    document.documentElement.classList.remove('pl-actif', 'panneau-ouvert');
+    contenu.inert = false;
+    window.lenis?.start();
+    if (declencheur) { declencheur.setAttribute('aria-expanded', 'false'); declencheur.focus({ preventScroll: true }); }
+  }
+
+  document.querySelectorAll('[data-ouvre-panneau]').forEach(b => b.addEventListener('click', ouvrir));
+  document.querySelectorAll('[data-ferme-panneau]').forEach(b => b.addEventListener('click', fermer));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && document.documentElement.classList.contains('pl-actif')) fermer(); });
+  // Le menu n'existe que sous 700 px : on le referme si la fenêtre s'élargit
+  matchMedia('(min-width: 701px)').addEventListener('change', e => { if (e.matches) fermer(); });
+}
+/* RECETTE : fin */
+
+/* ===== Signature « Le soir se verse » : recette signature-video-scroll ===== */
+/* RECETTE : début */
+{
+  const section = document.getElementById('soir');
+  const canvas = section.querySelector('canvas');
+  const ctx = canvas.getContext('2d');
+  const etapes = [...section.querySelectorAll('.vs__etape')];
+  const nombre = +section.dataset.nombre;
+  const ecrans = +section.dataset.ecrans;
+  const chemin = i => section.dataset.images + String(i + 1).padStart(3, '0') + '.webp';
+  const images = [];
+  const etat = { image: 0 };
+  const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function dessiner() {
+    const img = images[Math.round(etat.image)];
+    if (!img || !img.complete || !img.naturalWidth) return;
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const l = canvas.clientWidth, h = canvas.clientHeight;
+    if (canvas.width !== Math.round(l * dpr) || canvas.height !== Math.round(h * dpr)) {
+      canvas.width = Math.round(l * dpr); canvas.height = Math.round(h * dpr);
+    }
+    // Remplissage façon object-fit: cover
+    const e = Math.max(canvas.width / img.naturalWidth, canvas.height / img.naturalHeight);
+    const w = img.naturalWidth * e, hh = img.naturalHeight * e;
+    ctx.drawImage(img, (canvas.width - w) / 2, (canvas.height - hh) / 2, w, hh);
+  }
+
+  function charger(i) {
+    const img = new Image();
+    img.decoding = 'async';
+    img.src = chemin(i);
+    img.onload = () => { if (Math.round(etat.image) === i) dessiner(); };
+    images[i] = img;
+  }
+
+  if (reduit || !window.gsap || !window.ScrollTrigger) {
+    section.classList.add('vs--statique');
+    etat.image = nombre - 1;
+    charger(nombre - 1);
+    addEventListener('resize', dessiner);
+  } else {
+    // La première image d'abord, les autres ensuite
+    charger(0);
+    for (let i = 1; i < nombre; i++) charger(i);
+    gsap.registerPlugin(ScrollTrigger);
+    const tl = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: { trigger: section, pin: true, start: 'top top', end: '+=' + ecrans * 100 + '%', scrub: true }
+    });
+    tl.to(etat, { image: nombre - 1, duration: 1, onUpdate: dessiner }, 0);
+    // Les textes se relaient : chacun occupe une part égale de la séquence
+    const part = 1 / etapes.length;
+    etapes.forEach((el, i) => {
+      if (i > 0) tl.fromTo(el, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: part * .25 }, i * part);
+      if (i < etapes.length - 1) tl.to(el, { opacity: 0, y: -24, duration: part * .25 }, (i + 1) * part - part * .25);
+    });
+    addEventListener('resize', () => { dessiner(); });
+  }
+}
+/* RECETTE : fin */
+
+/* ===== Lenis : ordinateur seulement, jamais en mouvement réduit ===== */
+{
+  const lisse = matchMedia('(min-width: 701px) and (prefers-reduced-motion: no-preference)');
+  if (lisse.matches && window.Lenis && window.gsap && window.ScrollTrigger) {
+    const lenis = new Lenis();
+    window.lenis = lenis;
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+}
+</script>
+</body>
+</html>
