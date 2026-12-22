@@ -29,6 +29,8 @@ footer{padding:4vh 6vw;font-size:13px;opacity:.7}
 .voyage__rangee ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:2vw;align-items:center;max-width:1200px;width:100%;margin-inline:auto}
 .voyage__rangee li>img,.voyage__rangee .voyage__etape{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--rayon)}
 .voyage__rangee li:nth-child(1),.voyage__rangee li:nth-child(5){transform:translateY(2vh)}
+/* Mobile : 3 cases, sinon la photo devient illisible */
+@media (max-width:600px){.voyage__rangee ul{grid-template-columns:repeat(3,1fr)}.voyage__rangee li:nth-child(1),.voyage__rangee li:nth-child(5),.voyage__large{display:none}}
 @media (min-width:860px){.voyage__rangee li:nth-child(1),.voyage__rangee li:nth-child(5){transform:translateY(6vh)}.voyage__rangee{gap:10vh}}
 .voyage__rangee p{text-align:center;margin:0;color:var(--accent);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
 /* Étape 4 : grande case à côté du texte */
@@ -68,7 +70,7 @@ footer{padding:4vh 6vw;font-size:13px;opacity:.7}
       <li><img src="img/VIT-03_ambiance_cave-voutee-ancienne_PX-32478446.jpg" alt="Cave voûtée ancienne"></li>
       <li><img src="img/VIT-04_ambiance_verre-terrasse-vue-montagne_PX-28250354.jpg" alt="Verre de vin sur une terrasse face aux montagnes"></li>
     </ul>
-    <p>Vigne · vendange · bouteille · cave · verre</p>
+    <p><span class="voyage__large">Vigne · </span>vendange · bouteille · cave<span class="voyage__large"> · verre</span></p>
   </section>
 
   <section class="voyage__cote">

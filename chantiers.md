@@ -32,7 +32,7 @@ La liste des tâches en cours, et qui fait quoi. Chaque session commence par lir
 
 | # | Chantier | Premier message à coller dans une nouvelle session | État |
 |---|---|---|---|
-| 1 | Valider les 43 recettes (7 premières + 36 traduites) | « Je valide … ; je refuse … parce que … » | à faire (propriétaire) |
+| 1 | Valider les 43 recettes (7 premières + 36 traduites), avec le guide `motion/a-valider.md` | « Je valide … ; je refuse … parce que … » | à faire (propriétaire) |
 | 2 | Écran UX « choix de chambre » façon garage de jeu | « Crée la recette `motion/ux-choix-chambre` : choix de chambre façon garage de jeu vidéo (gros aperçu, caractéristiques à côté, rangée de chambres en bas, états disponible / complet), d'après la ligne "Choix de chambre ou de chalet" de `references/patterns-ux.csv`. Même plan que les autres recettes, teste avec verifier et interactions, ajoute-la au catalogue et à la galerie `motion/index.html`, commite et pousse, puis mets à jour l'artifact « Bibliothèque motion UX.D » pour que je voie le rendu. » | à faire |
 | 3 | Traduire les démos du Drive | « /traduire-motion <nom de la démo> » pour une démo Three.js ou WebGL | fait le 22.12.2026 : sur 55 démos, 37 traduites (à valider), 8 abandonnées, 10 restantes, toutes en Three.js ou WebGL (écartées par défaut) |
 | 4 | Veille programmée | Tourne seule chaque jour à 6 h 47 (heure suisse) dans une session neuve ; « /veille » pour la lancer à la main | en place |
