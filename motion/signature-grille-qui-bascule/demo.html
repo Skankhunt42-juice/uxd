@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recette · Grille qui bascule en 3D aux bords de l'écran</title>
+<style>
+/* TOKENS : à remplacer par ceux de la fiche DA */
+:root{--fond:#efeae2;--encre:#231d18;--titre:Georgia,"Times New Roman",serif;--texte:system-ui,-apple-system,"Segoe UI",sans-serif;--rayon:0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.55 var(--texte);overflow-x:clip}
+h1,h2{font:400 clamp(34px,5vw,60px)/1.05 var(--titre);margin:0 0 .4em}
+.bloc{min-height:70vh;display:grid;place-content:center;padding:10vh 6vw;max-width:66ch;margin:auto}
+footer{padding:4vh 6vw;font-size:13px}
+
+/* RECETTE : début */
+/* Sans JavaScript ou en mouvement réduit, ce CSS suffit : une grille de photos à plat */
+.gb{padding:10vh 6vw;overflow-x:clip}
+.gb>*{max-width:1240px;margin-inline:auto}
+.gb__grille{list-style:none;margin-block:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2.4vw,36px)}
+.gb__grille figure{margin:0}
+.gb__grille img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:var(--rayon)}
+.gb__grille figcaption{margin-top:10px;font-size:15px}
+.gb--actif figure{will-change:transform,opacity}
+@media (max-width:760px){.gb__grille{grid-template-columns:repeat(2,1fr)}}
+/* RECETTE : fin */
+</style>
+</head>
+<body>
+<section class="bloc">
+  <h1>Grille qui bascule</h1>
+  <p>Faites défiler : les photos arrivent couchées en bas de l'écran, se redressent, restent à plat au milieu, puis se couchent en sortant par le haut. La page n'est jamais épinglée.</p>
+</section>
+
+<!-- RECETTE : début -->
+<section class="gb" id="gb" aria-labelledby="gb-titre" data-bascule="60" data-avance="0.7" data-ecart="30">
+  <h2 id="gb-titre">Le chalet, pièce par pièce</h2>
+  <ul class="gb__grille">
+    <li><figure><img src="img/LOC-01_alpes_facade-chalet-bois-neige_PX-19515313.jpg" width="900" height="1350" alt="Chalet en bois sous la neige"><figcaption>La façade</figcaption></figure></li>
+    <li><figure><img src="img/LOC-02_ambiance_salon-canape-baies_PX-6632705.jpg" width="900" height="1350" alt="Séjour à grandes baies, canapé d'angle gris"><figcaption>Le séjour</figcaption></figure></li>
+    <li><figure><img src="img/LOC-03_ambiance_chambre-lambris-lits-jumeaux_PX-14465274.jpg" width="900" height="1350" alt="Chambre lambrissée à deux lits"><figcaption>La chambre double</figcaption></figure></li>
+    <li><figure><img src="img/LOC-05_ambiance_raquettes-neige-rouges_PX-34411295.jpg" width="900" height="1200" alt="Raquettes rouges plantées dans la neige"><figcaption>Les raquettes</figcaption></figure></li>
+    <li><figure><img src="img/LOC-02_ambiance_poele-a-bois_PX-29887389.jpg" width="868" height="1400" alt="Poêle à bois devant un mur de planches"><figcaption>Le poêle</figcaption></figure></li>
+    <li><figure><img src="img/LOC-03_ambiance_coin-lecture-vue-lac_PX-38217286.jpg" width="900" height="1350" alt="Fauteuil devant une fenêtre ouverte sur un lac"><figcaption>Le coin lecture</figcaption></figure></li>
+    <li><figure><img src="img/LOC-01_alpes_mazots-hameau_PX-38695619.jpg" width="900" height="1200" alt="Hameau de mazots dans un pré"><figcaption>Le hameau</figcaption></figure></li>
+    <li><figure><img src="img/LOC-03_ambiance_baignoire-mur-pierre_PX-15699887.jpg" width="900" height="1349" alt="Baignoire ronde devant un mur de pierre"><figcaption>Le bain</figcaption></figure></li>
+    <li><figure><img src="img/LOC-02_ambiance_baie-vitree-vue-montagne_PX-19694696.jpg" width="900" height="1350" alt="Salon sous le toit, baie vitrée et canapé bleu"><figcaption>Sous le toit</figcaption></figure></li>
+    <li><figure><img src="img/LOC-05_ambiance_sentier-fleurs-alpines_PX-16634035.jpg" width="900" height="1350" alt="Sentier bordé de fleurs roses face aux sommets"><figcaption>Le sentier</figcaption></figure></li>
+    <li><figure><img src="img/LOC-03_ambiance_draps-lin-lumiere_PX-11605607.jpg" width="900" height="1350" alt="Draps clairs dans un rayon de soleil"><figcaption>Le matin</figcaption></figure></li>
+    <li><figure><img src="img/LOC-02_ambiance_cuisine-escalier-bois_PX-12513495.jpg" width="900" height="1350" alt="Cuisine en bois et petit escalier"><figcaption>La cuisine</figcaption></figure></li>
+  </ul>
+</section>
+<!-- RECETTE : fin -->
+
+<section class="bloc">
+  <h2>La page reprend</h2>
+  <p>Seuls <code>transform</code> et <code>opacity</code> bougent, et seulement près des bords de l'écran. Au milieu, une photo est droite, entière et sa légende se lit.</p>
+</section>
+<footer>Photos : voir img/credits.md (Pexels). D'après « Staggered 3D Grid Animations » (Codrops, MIT), réécrit pour la bibliothèque motion UX.D. Contenu d'exemple.</footer>
+
+<script>
+/* RECETTE : début */
+{
+  const BAS = .62, HAUT = .34;      // zone à plat : centre de la photo entre 34 % et 62 % de la hauteur d'écran
+  const PALE = .15;                 // opacité d'une photo tout au bord
+  const FUITE = 2.8;                // perspective, en largeurs de photo : même bascule sur mobile et sur ordinateur
+  const section = document.getElementById('gb');
+  const lire = (nom, defaut) => { const v = parseFloat(section.dataset[nom]); return Number.isFinite(v) ? v : defaut; };
+  const BASCULE = lire('bascule', 60);   // degrés, tout en bas de l'écran (5/6 de cette valeur en haut)
+  const AVANCE = lire('avance', .7);     // la photo vient vers le lecteur, en part de sa largeur
+  const ECART = lire('ecart', 30);       // % de sa largeur : les colonnes du bord s'écartent
+  const cases = [...section.querySelectorAll('.gb__grille > li')].map(li => ({ li, photo: li.firstElementChild }));
+  let demande = 0;
+
+  function poser() {
+    demande = 0;
+    const H = innerHeight, L = document.documentElement.clientWidth;
+    const reste = Math.max(0, document.documentElement.scrollHeight - H - scrollY);   // scroll encore possible
+    // On mesure les <li>, jamais transformés, puis on écrit : pas d'aller-retour de mise en page
+    const mesures = cases.map(c => c.li.getBoundingClientRect());
+    cases.forEach(({ photo }, i) => {
+      const r = mesures[i], c = r.top + r.height / 2;
+      // Une photo trop près du début ou de la fin de la page doit quand même finir droite
+      const bas = Math.max(H * BAS, c - reste), haut = Math.min(H * HAUT, c + scrollY);
+      const part = c > bas ? (c - bas) / Math.max(1, H + r.height / 2 - bas)
+                 : c < haut ? (c - haut) / Math.max(1, haut + r.height / 2) : 0;       // 1 : bord bas, -1 : bord haut
+      const k = 1 - Math.cos(Math.min(1, Math.abs(part)) * Math.PI / 2);              // part doucement de la position à plat
+      const cote = (r.left + r.width / 2 - L / 2) / (L / 2);                          // -1 : à gauche, 1 : à droite
+      const angle = part > 0 ? BASCULE : -BASCULE * 5 / 6;
+      const tour = part > 0 ? -5 : 1;
+      photo.style.transform = k < .0005 ? 'none'
+        : `perspective(${r.width * FUITE}px) translate3d(${cote * ECART * k}%,0,${r.width * AVANCE * k}px) rotateX(${angle * k}deg) rotateZ(${cote * tour * k}deg)`;
+      photo.style.opacity = 1 - (1 - PALE) * k;
+    });
+  }
+  const demander = () => { demande ||= requestAnimationFrame(poser); };
+
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    // Rien ne tourne tant que la grille est loin de l'écran
+    new IntersectionObserver(([e]) => {
+      section.classList.toggle('gb--actif', e.isIntersecting);
+      const f = e.isIntersecting ? addEventListener : removeEventListener;
+      f('scroll', demander, { passive: true });
+      f('resize', demander);
+      demander();
+    }, { rootMargin: '50% 0px' }).observe(section);
+  }
+}
+/* RECETTE : fin */
+</script>
+</body>
+</html>
