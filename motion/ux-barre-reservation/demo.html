@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Recette · Barre de réservation façon HUD de jeu</title>
+<style>
+/* TOKENS : à remplacer par ceux de la fiche DA */
+:root{--fond:#f3efe8;--encre:#191a17;--accent:#b5652b;--titre:Georgia,"Times New Roman",serif;--texte:system-ui,-apple-system,"Segoe UI",sans-serif;--courbe:cubic-bezier(.22,1,.36,1);--duree:.35s;--rayon:0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.55 var(--texte);overflow-x:clip}
+h1,h2{font:400 clamp(32px,4.5vw,56px)/1.05 var(--titre);margin:0 0 .4em}
+.bouton{display:inline-grid;place-items:center;min-height:44px;min-width:44px;padding:0 20px;border:1px solid currentColor;border-radius:var(--rayon);background:transparent;color:inherit;font:inherit;text-decoration:none;cursor:pointer}
+.bouton--plein{background:var(--accent);border-color:var(--accent);color:var(--fond)}
+.bouton:focus-visible,.br input:focus-visible,.br__resume:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.page section{min-height:80vh;display:grid;align-content:center;padding:10vh 6vw}
+.page section > *{max-width:62ch}
+.page .ouverture{min-height:90vh}
+.page .ouverture p{margin:0 0 24px}
+footer{padding:4vh 6vw 14vh;font-size:13px;opacity:.7}
+
+/* RECETTE : début */
+/* La barre : un HUD sombre posé en bas de l'écran, qui arrive quand le premier bouton « Réserver » est passé */
+.br{position:fixed;z-index:15;left:50%;bottom:16px;width:min(1120px,calc(100% - 32px));color:var(--fond);
+  transform:translate(-50%,calc(100% + 24px));visibility:hidden;transition:transform .4s var(--courbe),visibility 0s linear .4s}
+.br.est-visible{transform:translate(-50%,0);visibility:visible;transition-delay:0s}
+.br__form{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:stretch;gap:0;background:var(--encre);border-radius:var(--rayon);color-scheme:dark}
+.br__resume{display:none}
+.br__champs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.br__champ{display:grid;align-content:center;gap:2px;padding:10px 18px;border-right:1px solid color-mix(in srgb,var(--fond) 15%,transparent);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.br__champ > span:first-child{opacity:.6}
+.br input{width:100%;min-height:32px;padding:0;border:0;background:transparent;color:inherit;font:400 18px/1.2 var(--titre);letter-spacing:0;text-transform:none}
+/* Le compteur de personnes : comme le choix du nombre de joueurs */
+.br__compteur{grid-template-columns:auto auto auto;justify-content:start;align-items:center;column-gap:4px}
+.br__compteur > span:first-child{grid-column:1/-1}
+.br__pas{width:36px;height:36px;min-width:44px;min-height:44px;margin:-4px 0;border:1px solid color-mix(in srgb,var(--fond) 30%,transparent);border-radius:var(--rayon);background:transparent;color:inherit;font:20px/1 var(--texte);cursor:pointer}
+.br__pas:disabled{opacity:.3;cursor:default}
+.br__pas:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* Les nombres défilent comme les compteurs d'un jeu (transform et opacity seulement) */
+.br__nombre{position:relative;display:inline-grid;min-width:2ch;overflow:hidden;font:400 20px/1.2 var(--titre);text-align:center;letter-spacing:0}
+.br__nombre > span{grid-area:1/1}
+.br__info{display:grid;align-content:center;gap:2px;margin:0;padding:10px 20px;font-size:13px;white-space:nowrap}
+.br__info b{font:400 20px/1.2 var(--titre)}
+.br__info small{opacity:.6}
+.br__envoyer{min-height:64px;border:0}
+.br__court{display:none}
+.br__message{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:8px 14px;background:var(--encre);color:var(--fond);font-size:14px;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s var(--courbe);pointer-events:none}
+.br__message.est-visible{opacity:1;transform:none}
+
+@media (max-width:800px){
+  .br{left:0;bottom:0;width:100%;transform:translateY(100%)}
+  .br.est-visible{transform:none}
+  .br__form{grid-template-columns:minmax(0,1fr) auto;padding:8px 12px calc(8px + env(safe-area-inset-bottom));gap:8px}
+  /* Sur mobile, un résumé compact ; les champs s'ouvrent au-dessus, en panneau */
+  .br__resume{display:grid;align-content:center;min-height:48px;padding:0 4px;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+  .br__resume b{font:400 18px/1.2 var(--titre)}
+  .br__resume small{font-size:12px;opacity:.6}
+  .br__champs{position:absolute;left:0;right:0;bottom:100%;grid-template-columns:1fr 1fr;background:var(--encre);border-bottom:1px solid color-mix(in srgb,var(--fond) 15%,transparent);
+    opacity:0;transform:translateY(16px);visibility:hidden;transition:opacity .3s var(--courbe),transform .3s var(--courbe),visibility 0s linear .3s}
+  .br.champs-ouverts .br__champs{opacity:1;transform:none;visibility:visible;transition-delay:0s}
+  .br__champ{border-right:0;border-top:1px solid color-mix(in srgb,var(--fond) 15%,transparent);padding:12px 16px}
+  .br__compteur{grid-column:1/-1}
+  .br__info{display:none}
+  .br__envoyer{min-height:48px;padding:0 16px}
+  /* Un libellé court sur mobile ; display:none garde le nom accessible égal au texte visible */
+  .br__long{display:none}
+  .br__court{display:inline}
+  .br__message{left:12px;right:12px}
+}
+@media (prefers-reduced-motion:reduce){.br,.br *{transition-duration:0s!important;transition-delay:0s!important}}
+/* RECETTE : fin */
+</style>
+</head>
+<body>
+<main class="page">
+  <section class="ouverture" id="haut">
+    <h1>Barre de réservation façon HUD de jeu</h1>
+    <p>Faites défiler : quand le bouton « Réserver » ci-dessous sort de l'écran, une barre arrive en bas, comme l'affichage d'un jeu. Elle se retire avant la section « Nous écrire », qui a son propre formulaire. Elle ne déplace jamais la page.</p>
+    <p><a class="bouton bouton--plein" id="reserver-haut" href="#chalet">Réserver</a></p>
+  </section>
+  <section id="chalet"><h2>Le chalet</h2><p>Section d'exemple. Sur mobile, touchez le résumé de la barre pour ouvrir les dates et le nombre de personnes.</p></section>
+  <section><h2>Les chambres</h2><p>Section d'exemple.</p></section>
+  <section><h2>Les bains</h2><p>Section d'exemple.</p></section>
+  <section id="ecrire"><h2>Nous écrire</h2><p>Ici, la page a son propre formulaire : la barre se retire pour ne pas faire doublon.</p></section>
+</main>
+
+<!-- RECETTE : début -->
+<div class="br" id="barre" role="region" aria-label="Réserver" data-apres="#reserver-haut" data-avant="#ecrire" data-prix="290" data-minimum="2">
+  <form class="br__form" novalidate>
+    <button class="br__resume" type="button" aria-expanded="false" aria-controls="br-champs">
+      <b data-r="resume-dates">Vos dates</b><small data-r="resume-pers">2 personnes · dès CHF 290.– la nuit</small>
+    </button>
+    <div class="br__champs" id="br-champs">
+      <label class="br__champ"><span>Arrivée</span><input type="date" name="arrivee" required></label>
+      <label class="br__champ"><span>Départ</span><input type="date" name="depart" required></label>
+      <div class="br__champ br__compteur" role="group" aria-labelledby="br-pers">
+        <span id="br-pers">Personnes</span>
+        <button class="br__pas" type="button" data-pas="-1" aria-label="Une personne de moins">−</button>
+        <output class="br__nombre" name="personnes" aria-live="polite"><span>2</span></output>
+        <button class="br__pas" type="button" data-pas="1" aria-label="Une personne de plus">+</button>
+      </div>
+    </div>
+    <p class="br__info"><small>Séjour</small><b><span class="br__nombre" data-r="nuits"><span>—</span></span> <span data-r="unite">nuits</span></b><small data-r="prix">dès CHF 290.– la nuit · exemple</small></p>
+    <button class="bouton bouton--plein br__envoyer" type="submit"><span class="br__long">Voir les disponibilités</span><span class="br__court">Réserver</span></button>
+  </form>
+  <p class="br__message" role="status"></p>
+</div>
+<!-- RECETTE : fin -->
+
+<footer>Démo de la bibliothèque motion UX.D : prix d'exemple.</footer>
+
+<script>
+/* RECETTE : début */
+{
+  const barre = document.getElementById('barre');
+  const form = barre.querySelector('form');
+  const resume = barre.querySelector('.br__resume');
+  const champs = barre.querySelector('.br__champs');
+  const message = barre.querySelector('.br__message');
+  const arr = form.elements.arrivee, dep = form.elements.depart;
+  const r = nom => barre.querySelector(`[data-r="${nom}"]`);
+  const PRIX = +barre.dataset.prix, MIN = +barre.dataset.minimum || 1, MAX_PERS = 8;
+  const doux = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mobile = matchMedia('(max-width: 800px)');
+  let personnes = 2;
+
+  const iso = d => d.toISOString().slice(0, 10);
+  const deIso = t => new Date(t + 'T12:00:00Z');
+  const court = t => t.slice(8, 10) + '.' + t.slice(5, 7);
+  const chf = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "'");
+  const nuits = () => arr.value && dep.value ? Math.round((deIso(dep.value) - deIso(arr.value)) / 864e5) : 0;
+  arr.min = iso(new Date());
+
+  // Un nombre qui change défile vers le haut (ou vers le bas s'il diminue)
+  function rouler(el, valeur, sens) {
+    const ancien = el.lastElementChild;
+    if (ancien.textContent === String(valeur)) return;
+    const neuf = document.createElement('span');
+    neuf.textContent = valeur;
+    el.append(neuf);
+    if (!doux || !ancien) return ancien?.remove();
+    const d = sens < 0 ? -1 : 1;
+    ancien.animate([{ transform: 'none', opacity: 1 }, { transform: `translateY(${-100 * d}%)`, opacity: 0 }], { duration: 250, easing: 'cubic-bezier(.22,1,.36,1)' }).finished.then(() => ancien.remove());
+    neuf.animate([{ transform: `translateY(${100 * d}%)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 250, easing: 'cubic-bezier(.22,1,.36,1)' });
+  }
+
+  function maj(sensNuits = 1) {
+    const n = nuits();
+    rouler(r('nuits'), n > 0 ? n : '—', sensNuits);
+    r('unite').textContent = n === 1 ? 'nuit' : 'nuits';
+    r('prix').textContent = n > 0 ? `dès CHF ${chf(n * PRIX)}.– · exemple` : `dès CHF ${PRIX}.– la nuit · exemple`;
+    r('resume-dates').textContent = arr.value && dep.value ? `${court(arr.value)} → ${court(dep.value)} · ${n} nuit${n > 1 ? 's' : ''}` : arr.value ? `Dès le ${court(arr.value)}` : 'Vos dates';
+    r('resume-pers').textContent = `${personnes} personne${personnes > 1 ? 's' : ''} · ` + (n > 0 ? `dès CHF ${chf(n * PRIX)}.–` : `dès CHF ${PRIX}.– la nuit`);
+    barre.querySelector('[data-pas="-1"]').disabled = personnes <= 1;
+    barre.querySelector('[data-pas="1"]').disabled = personnes >= MAX_PERS;
+  }
+
+  // Le départ suit l'arrivée : jamais avant, et au moins la durée minimale
+  arr.addEventListener('change', () => {
+    if (!arr.value) return maj();
+    const minDep = new Date(deIso(arr.value).getTime() + MIN * 864e5);
+    dep.min = iso(minDep);
+    const avant = nuits();
+    if (!dep.value || dep.value < dep.min) dep.value = iso(minDep);
+    maj(nuits() < avant ? -1 : 1);
+  });
+  let nuitsAvant = 0;
+  dep.addEventListener('focus', () => { nuitsAvant = nuits(); });
+  dep.addEventListener('change', () => maj(nuits() < nuitsAvant ? -1 : 1));
+
+  barre.querySelectorAll('.br__pas').forEach(b => b.addEventListener('click', () => {
+    const pas = +b.dataset.pas;
+    personnes = Math.min(MAX_PERS, Math.max(1, personnes + pas));
+    rouler(form.elements.personnes, personnes, pas);
+    maj();
+    if (b.disabled) barre.querySelector(`[data-pas="${-pas}"]`).focus();
+  }));
+
+  // Mobile : le résumé ouvre et ferme les champs
+  function ouvrirChamps(oui) {
+    barre.classList.toggle('champs-ouverts', oui);
+    resume.setAttribute('aria-expanded', String(oui));
+  }
+  resume.addEventListener('click', () => ouvrirChamps(resume.getAttribute('aria-expanded') !== 'true'));
+  barre.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && barre.classList.contains('champs-ouverts')) { ouvrirChamps(false); resume.focus(); }
+  });
+
+  let minuterie;
+  function dire(t) {
+    message.textContent = t;
+    message.classList.add('est-visible');
+    clearTimeout(minuterie);
+    minuterie = setTimeout(() => message.classList.remove('est-visible'), 4000);
+  }
+
+  // Maquette : on n'envoie rien, et on le dit
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!arr.value || !dep.value) {
+      if (mobile.matches) ouvrirChamps(true);
+      (arr.value ? dep : arr).focus({ preventScroll: true });
+      return dire('Choisissez vos dates d\'arrivée et de départ.');
+    }
+    ouvrirChamps(false);
+    dire(`Du ${court(arr.value)} au ${court(dep.value)}, ${personnes} pers. Démo : aucune demande n'est envoyée.`);
+  });
+
+  // Visible entre le premier bouton « Réserver » et la section qui a son propre formulaire
+  const apres = document.querySelector(barre.dataset.apres);
+  const avant = document.querySelector(barre.dataset.avant);
+  let passe = false, arrive = false;
+  function afficher() {
+    const oui = (passe && !arrive) || barre.contains(document.activeElement);
+    barre.classList.toggle('est-visible', oui);
+    barre.inert = !oui;
+    if (!oui) ouvrirChamps(false);
+  }
+  new IntersectionObserver(([e]) => { passe = !e.isIntersecting && e.boundingClientRect.top < 0; afficher(); }).observe(apres);
+  if (avant) new IntersectionObserver(([e]) => { arrive = e.isIntersecting || e.boundingClientRect.top < 0; afficher(); }, { rootMargin: '0px 0px -20% 0px' }).observe(avant);
+  barre.addEventListener('focusout', () => setTimeout(afficher));
+
+  maj();
+}
+/* RECETTE : fin */
+</script>
+</body>
+</html>

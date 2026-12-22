@@ -28,8 +28,9 @@ Chaque `demo.html` suit le même plan :
 | [`micro-carte-plein-ecran`](micro-carte-plein-ecran/demo.html) | validée (21.12.2026) | UX · galerie | 1 micro-interaction | La photo d'une carte grandit jusqu'au plein écran sans se déformer (transform seul), et revient | Rien |
 | [`ux-choix-chambre`](ux-choix-chambre/demo.html) | validée (21.12.2026) | UX · réservation | 1 micro-interaction | Choix de chambre façon garage de jeu : gros aperçu, caractéristiques en jauges, rangée de chambres en bas, états disponible / complet, flèches du clavier | Rien |
 | [`ux-calendrier-dispo`](ux-calendrier-dispo/demo.html) | à valider | UX · réservation | 1 micro-interaction | Calendrier de disponibilités façon carte de jeu : l'arrivée choisie, seules les cases de départ possibles restent allumées ; cadre à coins qui suit la case ; nuits qui s'allument une à une ; total en CHF | Rien |
+| [`ux-barre-reservation`](ux-barre-reservation/demo.html) | à valider | UX · réservation | 1 micro-interaction | Barre de réservation façon HUD de jeu : arrive en bas quand le premier bouton « Réserver » est passé, se retire avant le formulaire de la page ; dates, personnes, nuits et prix dès, compteurs qui défilent ; résumé compact sur mobile | Rien |
 
-Toutes passent `npm run verifier` sans bloquant (ordinateur, mobile, mouvement réduit). Les cinq recettes UX passent aussi `node scripts/interactions.mjs` (clics, flèches, Échap, focus).
+Toutes passent `npm run verifier` sans bloquant (ordinateur, mobile, mouvement réduit). Les six recettes UX passent aussi `node scripts/interactions.mjs` (clics, flèches, Échap, focus).
 
 ## Fiches
 
@@ -88,6 +89,15 @@ Toutes passent `npm run verifier` sans bloquant (ordinateur, mobile, mouvement r
 - **Paramètres** (attributs de la section) : `data-debut="2027-01"`, `data-mois="3"`, `data-minimum="2"`, `data-prix`, `data-prix-weekend`, `data-complet` (plages `aaaa-mm-jj..aaaa-mm-jj` séparées par des virgules), `data-aujourdhui` (facultatif, pour figer la démo). 2 mois visibles sur ordinateur, 1 sur mobile (`--n` sur `.cal__piste`).
 - **Mouvement** : glissement de mois en `transform` (0,4 s), calques de couleur en `opacity`. Rien d'autre ne bouge.
 - **Pièges** : sur mobile, le résumé est sous le calendrier ; dans un site, une barre de réservation collante peut porter le total. Les jours sont générés par le script : sans JavaScript, un message invite à écrire. Prix et disponibilités toujours marqués « exemple ».
+
+### ux-barre-reservation : barre de réservation façon HUD de jeu
+
+- **Ce qui vient des jeux** : le HUD, l'affichage permanent en bas de l'écran. Les nombres (personnes, nuits) défilent vers le haut quand ils montent, vers le bas quand ils baissent, comme un compteur de jeu (250 ms, Web Animations, transform et opacity).
+- **Quand elle est là** : seulement entre le premier bouton « Réserver » (`data-apres`) et la section qui a son propre formulaire (`data-avant`). Hors de cette plage, elle est cachée et `inert`. Elle reste visible tant que le focus est dedans. Elle ne touche jamais au scroll.
+- **Champs** : dates natives (`input type="date"`, leur format suit la langue du navigateur : 14.12.2026 en français), personnes de 1 à 8 avec − et +. Le départ suit l'arrivée : jamais avant, et au moins `data-minimum` nuits. Le prix « dès » se calcule avec `data-prix`.
+- **Mobile** : un résumé (« 14.12 → 17.12 · 3 nuits ») et « Réserver ». Le résumé ouvre les champs en panneau au-dessus de la barre ; Échap le referme. Si l'on envoie sans dates, le panneau s'ouvre sur l'arrivée.
+- **Envoi** : intercepté. La maquette affiche « aucune demande n'est envoyée ». Dans un site, le bouton ouvre `micro-panneau-lateral` (dates remplies) ou mène au calendrier `ux-calendrier-dispo`.
+- **Pièges** : prévoir assez de marge en bas du pied de page pour que la barre ne cache rien. Ne pas l'afficher dès le premier écran : elle ferait doublon avec le bouton du haut.
 
 ## Ajouter une recette
 
