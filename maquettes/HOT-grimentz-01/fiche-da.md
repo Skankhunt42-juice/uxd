@@ -26,7 +26,8 @@ Trois mots : lent, doré, intime. À ne pas évoquer : la station bondée, la pa
   - Ordinateur : `top: calc(64px + 64px)`, `transform: none`, aligné à gauche sur la marge de la grille de la page.
   - Mobile : `top: calc(64px + 24px)`.
   - **Écart à la recette validée, à signaler au propriétaire** (voir « Décisions après v1 », point 2).
-- **Aucun voile, aucun filtre** sur le canvas : le contraste vient de la vidéo elle-même.
+- **Aucun voile, aucun filtre** sur le canvas : le contraste vient de la vidéo elle-même. **Une seule exception** : le fondu de sortie, un masque statique sur le bas du canvas, vers Cave (voir « Décisions avant v2 », point 2).
+- **Cadrage** : échelle = la plus petite de deux valeurs, l'échelle « cover » ou la largeur du canvas divisée par 455. L'image est centrée en largeur et calée en bas (voir « Décisions avant v2 », point 1).
 - **Mouvement réduit** : l'état statique de la recette (dernière image, les 4 phrases à la suite).
 
 ## Les sections, dans l'ordre
@@ -37,6 +38,7 @@ Trois mots : lent, doré, intime. À ne pas évoquer : la station bondée, la pa
    - Interaction : micro 1 (boutons) et micro 3 (menu mobile).
 1. **Hero « On monte pour le soir »** (fond Lin). En deux colonnes : le texte sur 5/12, la photo sur 7/12, à fond perdu à droite. Sur mobile, dans cet ordre : label, titre, sous-titre, photo en 4:3 (recadrée sur les mélèzes du centre), puis la barre. La photo doit commencer dans le premier écran (390 × 844).
    - Label « Grimentz · val d'Anniviers · 1'570 m ».
+   - Une ligne en « petit » sous la barre : « Ouvert de juin à octobre (exemple). »
    - Sous-titre : « Neuf chambres sous le toit. Le jour, les mélèzes. Le soir, la table, le feu et le vin du coteau. »
    - Barre de réservation, réduite à « dès CHF 290.– la nuit (exemple) » et au bouton « Voir les disponibilités » (lien vers `#reserver`). Pas de champs de dates ni de personnes : les dates se choisissent à un seul endroit, le calendrier, qui montre les nuits complètes.
    - Interaction : aucune.
@@ -47,6 +49,7 @@ Trois mots : lent, doré, intime. À ne pas évoquer : la station bondée, la pa
    - Trois plats avec leur prix (exemple), en Halo.
    - Les vins du Valais central nommés par cépage (Cornalin, Humagne rouge, Petite Arvine), avec la mention « carte d'exemple ».
    - Deux photos : la raclette, puis le feu (« après la table, le salon »).
+   - Ordinateur : texte et carte en colonnes 1 à 6. Les deux photos sont côte à côte sur la même rangée, au format 9:16 d'origine : raclette en colonnes 7 à 9, feu en colonnes 10 à 12, décalé de 104 px vers le bas. Légende sous chaque photo. Mobile inchangé.
    - Interaction : aucune.
 6. **Les chambres** (fond Lin) : dormir sous le toit. Trois cartes, photo en 4:5 :
    - « Sous le toit », 24 m², 2 pers., dès CHF 340.–
@@ -56,7 +59,7 @@ Trois mots : lent, doré, intime. À ne pas évoquer : la station bondée, la pa
    - Chaque carte a un lien « Réserver cette chambre » (`href="#reserver"`, avec `data-chambre="…"`). Le clic présélectionne la chambre dans le formulaire, et le saut reste celui, natif, de l'ancre : aucun scroll piloté par JS.
    - Interaction : micro 2.
 7. **Réserver** (fond Neige, `id="reserver"`) : voir les nuits libres et demander, en deux clics depuis l'en-tête.
-   - Calendrier de janvier et février 2027. Les jours complets (exemple) sont en Schiste, barrés, désactivés, sans fond. Les jours libres restent en Encre. Premier clic = arrivée, second = départ.
+   - Calendrier de septembre et octobre 2027 (la saison que la page raconte). Le 01.11.2027 est accepté comme jour de départ. Phrase sous le titre : « La maison ouvre de juin à octobre, et ferme l'hiver (exemple). » Les jours complets (exemple) sont en Schiste, barrés, désactivés, sans fond. Les jours libres restent en Encre. Premier clic = arrivée, second = départ.
    - Choix de la chambre, du nombre de personnes, puis récapitulatif : nuits × prix = total (exemple).
    - Deux champs obligatoires sous le récapitulatif : « Nom » et « E-mail ». Sans contact, la demande ne sert à rien. Pas de téléphone ni de message.
    - « Envoyer la demande » affiche « Maquette : aucune demande n'est envoyée. »
@@ -93,11 +96,11 @@ Note : deux des recettes citées sont « à valider ». Si le propriétaire refu
 | Lin | `#F3ECDF` | fond du jour ; texte et mentions « (exemple) » sur Cave |
 | Neige | `#FBF8F2` | réservation, cartes, champs, texte des boutons Mélèze |
 | Encre | `#1F1A16` | texte sur Lin et Neige |
-| Schiste | `#5E554B` | légendes, mentions « (exemple) », jours complets du calendrier, sur Lin et Neige seulement |
+| Schiste | `#5E554B` | légendes, mentions « (exemple) », jours complets du calendrier, bordures de champs (1 px), sur Lin et Neige seulement |
 | Mélèze | `#8C4A12` | bouton principal (texte Neige), prix et liens sur fond clair, focus |
 | Cave | `#060302` | fond du soir et de la signature (le noir de la vidéo), pied de page |
 | Halo | `#F0C27A` | prix, labels et bouton (texte Cave) sur Cave seulement |
-| Grisé | `#CFC6B8` | filets de 1 px, bordures des champs (jamais pour du texte) |
+| Grisé | `#CFC6B8` | filets de 1 px entre blocs (jamais pour du texte ni pour les bordures de champs) |
 
 **Polices**
 
@@ -127,6 +130,10 @@ La mention « (exemple) » suit le chiffre en « petit », en bas de casse, jama
 **Traits et cibles** : filet 1 px, contour de focus 2 px (décalé de 2 px), cible tactile de 44 px au moins.
 
 **Voile du menu mobile** : Cave à 40 % d'opacité, derrière le panneau seulement, jamais sur une photo.
+
+**Fondu de sortie de la vidéo** : masque statique en dégradé, du plein au transparent, sur les `min(160px, 20 %)` du bas du canvas, laissant voir le fond Cave. Seulement en bas, jamais animé, et le même en mouvement réduit.
+
+**Cadrage de la vidéo** : `455` est le diviseur de largeur, soit un verre d'environ 410 px source ramené à 90 % de la largeur au plus.
 
 - Sections à 104 px (64 px sur mobile).
 - Grille de 12 colonnes, gouttière 24 px.
@@ -171,7 +178,7 @@ node scripts/photos.mjs maquettes/HOT-grimentz-01/img TER-05_valais_automne-mele
 - **Passage** : de 0,5 à 12,5 s, depuis le verre vide jusqu'au verre plein. Le filet ne se coupe jamais dans la vidéo. L'image de fin est donc la 84e (12,5 s) : le verre est plein, le filet est devenu un fil à peine visible. Aller jusqu'à 16,2 s n'apporterait que du poids. Le filet qui coule encore sert la dernière phrase, « Le soir dure ce que vous voulez ».
 - **Découpe** : `ffmpeg -ss 0.5 -to 12.5 -i VIT-06_ambiance_service-vin-rouge-1080p_PX-7102288.mp4 -vf "fps=7,scale=1280:-2" -c:v libwebp -quality 60 img/verre/%03d.webp`. Cela donne 84 images. Si le passage est raccourci, `data-nombre` suit le compte réel.
 - **Poids** : 3 Mo au plus pour l'ensemble. Au-delà, passer à `scale=1080:-2`.
-- **Cadrage mobile** : recadrage « cover » centré (celui de la recette). Le verre est au centre de l'image, il reste entier en portrait. Le texte va en haut, sur le noir.
+- **Cadrage** (corrigé avant v2 : l'ancien « cover » coupait le verre en portrait) : échelle = la plus petite de deux valeurs, l'échelle « cover » ou la largeur du canvas divisée par 455. L'image est centrée en largeur et calée en bas, et le fond Cave reste au-dessus. Sur ordinateur, c'est toujours le « cover ». Le texte reste dans la bande noire du haut.
 
 ## Ce qu'on ne fera pas (et pourquoi)
 
@@ -202,3 +209,72 @@ Tranchées sur les captures `verifications/HOT-grimentz-01-v1/` et sur le journa
 7. **Jours complets** : Schiste barré, sans fond, au lieu de Grisé barré (environ 6,9:1 sur Neige, au lieu d'environ 1,6:1). Grisé ne sert plus qu'aux filets et aux bordures. **À changer.**
 
 **Tokens ajoutés par l'intégrateur** : filet 1 px, focus 2 px, cible 44 px et voile du menu à 40 % sont **acceptés** et entrent dans la liste fermée. Le décalage de 80 ms de l'apparition est **refusé** : le code inutilisé est à retirer.
+
+## Décisions avant v2 (22.12.2026)
+
+Prises après `critique-v1.md` (6,5/10) et les captures `verifications/HOT-grimentz-01-v1/qa/`. L'idée et la signature ne changent pas, et aucun effet n'est ajouté.
+
+### 1. Verre entier sur mobile : une règle, pas une valeur fixe
+
+**Mesure.** J'ai mesuré le ballon sur les 84 images de `img/verre/`. La partie pleine fait 343 px de large à l'image 30, puis 396 px à l'image 84, et l'axe du verre est à x ≈ 630 sur 1'280. Avec le bord en verre, on compte environ 410 px source.
+
+**Ce que donne 0,88.** Le verre fait environ 361 px.
+- Sur 390 px de large, il entre, avec à peine 15 px de chaque côté.
+- Sur 375 px, il reste 7 px.
+- Sous 361 px, il est coupé.
+- 0,88 suffit donc sur l'écran testé, pas comme règle.
+
+**La règle.**
+- Échelle = la plus petite de deux valeurs : l'échelle « cover » de la recette, ou la largeur du canvas divisée par 455. Le verre occupe ainsi 90 % de la largeur au plus.
+- L'image est centrée en largeur et calée en bas du canvas.
+- Le canvas est d'abord rempli de Cave. Le haut de l'image est noir (`#010100`) et se fond dans Cave sans ligne visible.
+- Sur 390 × 844 : échelle 0,857, image d'environ 1'097 × 617 px, verre d'environ 351 px, haut de l'image à environ 227 px. Le texte, qui finit vers 210 px, reste sur du noir.
+- Sur ordinateur, la règle donne toujours le « cover » : rien ne change.
+
+### 2. Bord net sous la vidéo : masque autorisé
+
+Le masque statique est **autorisé**. C'est la seule exception à « aucun voile sur le canvas ». Ce n'est pas un assombrissement de l'image, c'est sa sortie vers le fond Cave.
+- **Forme** : un dégradé, du plein au transparent, sur les `min(160px, 20 %)` du bas du canvas.
+- **Où** : en bas seulement, sur ordinateur, sur mobile et en mouvement réduit (canvas en 16:9 : le fondu y fait environ 44 px sur 390 px de large).
+- **Jamais** animé, jamais en haut ni sur les côtés.
+- Il compte comme un token (voir la liste fermée), pas comme un effet.
+
+### 3. Saison : le calendrier bouge, pas le récit
+
+- **Ce qui change** : le calendrier montre **septembre et octobre 2027**. Le 01.11.2027 est accepté comme départ. Les jours complets (exemple) sont redistribués sur ces deux mois.
+- **Ce qui s'ajoute** : la maison est ouverte de juin à octobre et fermée l'hiver (exemple). C'est dit sous le titre de « Réserver » et en une ligne dans le hero.
+- **Ce qui ne bouge pas** : les prix et les photos.
+- **Pourquoi** : le récit (mélèzes dorés, vendanges, premières neiges sur les vignes) et les 10 photos sont d'automne. Passer à l'hiver demanderait de remplacer toutes les photos du jour, et l'hiver de Grimentz, c'est la station. Fermer l'hiver tient l'idée : on monte pour le soir, pas pour les pistes.
+
+### 4. « La table » sur ordinateur : la composition du critique est validée
+
+- Texte et carte en colonnes 1 à 6.
+- Raclette en colonnes 7 à 9 et feu en colonnes 10 à 12, sur la même rangée, au format 9:16 d'origine.
+- Le feu est décalé de 104 px vers le bas (un espacement de la liste).
+- Légende sous chaque photo. Mobile inchangé.
+
+### 5. Photos du jour : on les garde
+
+- **Ce que j'ai regardé** : 12 alternatives sur planche (`candidats/planche-v2.png`), placées à côté des 3 photos en place. Lac de Champex, Haut-de-Cry, coteaux de Savièse et d'Erde, vignobles « suisse », mélèzes d'hiver à l'Arpille…
+- **Ce que j'en tire** : aucune n'est plus douce sans être hors sujet ou hors lieu. Elles sont aussi saturées et bleues, ou bien ce sont d'autres villages, des personnes, la neige.
+- **Pourquoi on garde** : le hero aux mélèzes reste la seule photo de mélèzes dorés. La photo du village est la seule de Grimentz.
+- **Le contraste est voulu** : la lumière dure du jour, puis l'ambre du soir, c'est l'idée même.
+- **Conséquence** : aucune photo n'est remplacée, aucune commande `scripts/photos.mjs` n'est à lancer.
+
+### 6. Hors liste, relevé par le critique : bordures des champs
+
+En Grisé sur Neige, les bordures des champs sont à 1,6:1, sous les 3:1 demandés pour un contour de champ. Elles passent en **Schiste** (1 px). Grisé ne sert plus qu'aux filets entre blocs.
+
+## Consignes pour l'intégrateur (v2)
+
+1. **Cadrage du verre** : échelle = la plus petite de deux valeurs, l'échelle « cover » ou la largeur du canvas divisée par 455. Centrée en largeur, calée en bas, Cave dessous.
+2. **Fondu de sortie** : masque statique en dégradé sur les `min(160px, 20 %)` du bas du canvas, partout, mouvement réduit compris.
+3. **Calendrier** : septembre et octobre 2027, départ possible le 01.11.2027, jours complets (exemple) redistribués. Ajouter « ouvert de juin à octobre, fermé l'hiver (exemple) » sous le titre de « Réserver » et dans le hero.
+4. **« La table »** sur ordinateur : la composition en 6 + 3 + 3 colonnes ci-dessus.
+5. **Photos** : aucun changement. Les bordures des champs passent en Schiste.
+6. **Calendrier, corrections du critique** (exécution, pas de direction) :
+   - la première nuit complète qui suit l'arrivée est cliquable comme départ ;
+   - aucune conversion silencieuse du départ en arrivée ;
+   - le message est au-dessus des mois ;
+   - « (obligatoire) » sur Nom et E-mail ;
+   - marge des phrases en mouvement réduit.
