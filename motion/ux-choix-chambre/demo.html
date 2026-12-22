@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recette · Choix de chambre façon garage de jeu</title>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* TOKENS : à remplacer par ceux de la fiche DA */
+:root{--fond:#191a17;--encre:#f3efe8;--accent:#d9a441;--sur-accent:#191a17;--libre:#a9c795;--trait:rgba(243,239,232,.2);--doux:rgba(243,239,232,.72);--titre:Georgia,"Times New Roman",serif;--texte:system-ui,-apple-system,"Segoe UI",sans-serif;--courbe:cubic-bezier(.22,1,.36,1);--duree:450ms;--rayon:0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fond);color:var(--encre);font:16px/1.5 var(--texte);overflow-x:clip}
+h1,h2{font:400 clamp(30px,4vw,52px)/1.08 var(--titre);margin:0 0 .4em}
+.intro,.suite{padding:8vh clamp(20px,3vw,48px) 5vh;max-width:76ch}
+.suite{min-height:60vh}
+footer{padding:4vh clamp(20px,3vw,48px);font-size:13px;color:var(--doux)}
+
+/* RECETTE : début */
+.gar{--marge:clamp(20px,3vw,48px);margin:0}
+.gar__photo{position:relative;overflow:hidden;background:var(--trait) center/cover;border-radius:var(--rayon)}
+.gar__photo img{display:block;width:100%;height:100%;object-fit:cover}
+.gar__fiche{display:flex;flex-direction:column;gap:clamp(14px,2.2vh,22px)}
+.gar__fiche p,.gar__fiche ul,.gar__fiche dl{margin:0}
+.gar__tete h3{font:400 clamp(34px,3.4vw,52px)/1.05 var(--titre);margin:.15em 0 .1em}
+.gar__tete p:last-child,.gar__texte{color:var(--doux)}
+/* l'état se lit au mot et à la pastille (pleine ou vide), jamais à la couleur seule */
+.gar__etat{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.3;color:var(--libre)}
+.gar__etat::before{content:"";flex:none;width:9px;height:9px;border:1.5px solid currentColor;border-radius:50%;background:currentColor}
+.est-complet .gar__etat{color:var(--doux)}
+.est-complet .gar__etat::before{background:none}
+.gar__mesures{display:grid;gap:12px}
+.gar__mesures div{display:grid;grid-template-columns:1fr auto;gap:6px 16px;font-size:15px}
+.gar__mesures dt{color:var(--doux)}
+.gar__mesures dd{margin:0;font-variant-numeric:tabular-nums}
+.gar__jauge{grid-column:1/-1;height:3px;background:var(--trait);overflow:hidden}
+.gar__jauge i{display:block;height:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(var(--v))}
+.gar__plus{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px}
+.gar__prix{font-size:15px;color:var(--doux)}
+.gar__prix b{font:400 24px/1.2 var(--titre);color:var(--encre);white-space:nowrap}
+.gar__agir{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:12px;padding:0 20px;border:1px solid var(--accent);border-radius:var(--rayon);background:var(--accent);color:var(--sur-accent);text-decoration:none;font-weight:600}
+.gar__agir--autre{background:none;color:var(--encre)}
+.gar__agir:focus-visible,.gar__fleches button:focus-visible{outline:2px solid var(--encre);outline-offset:3px}
+.gar__lu{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* sans JavaScript : les chambres se suivent, chacune avec sa photo, sa fiche et son lien */
+html:not(.js) :is(.gar__rangee,.gar__fleches){display:none}
+html:not(.js) .gar__chambre{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px;padding:32px var(--marge)}
+html:not(.js) .gar__photo{aspect-ratio:4/3}
+
+/* avec JavaScript : une scène. Les photos sont superposées dans « vue », les fiches dans « fiche » */
+.js .gar{position:relative;display:grid;grid-template:"vue fiche" minmax(0,1fr) "rangee rangee" auto/minmax(0,1fr) minmax(320px,30vw);min-height:min(100svh,940px);border-block:1px solid var(--trait)}
+.js .gar__chambres,.js .gar__chambre{display:contents}
+.js .gar__photo{grid-area:vue;min-height:380px}
+.js .gar__photo img{position:absolute;inset:0}
+.js .gar__fiche{grid-area:fiche;padding:clamp(20px,3.4vh,40px) var(--marge)}
+.js .gar__pied{margin-top:auto}
+.js .gar__chambre:not(.est-visible) .gar__photo{display:none}
+.js .gar__chambre:not(.est-visible) .gar__fiche{visibility:hidden}
+
+.gar__fleches{grid-area:vue;z-index:3;align-self:end;justify-self:end;display:flex;margin:16px}
+.gar__fleches button{width:52px;height:52px;border:0;background:var(--fond);color:var(--encre);font:22px/1 var(--texte);cursor:pointer}
+.gar__fleches button+button{border-left:1px solid var(--trait)}
+.gar__fleches button:hover{color:var(--accent)}
+
+.gar__rangee{grid-area:rangee;margin:0;padding:16px 0 20px;border:0;border-top:1px solid var(--trait)}
+.gar__quand{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;margin:0 0 12px;padding:0 var(--marge);font-size:14px;color:var(--doux)}
+.gar__tuiles{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(172px,1fr);gap:12px;padding:4px var(--marge);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.gar__tuiles::-webkit-scrollbar{display:none}
+.gar__tuile{position:relative;grid-row:1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 8px;padding:6px 6px 8px;cursor:pointer}
+.gar__tuile input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.gar__tuile img{grid-column:1/-1;display:block;width:100%;height:clamp(68px,11vh,104px);object-fit:cover;margin-bottom:8px;opacity:.6;transition:opacity .25s}
+.gar__tuile:hover img,.gar__tuile:has(:checked) img{opacity:1}
+.gar__tuile.est-complet img{opacity:.36}
+.gar__tuile.est-complet:hover img,.gar__tuile.est-complet:has(:checked) img{opacity:.6}
+.gar__nom{font:400 17px/1.25 var(--titre);white-space:nowrap}
+.gar__tuile .gar__etat{font-size:13px}
+/* le cadre de sélection : rangé dans la première tuile, il en a la taille et glisse de l'une à l'autre */
+.gar__cadre{position:absolute;inset:0;border:2px solid var(--accent);pointer-events:none;z-index:1}
+.gar--pret .gar__cadre{transition:transform var(--duree) var(--courbe)}
+.gar__tuiles:has(:focus-visible) .gar__cadre{outline:2px solid var(--encre);outline-offset:0}
+
+@media (max-width:860px){
+  .js .gar{grid-template:"vue" 36svh "rangee" auto "fiche" auto/minmax(0,1fr);min-height:0}
+  .js .gar__photo{min-height:220px}
+  .gar__rangee{padding:12px 0}
+  .gar__tuile img{height:72px}
+  .js .gar__fiche{padding-top:8px;gap:14px}
+  .gar__tuiles{grid-auto-columns:172px}
+  .gar__clavier{display:none}
+  /* le prix et le bouton remontent sous le nom : visibles sans faire défiler la fiche */
+  .js .gar__pied{order:1;margin-top:0}
+  .js .gar__texte,.js .gar__mesures,.js .gar__plus{order:2}
+}
+@media (hover:none){.gar__clavier{display:none}}
+@media (prefers-reduced-motion:reduce){.gar__tuile img,.gar--pret .gar__cadre{transition:none}}
+/* RECETTE : fin */
+</style>
+</head>
+<body>
+<section class="intro">
+  <h1>Choix de chambre façon garage</h1>
+  <p>Choisissez une chambre dans la rangée, avec les flèches de la photo ou celles du clavier. L'aperçu change, les jauges glissent d'une chambre à l'autre : on compare sans quitter la page.</p>
+</section>
+
+<!-- RECETTE : début -->
+<section class="gar" data-gar aria-label="Choisir une chambre">
+  <div class="gar__fleches">
+    <button type="button" data-gar-pas="-1" aria-label="Chambre précédente">←</button>
+    <button type="button" data-gar-pas="1" aria-label="Chambre suivante">→</button>
+  </div>
+  <fieldset class="gar__rangee">
+    <legend class="gar__lu">Chambre</legend>
+    <p class="gar__quand"><span>3 nuits, du 14.01.2027 au 17.01.2027 (exemple)</span><span class="gar__clavier">← → pour parcourir</span></p>
+    <div class="gar__tuiles">
+      <label class="gar__tuile">
+        <input type="radio" name="chambre" value="raccard" checked autocomplete="off">
+        <img src="img/vignettes/LOC-03_ambiance_chambre-bois-fenetre_PX-30070551.jpg" alt="" width="480" height="300">
+        <span class="gar__nom">Le Raccard</span>
+        <span class="gar__etat">Libre</span>
+        <span class="gar__cadre" aria-hidden="true"></span>
+      </label>
+      <label class="gar__tuile">
+        <input type="radio" name="chambre" value="bisse" autocomplete="off">
+        <img src="img/vignettes/LOC-03_ambiance_lit-tete-bois-claire_PX-19045888.jpg" alt="" width="480" height="300">
+        <span class="gar__nom">Le Bisse</span>
+        <span class="gar__etat">Libre</span>
+      </label>
+      <label class="gar__tuile est-complet">
+        <input type="radio" name="chambre" value="cordee" autocomplete="off">
+        <img src="img/vignettes/LOC-03_ambiance_chambre-lambris-lits-jumeaux_PX-14465274.jpg" alt="" width="480" height="300">
+        <span class="gar__nom">La Cordée</span>
+        <span class="gar__etat">Complet</span>
+      </label>
+      <label class="gar__tuile">
+        <input type="radio" name="chambre" value="meleze" autocomplete="off">
+        <img src="img/vignettes/LOC-03_ambiance_chambre-romantique-bois_PX-26729316.jpg" alt="" width="480" height="300">
+        <span class="gar__nom">Le Mélèze</span>
+        <span class="gar__etat">Libre</span>
+      </label>
+      <label class="gar__tuile est-complet">
+        <input type="radio" name="chambre" value="faite" autocomplete="off">
+        <img src="img/vignettes/LOC-03_ambiance_chambre-a-frame-vue_PX-19737838.jpg" alt="" width="480" height="300">
+        <span class="gar__nom">Le Faîte</span>
+        <span class="gar__etat">Complet</span>
+      </label>
+      <label class="gar__tuile">
+        <input type="radio" name="chambre" value="belvedere" autocomplete="off">
+        <img src="img/vignettes/LOC-02_ambiance_salon-sous-pente-baie_PX-19737858.jpg" alt="" width="480" height="300">
+        <span class="gar__nom">Le Belvédère</span>
+        <span class="gar__etat">Libre</span>
+      </label>
+    </div>
+  </fieldset>
+  <div class="gar__chambres">
+    <article class="gar__chambre" data-gar-chambre="raccard">
+      <div class="gar__photo" style="background-image:url('img/vignettes/LOC-03_ambiance_chambre-bois-fenetre_PX-30070551.jpg')"><img src="img/LOC-03_ambiance_chambre-bois-fenetre_PX-30070551.jpg" alt="Chambre lambrissée, lit sous la fenêtre" width="1600" height="1067" style="object-position:50% 60%"></div>
+      <div class="gar__fiche">
+        <div class="gar__tete" data-gar-ligne><p class="gar__etat">Libre à ces dates</p><h3>Le Raccard</h3><p>Chambre double</p></div>
+        <div class="gar__texte" data-gar-ligne><p>Du vieux bois du sol au plafond, et le lit posé sous la fenêtre.</p></div>
+        <dl class="gar__mesures">
+          <div><dt>Surface</dt><dd>22 m²</dd><span class="gar__jauge" aria-hidden="true"><i style="--v:0.355"></i></span></div>
+          <div><dt>Couchages</dt><dd>2</dd><span class="gar__jauge" aria-hidden="true"><i style="--v:0.400"></i></span></div>
+          <div><dt>Terrasse</dt><dd>Aucune</dd><span class="gar__jauge" aria-hidden="true"><i style="--v:0.000"></i></span></div>
+        </dl>
+        <ul class="gar__plus" data-gar-ligne><li>Lit de 160 cm</li><li>Douche</li><li>Bureau</li></ul>
+        <div class="gar__pied" data-gar-ligne><p class="gar__prix">Dès <b>CHF 240.–</b> la nuit</p>
+        <a class="gar__agir" href="#demande">Réserver le Raccard</a></div>
+      </div>
+    </article>
+    <article class="gar__chambre" data-gar-chambre="bisse">
+      <div class="gar__photo" style="background-image:url('img/vignettes/LOC-03_ambiance_lit-tete-bois-claire_PX-19045888.jpg')"><img src="img/LOC-03_ambiance_lit-tete-bois-claire_PX-19045888.jpg" alt="Grand lit clair, tête de lit en sapin" width="1600" height="1067" style="object-position:50% 60%" loading="lazy"></div>
+      <div class="gar__fiche">
+        <div class="gar__tete" data-gar-ligne><p class="gar__etat">Libre à ces dates</p><h3>Le Bisse</h3><p>Chambre double</p></div>
+        <div class="gar__texte" data-gar-ligne><p>Sapin clair, linge épais. La plus calme, côté forêt.</p></div>
+        <dl class="gar__mesures">
+          <div><dt>Surface</dt><dd>24 m²</dd><span class="gar__jauge" aria-hidden="true"><i style="--v:0.387"></i></span></div>
+          <div><dt>Couchages</dt><dd>2</dd><span class="gar__jauge" aria-hidden="true"><i style="--v:0.400"></i></span></div>
+          <div><dt>Terrasse</dt><dd>6 m²</dd><span class="gar__jauge" aria-hidden="true"><i style="--v:0.250"></i></span></div>
+        </dl>
+        <ul class="gar__plus" data-gar-ligne><li>Lit de 180 cm</li><li>Douche</li><li>Balcon</li></ul>
+        <div class="gar__pied" data-gar-ligne><p class="gar__prix">Dès <b>CHF 265.–</b> la nuit</p>
+        <a class="gar__agir" href="#demande">Réserver le Bisse</a></div>
+      </div>
+    </article>
+    <article class="gar__chambre est-complet" data-gar-chambre="cordee">
+      <div class="gar__photo" style="background-image:url('img/vignettes/LOC-03_ambiance_chambre-lambris-lits-jumeaux_PX-14465274.jpg')"><img src="img/LOC-03_ambiance_chambre-lambris-lits-jumeaux_PX-14465274.jpg" alt="Deux lits côte à côte sous un plafond en pente" width="1600" height="2400" style="object-position:50% 62%" loading="lazy"></div>
+      <div class="gar__fiche">
+        <div class="gar__tete" data-gar-ligne><p class="gar__etat">Complet à ces dates</p><h3>La Cordée</h3><p>Chambre à deux lits</p></div>
+        <div class="gar__texte" data-gar-ligne><p>Deux vrais lits sous la pente du toit, pour partir tôt en montagne.</p></div>
+        <dl class="gar__mesures">
+          <div><dt>Surface</dt><dd>28 m²</dd><span class="gar__jauge" aria-hidden="true"><i style="--v:0.452"></i></span></div>
+          <div><dt>Couchages</dt><dd>2</dd><span class="gar__jauge" aria-hidden="true"><i style="--v:0.400"></i></span></div>
+          <div><dt>Terrasse</dt><dd>Aucune</dd><span class="gar__jauge" aria-hidden="true"><i style="--v:0.000"></i></span></div>
+        </dl>
+        <ul class="gar__plus" data-gar-ligne><li>2 lits de 100 cm</li><li>Douche</li><li>Sèche-chaussures</li></ul>
+        <div class="gar__pied" data-gar-ligne><p class="gar__prix">Libre dès le <b>18.01.2027</b></p>
+        <a class="gar__agir gar__agir--autre" href="#demande">Voir ses dates libres</a></div>
+      </div>
+    </article>
+    <article class="gar__chambre" data-gar-chambre="meleze">
+      <div class="gar__photo" style="background-image:url('img/vignettes/LOC-03_ambiance_chambre-romantique-bois_PX-26729316.jpg')"><img src="img/LOC-03_ambiance_chambre-romantique-bois_PX-26729316.jpg" alt="Grande chambre en bois blond, rideaux bleus" width="1600" height="1067" style="object-position:50% 60%" loading="lazy"></div>
+      <div class="gar__fiche">
+        <div class="gar__tete" data-gar-ligne><p class="gar__etat">Libre à ces dates</p><h3>Le Mélèze</h3><p>Chambre supérieure</p></div>
+        <div class="gar__texte" data-gar-ligne><p>Large et lumineuse, avec un fauteuil près de la baie.</p></div>
+        <dl class="gar__mesures">
+          <div><dt>Surface</dt><dd>34 m²</dd><span class="gar__jauge" aria-hidden="true"><i style="--v:0.548"></i></span></div>
+          <div><dt>Couchages</dt><dd>3</dd><span class="gar__jauge" aria-hidden="true"><i style="--v:0.600"></i></span></div>
+          <div><dt>Terrasse</dt><dd>10 m²</dd><span class="gar__jauge" aria-hidden="true"><i style="--v:0.417"></i></span></div>
+        </dl>
+        <ul class="gar__plus" data-gar-ligne><li>Lit de 180 cm</li><li>Baignoire</li><li>Lit d'appoint</li></ul>
+        <div class="gar__pied" data-gar-ligne><p class="gar__prix">Dès <b>CHF 340.–</b> la nuit</p>
+        <a class="gar__agir" href="#demande">Réserver le Mélèze</a></div>
+      </div>
+    </article>
+    <article class="gar__chambre est-complet" data-gar-chambre="faite">
+      <div class="gar__photo" style="background-image:url('img/vignettes/LOC-03_ambiance_chambre-a-frame-vue_PX-19737838.jpg')"><img src="img/LOC-03_ambiance_chambre-a-frame-vue_PX-19737838.jpg" alt="Suite sous la charpente, fenêtre en triangle sur la vallée" width="1600" height="2400" style="object-position:50% 74%" loading="lazy"></div>
+      <div class="gar__fiche">
+        <div class="gar__tete" data-gar-ligne><p class="gar__etat">Complet à ces dates</p><h3>Le Faîte</h3><p>Suite sous le toit</p></div>
+        <div class="gar__texte" data-gar-ligne><p>Une fenêtre en triangle, deux fauteuils, et la vallée au milieu.</p></div>
+        <dl class="gar__mesures">
+          <div><dt>Surface</dt><dd>42 m²</dd><span class="gar__jauge" aria-hidden="true"><i style="--v:0.677"></i></span></div>
+          <div><dt>Couchages</dt><dd>2</dd><span class="gar__jauge" aria-hidden="true"><i style="--v:0.400"></i></span></div>
+          <div><dt>Terrasse</dt><dd>12 m²</dd><span class="gar__jauge" aria-hidden="true"><i style="--v:0.500"></i></span></div>
+        </dl>
+        <ul class="gar__plus" data-gar-ligne><li>Lit de 200 cm</li><li>Baignoire</li><li>Coin salon</li></ul>
+        <div class="gar__pied" data-gar-ligne><p class="gar__prix">Libre dès le <b>21.01.2027</b></p>
+        <a class="gar__agir gar__agir--autre" href="#demande">Voir ses dates libres</a></div>
+      </div>
+    </article>
+    <article class="gar__chambre" data-gar-chambre="belvedere">
+      <div class="gar__photo" style="background-image:url('img/vignettes/LOC-02_ambiance_salon-sous-pente-baie_PX-19737858.jpg')"><img src="img/LOC-02_ambiance_salon-sous-pente-baie_PX-19737858.jpg" alt="Salon de la suite, baie haute ouverte sur la terrasse" width="1600" height="2400" style="object-position:50% 58%" loading="lazy"></div>
+      <div class="gar__fiche">
+        <div class="gar__tete" data-gar-ligne><p class="gar__etat">Libre à ces dates</p><h3>Le Belvédère</h3><p>Suite familiale</p></div>
+        <div class="gar__texte" data-gar-ligne><p>Un salon haut de plafond qui s'ouvre en entier sur la terrasse.</p></div>
+        <dl class="gar__mesures">
+          <div><dt>Surface</dt><dd>62 m²</dd><span class="gar__jauge" aria-hidden="true"><i style="--v:1.000"></i></span></div>
+          <div><dt>Couchages</dt><dd>5</dd><span class="gar__jauge" aria-hidden="true"><i style="--v:1.000"></i></span></div>
+          <div><dt>Terrasse</dt><dd>24 m²</dd><span class="gar__jauge" aria-hidden="true"><i style="--v:1.000"></i></span></div>
+        </dl>
+        <ul class="gar__plus" data-gar-ligne><li>2 chambres</li><li>Baignoire et douche</li><li>Poêle à bois</li></ul>
+        <div class="gar__pied" data-gar-ligne><p class="gar__prix">Dès <b>CHF 780.–</b> la nuit</p>
+        <a class="gar__agir" href="#demande">Réserver le Belvédère</a></div>
+      </div>
+    </article>
+  </div>
+  <p class="gar__lu" role="status"></p>
+</section>
+<!-- RECETTE : fin -->
+
+<section class="suite" id="demande"><h2>La demande de réservation</h2><p>Section d'exemple : le bouton de la fiche mène ici. Dans un site, il ouvre le panneau de réservation (voir <code>micro-panneau-lateral</code>) avec la chambre déjà choisie.</p></section>
+<footer>Démo de la bibliothèque motion UX.D, contenu d'exemple. Photos : Pexels (voir img/credits.md).</footer>
+
+<script>
+/* RECETTE : début */
+{
+  const DUREE = 450;      // ms, durée totale d'un changement (micro-interaction : 450 au plus)
+  const DECALAGE = 24;    // px, distance d'arrivée du texte, du côté de la chambre choisie
+  const ECHELON = 40;     // ms entre deux blocs de la fiche
+  const COURBE = 'cubic-bezier(.22,1,.36,1)';
+  const calme = matchMedia('(prefers-reduced-motion: reduce)');
+
+  document.querySelectorAll('[data-gar]').forEach(gar => {
+    const radios = [...gar.querySelectorAll('.gar__tuiles input')];
+    const tuiles = radios.map(r => r.closest('.gar__tuile'));
+    const chambres = radios.map(r => gar.querySelector(`[data-gar-chambre="${r.value}"]`));
+    const rangee = gar.querySelector('.gar__tuiles');
+    const cadre = gar.querySelector('.gar__cadre');
+    const statut = gar.querySelector('[role="status"]');
+    let actif = Math.max(0, radios.findIndex(r => r.checked));
+    let enCours = [];
+
+    // La grande photo n'est chargée que si on s'en approche ; en attendant, sa vignette tient la place
+    const charger = i => { const c = chambres[i]; if (c) c.querySelector('.gar__photo img').loading = 'eager'; };
+
+    function placer(doux) {
+      cadre.style.transform = `translateX(${tuiles[actif].offsetLeft - tuiles[0].offsetLeft}px)`;
+      // seule la rangée défile, en largeur ; jamais la page
+      const t = tuiles[actif];
+      rangee.scrollTo({ left: t.offsetLeft - (rangee.clientWidth - t.offsetWidth) / 2, behavior: doux && !calme.matches ? 'smooth' : 'auto' });
+    }
+
+    function montrer(i) {
+      if (i === actif) return;
+      const sens = i > actif ? 1 : -1;
+      const ancienne = chambres[actif], nouvelle = chambres[i];
+      const jauges = [...ancienne.querySelectorAll('.gar__jauge i')].map(j => new DOMMatrix(getComputedStyle(j).transform).a);
+      actif = i;
+      enCours.forEach(a => a.cancel()); enCours = [];
+      chambres.forEach(c => { c.classList.toggle('est-visible', c === nouvelle || c === ancienne); c.inert = c !== nouvelle; });
+      [i, i + 1, i - 1].forEach(charger);
+      placer(true);
+      if (calme.matches) { ancienne.classList.remove('est-visible'); return; }
+
+      const jouer = (el, images, options) => { const a = el.animate(images, { duration: DUREE, easing: COURBE, fill: 'backwards', ...options }); enCours.push(a); return a; };
+      const photo = nouvelle.querySelector('.gar__photo'), avant = ancienne.querySelector('.gar__photo');
+      avant.style.zIndex = 0; photo.style.zIndex = 1;
+      jouer(photo, [{ opacity: 0 }, { opacity: 1 }], { duration: DUREE * .8, easing: 'ease-out' });
+      jouer(photo.querySelector('img'), [{ transform: `translateX(${sens * 4}%) scale(1.08)` }, { transform: 'none' }]);
+      // l'ancienne fiche s'efface vite ; l'ancienne photo reste dessous jusqu'à la fin
+      jouer(ancienne.querySelector('.gar__fiche'), [{ opacity: 1 }, { opacity: 0 }], { duration: 120, easing: 'linear', fill: 'forwards' });
+      nouvelle.querySelectorAll('[data-gar-ligne]').forEach((l, n) => jouer(l,
+        [{ opacity: 0, transform: `translateX(${sens * DECALAGE}px)` }, { opacity: 1, transform: 'none' }],
+        { duration: DUREE - ECHELON * 3, delay: ECHELON * n }));
+      // les jauges partent de la valeur de la chambre précédente : c'est la comparaison
+      nouvelle.querySelectorAll('.gar__jauge i').forEach((j, n) => jouer(j,
+        [{ transform: `scaleX(${jauges[n]})` }, { transform: `scaleX(${j.style.getPropertyValue('--v')})` }]));
+      const lot = enCours;
+      Promise.all(lot.map(a => a.finished)).then(() => { ancienne.classList.remove('est-visible'); lot.forEach(a => a.cancel()); }, () => {});
+    }
+
+    radios.forEach((r, i) => {
+      r.addEventListener('change', () => montrer(i));
+      tuiles[i].addEventListener('pointerenter', () => charger(i));
+    });
+    gar.querySelectorAll('[data-gar-pas]').forEach(b => b.addEventListener('click', () => {
+      const i = (actif + Number(b.dataset.garPas) + radios.length) % radios.length;
+      radios[i].checked = true;
+      radios[i].dispatchEvent(new Event('change', { bubbles: true }));
+      statut.textContent = tuiles[i].innerText.replace(/\s+/g, ' ');
+    }));
+
+    chambres.forEach((c, i) => { c.classList.toggle('est-visible', i === actif); c.inert = i !== actif; });
+    placer(false);
+    new ResizeObserver(() => placer(false)).observe(rangee);
+    requestAnimationFrame(() => gar.classList.add('gar--pret'));
+    addEventListener('load', () => [actif, actif + 1].forEach(charger));
+  });
+}
+/* RECETTE : fin */
+</script>
+</body>
+</html>
