@@ -66,6 +66,7 @@
   --voile:.4;             /* opacité du voile Cave derrière le menu mobile */
   --fondu-sortie:min(var(--e-160),20%);  /* fondu de sortie de la vidéo, bas du canvas */
   --verre-diviseur:455;   /* cadrage de la vidéo : échelle max = largeur du canvas / 455 */
+  --verre-axe:630;        /* axe du verre dans l'image source de 1'280 px (centrage sur mobile) */
 }
 @media (max-width:700px){:root{--section:var(--e-64);--marge:var(--e-20)}}
 
@@ -785,12 +786,14 @@ document.getElementById('d-chambre').innerHTML = CLIENT.chambres.map(c =>
     // Cadrage (fiche DA, v2) : la plus petite de l'échelle « cover » et de largeur / 455,
     // centrée en largeur, calée en bas, Cave au-dessus
     const racine = getComputedStyle(document.documentElement);
-    const e = Math.min(Math.max(canvas.width / img.naturalWidth, canvas.height / img.naturalHeight),
-      canvas.width / +racine.getPropertyValue('--verre-diviseur'));
+    const cover = Math.max(canvas.width / img.naturalWidth, canvas.height / img.naturalHeight);
+    const e = Math.min(cover, canvas.width / +racine.getPropertyValue('--verre-diviseur'));
+    // Sous le « cover » (mobile) : on centre sur l'axe du verre plutôt que sur le centre de l'image
+    const decalage = e < cover ? (img.naturalWidth / 2 - +racine.getPropertyValue('--verre-axe')) * e : 0;
     const w = img.naturalWidth * e, hh = img.naturalHeight * e;
     ctx.fillStyle = racine.getPropertyValue('--cave').trim();
     ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.drawImage(img, (canvas.width - w) / 2, canvas.height - hh, w, hh);
+    ctx.drawImage(img, (canvas.width - w) / 2 + decalage, canvas.height - hh, w, hh);
   }
 
   function charger(i) {

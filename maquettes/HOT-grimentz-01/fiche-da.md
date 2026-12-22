@@ -278,3 +278,9 @@ En Grisé sur Neige, les bordures des champs sont à 1,6:1, sous les 3:1 demand�
    - le message est au-dessus des mois ;
    - « (obligatoire) » sur Nom et E-mail ;
    - marge des phrases en mouvement réduit.
+
+## Doutes de la v2, tranchés (22.12.2026)
+
+1. **Axe du verre** : quand la règle de largeur s'applique (échelle inférieure au « cover », donc sur mobile), on centre sur l'axe du verre, x = 630 sur 1'280, et non sur le centre de l'image. Décalage horizontal = (640 − 630) × échelle, vers la droite : environ 8,6 px à 0,857, pour des marges égales d'environ 19 px de chaque côté. En « cover » (ordinateur), l'image reste centrée : un décalage pourrait y découvrir une bande de Cave sur un côté.
+2. **Barre d'état du calendrier collante sous l'en-tête (mobile)** : acceptée. Elle ne capture pas le scroll, n'est pas animée et ne compte pas comme un épinglage au budget. Conditions : elle reste collante dans le bloc du calendrier seulement et se libère à sa fin, 2 lignes au plus, fond Neige et filet Grisé.
+3. **Second toucher sur l'arrivée = l'effacer** : accepté, c'est expliqué dans la légende et le message. Ce n'est pas un « toucher deux fois pour ouvrir » : chaque toucher agit tout de suite. Le message doit annoncer l'effacement (« Arrivée effacée »), et `aria-pressed` repasse à `false`.
