@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recette · La persienne</title>
+<style>
+/* TOKENS : à remplacer par ceux de la fiche DA */
+:root{--fond:#f3f0ea;--encre:#1e2322;--sur-photo:#fbf8f2;--voile:18,20,22;--titre:Georgia,"Times New Roman",serif;--texte:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.55 var(--texte);overflow-x:clip}
+h1,h2{font:400 clamp(34px,5vw,60px)/1.05 var(--titre);margin:0 0 .4em}
+.bloc{min-height:80vh;display:grid;place-content:center;padding:10vh 6vw;max-width:66ch;margin:auto}
+footer{padding:4vh 6vw;font-size:13px;opacity:.7}
+
+/* RECETTE : début */
+/* Sans JavaScript ou en mouvement réduit : trois photos plein écran, l'une sous l'autre, chacune avec son texte */
+.pers{position:relative;background:var(--encre);color:var(--sur-photo)}
+.pers__vue{position:relative;height:100vh;height:100svh;overflow:hidden}
+.pers img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;display:block}
+.pers__vue::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(var(--voile),.82),rgba(var(--voile),.5) 32%,rgba(var(--voile),0) 68%)}
+.pers__texte{position:absolute;z-index:2;left:6vw;right:6vw;bottom:9vh}
+.pers__texte h2{font:400 clamp(38px,6vw,84px)/1 var(--titre);margin:0 0 .3em}
+.pers__texte p{margin:0;max-width:36ch;font-size:clamp(17px,1.4vw,20px)}
+/* Version animée (classe posée par le script) : les vues sont superposées, un seul voile pour toutes */
+.pers--active{height:100vh;height:100svh;overflow:hidden}
+.pers--active .pers__vue{position:absolute;inset:0;height:auto}
+.pers--active .pers__vue:not(:first-child)>img{opacity:0}
+.pers--active .pers__vue:not(:first-child)::after{display:none}
+/* Une demi-lame : un cadre fixe, un volet qui glisse dedans, et la photo qui glisse en sens inverse, donc paraît immobile.
+   --k : rang de la demi-lame ; --d : nombre de demi-lames. 1 px de recouvrement évite les filets entre deux lames. */
+.pers__lames{position:absolute;inset:0}
+.pers__cadre{position:absolute;left:0;right:0;top:calc(100% * var(--k) / var(--d));height:calc(100% / var(--d) + 1px);overflow:hidden}
+.pers__volet,.pers__contre{position:absolute;inset:0}
+.pers__volet{overflow:hidden}
+.pers .pers__contre img{top:calc((100% - 1px) * var(--k) * -1);height:calc((100% - 1px) * var(--d))}
+/* RECETTE : fin */
+</style>
+</head>
+<body>
+<section class="bloc">
+  <h1>La persienne</h1>
+  <p>Une photo remplit l'écran. Au scroll, l'écran reste fixe pendant 2 écrans : des lames horizontales s'ouvrent de bas en haut, comme une persienne, et découvrent la photo suivante à la même place. Faites défiler.</p>
+</section>
+
+<!-- RECETTE : début -->
+<section class="pers" id="pers" data-ecrans="2" data-lames="9" aria-label="Une journée au chalet">
+  <article class="pers__vue">
+    <img src="img/LOC-01_alpes_village-chalets-neige_PX-11346257.jpg" alt="Un chalet en bois au bord d'un champ de neige, le village derrière lui">
+    <div class="pers__texte"><h2>Le matin</h2><p>Exemple : la neige de la nuit tient encore sur les toits.</p></div>
+  </article>
+  <article class="pers__vue">
+    <img src="img/LOC-02_ambiance_salon-cheminee-cosy_PX-9890644.jpg" alt="Un salon lambrissé et sa cheminée, traversés par le soleil">
+    <div class="pers__texte"><h2>L'après-midi</h2><p>Exemple : le soleil entre dans le salon et s'arrête sur la cheminée.</p></div>
+  </article>
+  <article class="pers__vue">
+    <img src="img/LOC-04_ambiance_piscine-exterieure-vue-hiver_PX-41691113.jpg" alt="Une personne de dos dans un bassin extérieur, face à la vallée enneigée sous un ciel sombre">
+    <div class="pers__texte"><h2>Le soir</h2><p>Exemple : le bain reste chaud quand la vallée s'éteint.</p></div>
+  </article>
+</section>
+<!-- RECETTE : fin -->
+
+<section class="bloc">
+  <h2>La page reprend</h2>
+  <p>Rien n'est découpé à la volée : chaque lame est un volet qui glisse dans un cadre fixe, et la photo glisse d'autant en sens inverse. Seuls <code>transform</code> et <code>opacity</code> bougent.</p>
+</section>
+<footer>Photos : voir img/credits.md (Pexels). D'après « On-Scroll SVG Mask Transitions » de Hiroki Watanabe (Codrops, MIT), variante 1, réécrite sans masque pour la bibliothèque motion UX.D. Contenu d'exemple.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+/* RECETTE : début */
+{
+  const section = document.getElementById('pers');
+  const vues = [...section.querySelectorAll('.pers__vue')];
+  const LAMES = +section.dataset.lames || 9;
+  const ECRANS = +section.dataset.ecrans || vues.length - 1;
+  // Un passage dure 1 unité (ECRANS / nombre de passages, en écrans). Le reste est le temps de lecture.
+  const DEBUT = .1, LAME = .3, DECALAGE = .35; // départ, durée d'une lame, retard de la dernière sur la première
+  const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Pose sur une vue ses demi-lames, avec des copies décoratives de sa photo
+  function poserLames(vue) {
+    const photo = vue.querySelector('img');
+    const lames = document.createElement('div');
+    lames.className = 'pers__lames';
+    lames.setAttribute('aria-hidden', 'true');
+    lames.style.setProperty('--d', LAMES * 2);
+    for (let k = 0; k < LAMES * 2; k++) {
+      const cadre = document.createElement('div');
+      cadre.className = 'pers__cadre';
+      cadre.style.setProperty('--k', k);
+      cadre.innerHTML = '<div class="pers__volet"><div class="pers__contre"></div></div>';
+      const copie = photo.cloneNode();
+      copie.alt = '';
+      cadre.querySelector('.pers__contre').append(copie);
+      lames.append(cadre);
+    }
+    photo.after(lames);
+    return [...lames.children];
+  }
+
+  if (!reduit && window.gsap && window.ScrollTrigger && vues.length > 1) {
+    gsap.registerPlugin(ScrollTrigger);
+    section.classList.add('pers--active');
+    const tl = gsap.timeline({
+      // force3D: false : pas une couche graphique par lame (chacune porterait la photo entière en mémoire)
+      defaults: { ease: 'none', force3D: false },
+      scrollTrigger: { trigger: section, pin: true, start: 'top top', end: () => '+=' + ECRANS * window.innerHeight, scrub: true, invalidateOnRefresh: true },
+    });
+    vues.slice(1).forEach((vue, i) => {
+      const t = i + DEBUT;
+      const texte = vue.querySelector('.pers__texte');
+      tl.fromTo(vues[i].querySelector('.pers__texte'), { y: 0, opacity: 1 }, { y: -24, opacity: 0, duration: .2, immediateRender: false }, t);
+      poserLames(vue).forEach((cadre, k) => {
+        const volet = cadre.firstChild;
+        const sens = k % 2 ? -1 : 1;                                  // la lame s'ouvre depuis son milieu, vers le haut et vers le bas
+        const rang = (LAMES - 1 - Math.floor(k / 2)) / Math.max(1, LAMES - 1); // 0 = lame du bas, 1 = lame du haut
+        const quand = t + rang * DECALAGE;
+        const reglages = { yPercent: 0, duration: LAME, ease: 'power2.out' };
+        tl.fromTo(volet, { yPercent: 100 * sens }, reglages, quand)
+          .fromTo(volet.firstChild, { yPercent: -100 * sens }, { ...reglages }, quand);
+      });
+      tl.fromTo(texte, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .2 }, t + .5);
+    });
+    tl.set({}, {}, vues.length - 1); // temps de lecture de la dernière vue
+  }
+  // Sinon (mouvement réduit, GSAP absent) : les vues restent l'une sous l'autre, rien n'est épinglé.
+}
+/* RECETTE : fin */
+</script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recette · La grappe qui devient un verre</title>
+<style>
+/* TOKENS : à remplacer par ceux de la fiche DA */
+:root{--fond:#efe7da;--encre:#2a1f1b;--accent:#8a5a34;--raisin:#4a1b34;--raisin-clair:#9a6484;--raisin-ombre:#220a18;--vin:#64142a;--bois:#7b5a3c;--feuille:#6f7a45;--verre:#2a1f1b;--titre:Georgia,"Times New Roman",serif;--texte:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.55 var(--texte);overflow-x:clip}
+h1,h2{font:400 clamp(34px,5vw,64px)/1.05 var(--titre);margin:0 0 .4em}
+.bloc{min-height:70vh;display:grid;place-content:center;padding:10vh 6vw;max-width:66ch;margin:auto}
+footer{padding:4vh 6vw;font-size:13px;opacity:.8}
+
+/* RECETTE : début */
+/* Sans JavaScript ou en mouvement réduit : les deux textes, la grappe entière et le verre plein, immobiles */
+.relais{min-height:100vh;min-height:100svh;overflow:clip;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);align-items:center;gap:4vw;padding:0 6vw;--grappe:min(19vw,32svh);--coupe:min(34vw,60svh)}
+.relais__textes{display:grid;gap:6vh}
+.relais__textes p{margin:0;max-width:34ch}
+.relais__scene{position:relative;height:88svh}
+.relais__grappe{position:absolute;left:12%;top:16%;width:var(--grappe);aspect-ratio:100/112}
+.relais__rafle{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+/* Un grain : --x et --y donnent son centre dans la grappe (100 × 112) */
+.relais__grappe i{position:absolute;width:23%;aspect-ratio:1;left:calc((var(--x) - 11.5) * 1%);top:calc((var(--y) - 11.5) / 1.12 * 1%);border-radius:50%;background:radial-gradient(circle at 34% 28%,var(--raisin-clair),var(--raisin) 46%,var(--raisin-ombre))}
+.relais__verre{position:absolute;right:6%;bottom:3%;height:var(--coupe);aspect-ratio:200/360}
+.relais__verre svg{display:block;width:100%;height:100%;overflow:visible}
+/* Version au scroll : posée par le script (classe relais--actif) */
+.relais--actif .relais__textes>*{grid-area:1/1;align-self:center}
+.relais--actif .relais__grappe i,.relais--actif .relais__verre,.relais--actif .relais__rafle{will-change:transform,opacity}
+@media (max-width:760px){
+  .relais{grid-template-columns:minmax(0,1fr);align-content:center;gap:2vh;padding:4vh 6vw;--grappe:min(40vw,23svh);--coupe:min(84vw,38svh)}
+  .relais__scene{height:58svh}
+  .relais__grappe{left:2%;top:15%}
+  .relais__verre{right:0}
+}
+/* RECETTE : fin */
+</style>
+</head>
+<body>
+<section class="bloc">
+  <h1>La grappe qui devient un verre</h1>
+  <p>Faites défiler : la grappe se défait, ses grains s'ouvrent en éventail, puis tombent un à un dans le verre, qui se remplit. Remontez : la grappe se reforme. La page est épinglée pendant 1,5 écran.</p>
+</section>
+
+<!-- RECETTE : début -->
+<!-- data-ecrans : longueur captive, en écrans ; data-eventail : largeur de l'éventail (1 = toute la scène) -->
+<section class="relais" id="relais" data-ecrans="1.5" data-eventail="0.9">
+  <div class="relais__textes">
+    <div class="relais__depart"><h2>La grappe</h2><p>Du cornalin cueilli à la main, sur les terrasses les plus hautes du domaine.</p></div>
+    <div class="relais__arrivee"><h2>Le verre</h2><p>Les mêmes grains, dix-huit mois plus tard. Cornalin 2024, CHF 38.– (exemple).</p></div>
+  </div>
+  <div class="relais__scene" aria-hidden="true">
+    <div class="relais__grappe">
+      <svg class="relais__rafle" viewBox="0 0 100 112" fill="none" stroke="var(--bois)" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-34-30C0-22 20-31 50-26S104-34 128-27" stroke-width="5"/>
+        <path d="M50-26C52-10 49 20 50 94" stroke-width="2.6"/>
+        <path d="M50 4L24 14M50 4l28 10M50 18L15 31M50 18l35 13M50 36L24 48M50 36l26 12M50 54L33 65M50 54l17 11M50 72l-8 10M50 72l8 10" stroke-width="1.6"/>
+        <path d="M84-30q5 6 6 12" stroke-width="2"/>
+        <path d="M90-19c8-9 19-9 24-3 9-1 15 6 13 14 5 6 2 15-5 17-1 8-10 12-17 8-7 5-16 1-17-7-8-2-11-10-7-17-1-6 3-11 9-12z" fill="var(--feuille)" stroke="none"/>
+        <path d="M90-19c6 10 11 20 15 34M96-8l20-5M100 3l19 3M96-8L86 2" stroke="var(--fond)" stroke-width="1" opacity=".6"/>
+      </svg>
+      <i style="--x:22;--y:15"></i><i style="--x:41;--y:13"></i><i style="--x:60;--y:14"></i><i style="--x:79;--y:15"></i>
+      <i style="--x:12;--y:32"></i><i style="--x:88;--y:31"></i><i style="--x:31;--y:30"></i><i style="--x:69;--y:31"></i><i style="--x:50;--y:32"></i>
+      <i style="--x:22;--y:49"></i><i style="--x:77;--y:48"></i><i style="--x:41;--y:48"></i><i style="--x:60;--y:49"></i>
+      <i style="--x:31;--y:66"></i><i style="--x:69;--y:65"></i><i style="--x:50;--y:66"></i>
+      <i style="--x:41;--y:83"></i><i style="--x:59;--y:82"></i><i style="--x:50;--y:99"></i>
+    </div>
+    <div class="relais__verre">
+      <svg viewBox="0 0 200 360">
+        <clipPath id="relais-coupe"><path d="M57 12C42 62 30 96 32 134c3 44 38 68 68 68s65-24 68-68c2-38-10-72-25-122z"/></clipPath>
+        <g clip-path="url(#relais-coupe)"><g class="relais__vin"><path d="M0 112h200v100H0z" fill="var(--vin)"/><ellipse cx="100" cy="112" rx="69" ry="6" fill="var(--raisin-clair)" opacity=".55"/></g></g>
+        <path d="M48 58C40 88 38 112 42 142" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".45"/>
+        <path d="M57 12C42 62 30 96 32 134c3 44 38 68 68 68s65-24 68-68c2-38-10-72-25-122M100 202v138M52 348c0-7 30-9 48-9s48 2 48 9-96 7-96 0z" fill="none" stroke="var(--verre)" stroke-width="2.4" stroke-linecap="round"/>
+        <ellipse cx="100" cy="12" rx="43" ry="5" fill="none" stroke="var(--verre)" stroke-width="1.8"/>
+      </svg>
+    </div>
+  </div>
+</section>
+<!-- RECETTE : fin -->
+
+<section class="bloc">
+  <h2>La page reprend</h2>
+  <p>Seuls <code>transform</code> et <code>opacity</code> bougent. Chaque grain est calculé d'après la place du scroll : rien ne se joue seul, tout se remonte.</p>
+</section>
+<footer>Dessins : UX.D. D'après « Scroll-Scrubbed Object Handoff » (Meng To, MIT), réécrit pour la bibliothèque motion UX.D. Contenu et prix d'exemple.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+/* RECETTE : début */
+{
+  const section = document.getElementById('relais');
+  const un = s => section.querySelector(s);
+  const scene = un('.relais__scene'), grappe = un('.relais__grappe'), rafle = un('.relais__rafle');
+  const verre = un('.relais__verre'), vin = un('.relais__vin');
+  const depart = un('.relais__depart'), arrivee = un('.relais__arrivee');
+  const grains = [...grappe.querySelectorAll('i')];
+  const ECRANS = +section.dataset.ecrans || 1.5;       // longueur captive, en hauteurs d'écran
+  const EVENTAIL = +section.dataset.eventail || 0.9;   // largeur de l'éventail, en part de la scène
+  const PLEIN = 112, FOND = 204, BORD = 12;            // dans le dessin du verre (hauteur 360) : niveau plein, fond, bord
+  const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mix = (a, b, t) => a + (b - a) * t;
+  const phase = (p, de, a) => { const t = Math.min(1, Math.max(0, (p - de) / (a - de))); return t * t * (3 - 2 * t); };
+  const N = grains.length;
+  let pieces = [], H = 1;
+
+  // Pour chaque grain : sa place dans la grappe, dans l'éventail et dans le verre (mesurées, donc justes à toute taille).
+  function mesurer() {
+    const L = scene.offsetWidth; H = scene.offsetHeight;
+    const k = verre.offsetHeight / 360, vx = verre.offsetLeft + verre.offsetWidth / 2, vy = verre.offsetTop;
+    const rang = cle => { const o = grains.map((_, i) => i).sort((a, b) => cle(grains[a]) - cle(grains[b])); return i => o.indexOf(i) / (N - 1); };
+    const parBas = rang(g => -g.offsetTop), parGauche = rang(g => g.offsetLeft + g.offsetTop / 100);
+    pieces = grains.map((g, i) => {
+      const d = g.offsetWidth, place = parGauche(i), cote = place - 0.5, chute = 1 - place;
+      return {
+        g, d, detache: parBas(i), chute,                               // le bas part d'abord ; la droite, proche du verre, tombe d'abord
+        x0: grappe.offsetLeft + g.offsetLeft + d / 2, y0: grappe.offsetTop + g.offsetTop + d / 2,
+        x1: L * (0.5 + cote * EVENTAIL), y1: H * (0.1 + cote * cote * 0.75 + (i % 3) * 0.085),
+        x2: vx, y2: vy + (BORD - 150) * k,                             // au-dessus du bord : le grain entre par le haut
+        x3: vx + ((i % 3) - 1) * 13 * k, y3: vy + mix(FOND, PLEIN, chute) * k,
+        fin: 40 * k / d,                                               // taille à l'arrivée : plus petite que l'ouverture
+      };
+    });
+  }
+
+  // p : avancement de l'épinglage, de 0 à 1. Toute l'image en découle, dans les deux sens.
+  function poser(p) {
+    let niveau = 0;
+    pieces.forEach((c, i) => {
+      const ouvre = phase(p, 0.06 + 0.12 * c.detache, 0.32 + 0.12 * c.detache);
+      const tombe = phase(p, 0.46 + 0.24 * c.chute, 0.68 + 0.24 * c.chute);
+      const fx = mix(c.x0, c.x1, ouvre), fy = mix(c.y0, c.y1, ouvre);
+      const r = 1 - tombe;                                             // courbe de l'éventail au vin, par-dessus le bord
+      const x = r * r * fx + 2 * r * tombe * c.x2 + tombe * tombe * c.x3;
+      const y = r * r * fy + 2 * r * tombe * c.y2 + tombe * tombe * c.y3;
+      const taille = mix(mix(1, 0.8 + (i % 3) * 0.18, ouvre), c.fin, phase(tombe, 0, 0.7));
+      c.g.style.transform = `translate(${(x - c.x0).toFixed(1)}px,${(y - c.y0).toFixed(1)}px) scale(${taille.toFixed(3)})`;
+      c.g.style.opacity = (1 - phase(tombe, 0.94, 1)).toFixed(3);
+      niveau += phase(tombe, 0.85, 1) / N;
+    });
+    vin.style.transform = `translateY(${((1 - niveau) * (FOND - PLEIN + 8)).toFixed(1)}px)`;
+    const parti = phase(p, 0.28, 0.5), entre = phase(p, 0.2, 0.42);
+    rafle.style.opacity = (1 - parti).toFixed(3);
+    rafle.style.transform = `translateY(${(-parti * H * 0.06).toFixed(1)}px)`;
+    verre.style.opacity = entre.toFixed(3);
+    verre.style.transform = `translateY(${((1 - entre) * H * 0.06).toFixed(1)}px)`;
+    depart.style.opacity = (1 - phase(p, 0.24, 0.38)).toFixed(3);
+    arrivee.style.opacity = phase(p, 0.44, 0.6).toFixed(3);
+  }
+
+  if (!reduit && window.gsap && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+    section.classList.add('relais--actif');
+    mesurer(); poser(0);
+    ScrollTrigger.create({
+      trigger: section, pin: true, start: 'top top', end: () => '+=' + innerHeight * ECRANS, invalidateOnRefresh: true,
+      onUpdate: t => poser(t.progress),
+      onRefresh: t => { mesurer(); poser(t.progress); },
+    });
+  }
+  // Sinon (mouvement réduit, GSAP absent) : l'image fixe du CSS reste.
+}
+/* RECETTE : fin */
+</script>
+</body>
+</html>
