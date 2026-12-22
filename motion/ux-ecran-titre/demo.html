@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recette · Premier écran façon écran-titre de jeu</title>
+<style>
+/* TOKENS : à remplacer par ceux de la fiche DA */
+:root{--fond:#f3efe8;--encre:#191a17;--accent:#d9a441;--titre:Georgia,"Times New Roman",serif;--texte:system-ui,-apple-system,"Segoe UI",sans-serif;--courbe:cubic-bezier(.22,1,.36,1);--duree:.35s;--rayon:0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.55 var(--texte);overflow-x:clip}
+h2{font:400 clamp(32px,4.5vw,56px)/1.05 var(--titre);margin:0 0 .4em}
+.suite section{min-height:70vh;display:grid;align-content:center;padding:10vh 6vw}
+.suite section > *{max-width:62ch}
+footer{padding:4vh 6vw;font-size:13px;opacity:.7}
+
+/* RECETTE : début */
+/* Le premier écran est le menu : un grand titre, 4 choix, le fond suit le choix éclairé */
+.et{position:relative;display:grid;align-content:end;min-height:100svh;padding:0 6vw 8vh;overflow:hidden;color:var(--fond);background:var(--encre)}
+.et__fonds{position:absolute;inset:0}
+.et__fonds img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.05);transition:opacity .45s var(--courbe),transform .45s var(--courbe)}
+.et__fonds img.est-actif{opacity:1;transform:none}
+/* Voile pour la lisibilité : plus sombre en bas à gauche, là où est le texte */
+.et__fonds::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,color-mix(in srgb,var(--encre) 90%,transparent),color-mix(in srgb,var(--encre) 65%,transparent) 50%,color-mix(in srgb,var(--encre) 10%,transparent) 85%)}
+.et__contenu{position:relative;display:grid;gap:clamp(20px,3vh,36px);max-width:720px}
+.et__surtitre{margin:0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.et h1{margin:0;font:400 clamp(56px,10vw,140px)/.92 var(--titre);letter-spacing:-.01em}
+.et__menu{margin:0;padding:0;list-style:none;counter-reset:et}
+.et__menu li{counter-increment:et}
+.et__menu a{display:grid;grid-template-columns:3ch auto 1fr;align-items:baseline;gap:10px;min-height:48px;padding:6px 0;color:inherit;text-decoration:none;font:400 clamp(24px,2.6vw,34px)/1.2 var(--titre);opacity:.6;transition:opacity .25s,transform .3s var(--courbe)}
+.et__menu a::before{content:counter(et,decimal-leading-zero);font:500 13px/1 var(--texte);letter-spacing:.08em;opacity:.7}
+/* Le choix éclairé avance un peu, comme dans un menu de jeu */
+.et__menu a.est-actif{opacity:1;transform:translateX(10px)}
+.et__menu a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.et__menu a[data-principal]{color:var(--accent)}
+/* L'indication de touche n'apparaît qu'avec une souris ou un clavier, jamais au toucher */
+.et__touche{justify-self:start;padding:2px 8px;border:1px solid color-mix(in srgb,var(--fond) 40%,transparent);font:500 12px/1.4 var(--texte);letter-spacing:.06em;opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .3s var(--courbe)}
+.et__menu a.est-actif .et__touche{opacity:.8;transform:none}
+@media (hover:none){.et__touche{display:none}}
+.et__description{position:relative;min-height:3em;margin:0;font-size:16px}
+.et__description span{position:absolute;inset:0 auto auto 0;max-width:42ch;opacity:0;transition:opacity .25s}
+.et__description span.est-actif{opacity:1}
+@media (max-width:800px){
+  .et{padding-bottom:6vh}
+  .et__menu a{min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){.et *,.et *::before,.et *::after{transition-duration:0s!important}}
+/* RECETTE : fin */
+</style>
+</head>
+<body>
+
+<!-- RECETTE : début -->
+<header class="et" id="accueil">
+  <div class="et__fonds" aria-hidden="true">
+    <img class="est-actif" src="img/LOC-01_alpes_chalets-toits-enneiges_PX-4969871.jpg" alt="">
+    <img src="img/LOC-02_ambiance_salon-cheminee-cosy_PX-9890644.jpg" alt="" loading="lazy">
+    <img src="img/LOC-04_ambiance_hot-tub-foret-enneigee_PX-9290991.jpg" alt="" loading="lazy">
+    <img src="img/LOC-05_ambiance_ski-poudreuse-pente_PX-15318901.jpg" alt="" loading="lazy">
+  </div>
+  <div class="et__contenu">
+    <p class="et__surtitre">Chalet d'exemple · Val d'Anniviers</p>
+    <h1>Le Mélèze</h1>
+    <nav aria-label="Menu principal">
+      <ol class="et__menu">
+        <li><a href="#sejour" data-principal>Réserver un séjour <span class="et__touche" aria-hidden="true">Entrée ↵</span></a></li>
+        <li><a href="#chalet">Le chalet <span class="et__touche" aria-hidden="true">Entrée ↵</span></a></li>
+        <li><a href="#bains">Les bains <span class="et__touche" aria-hidden="true">Entrée ↵</span></a></li>
+        <li><a href="#dehors">Dehors <span class="et__touche" aria-hidden="true">Entrée ↵</span></a></li>
+      </ol>
+    </nav>
+    <p class="et__description" aria-hidden="true">
+      <span class="est-actif">Six nuits sous la neige, dès CHF 290.– la nuit. Exemple.</span>
+      <span>Le feu, les poutres, la vallée dans la fenêtre. Exemple.</span>
+      <span>Un bain chaud dehors, au milieu des sapins. Exemple.</span>
+      <span>Les pistes à dix minutes, la poudreuse au réveil. Exemple.</span>
+    </p>
+  </div>
+</header>
+<!-- RECETTE : fin -->
+
+<main class="suite">
+  <section id="sejour"><h2>Réserver un séjour</h2><p>Section d'exemple. Le premier écran ci-dessus est le menu du site : survolez, tabulez ou utilisez les flèches ↑ ↓, le fond suit le choix éclairé. Un clic ou un toucher ouvre la section tout de suite.</p></section>
+  <section id="chalet"><h2>Le chalet</h2><p>Section d'exemple.</p></section>
+  <section id="bains"><h2>Les bains</h2><p>Section d'exemple.</p></section>
+  <section id="dehors"><h2>Dehors</h2><p>Section d'exemple.</p></section>
+</main>
+<footer>Photos : voir img/credits.md (Pexels). Démo de la bibliothèque motion UX.D, contenu d'exemple.</footer>
+
+<script>
+/* RECETTE : début */
+{
+  const et = document.getElementById('accueil');
+  const liens = [...et.querySelectorAll('.et__menu a')];
+  const fonds = [...et.querySelectorAll('.et__fonds img')];
+  const textes = [...et.querySelectorAll('.et__description span')];
+  let actif = 0;
+
+  function eclairer(i) {
+    actif = i;
+    [liens, fonds, textes].forEach(groupe => groupe.forEach((el, j) => el.classList.toggle('est-actif', j === i)));
+  }
+
+  liens.forEach((a, i) => {
+    a.addEventListener('mouseenter', () => eclairer(i));
+    a.addEventListener('focus', () => eclairer(i));
+  });
+  // Les flèches ajoutent un raccourci de jeu ; Tab et le clic restent les voies normales
+  et.querySelector('.et__menu').addEventListener('keydown', e => {
+    const pas = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+    const cible = pas ? (actif + pas + liens.length) % liens.length : { Home: 0, End: liens.length - 1 }[e.key];
+    if (cible === undefined) return;
+    e.preventDefault();
+    liens[cible].focus({ preventScroll: true });
+  });
+  eclairer(0);
+}
+/* RECETTE : fin */
+</script>
+</body>
+</html>

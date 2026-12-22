@@ -29,8 +29,9 @@ Chaque `demo.html` suit le même plan :
 | [`ux-choix-chambre`](ux-choix-chambre/demo.html) | validée (21.12.2026) | UX · réservation | 1 micro-interaction | Choix de chambre façon garage de jeu : gros aperçu, caractéristiques en jauges, rangée de chambres en bas, états disponible / complet, flèches du clavier | Rien |
 | [`ux-calendrier-dispo`](ux-calendrier-dispo/demo.html) | à valider | UX · réservation | 1 micro-interaction | Calendrier de disponibilités façon carte de jeu : l'arrivée choisie, seules les cases de départ possibles restent allumées ; cadre à coins qui suit la case ; nuits qui s'allument une à une ; total en CHF | Rien |
 | [`ux-barre-reservation`](ux-barre-reservation/demo.html) | à valider | UX · réservation | 1 micro-interaction | Barre de réservation façon HUD de jeu : arrive en bas quand le premier bouton « Réserver » est passé, se retire avant le formulaire de la page ; dates, personnes, nuits et prix dès, compteurs qui défilent ; résumé compact sur mobile | Rien |
+| [`ux-ecran-titre`](ux-ecran-titre/demo.html) | à valider | UX · navigation | 1 micro-interaction | Premier écran façon écran-titre de jeu : grand titre, 4 choix numérotés qui sont de vrais liens, le fond et la phrase suivent le choix éclairé, flèches du clavier | Rien |
 
-Toutes passent `npm run verifier` sans bloquant (ordinateur, mobile, mouvement réduit). Les six recettes UX passent aussi `node scripts/interactions.mjs` (clics, flèches, Échap, focus).
+Toutes passent `npm run verifier` sans bloquant (ordinateur, mobile, mouvement réduit). Les sept recettes UX passent aussi `node scripts/interactions.mjs` (clics, flèches, Échap, focus).
 
 ## Fiches
 
@@ -98,6 +99,14 @@ Toutes passent `npm run verifier` sans bloquant (ordinateur, mobile, mouvement r
 - **Mobile** : un résumé (« 14.12 → 17.12 · 3 nuits ») et « Réserver ». Le résumé ouvre les champs en panneau au-dessus de la barre ; Échap le referme. Si l'on envoie sans dates, le panneau s'ouvre sur l'arrivée.
 - **Envoi** : intercepté. La maquette affiche « aucune demande n'est envoyée ». Dans un site, le bouton ouvre `micro-panneau-lateral` (dates remplies) ou mène au calendrier `ux-calendrier-dispo`.
 - **Pièges** : prévoir assez de marge en bas du pied de page pour que la barre ne cache rien. Ne pas l'afficher dès le premier écran : elle ferait doublon avec le bouton du haut.
+
+### ux-ecran-titre : premier écran façon écran-titre de jeu
+
+- **Différence avec `menu-jeu`** : `menu-jeu` est un menu plein écran qui s'ouvre par-dessus la page. Ici, le premier écran **est** le menu : pas de bouton à ouvrir, les 4 choix principaux sont là dès l'arrivée. Une page prend l'un ou l'autre, pas les deux.
+- **Ce qui vient des jeux** : l'écran-titre. Un grand nom, des choix numérotés 01 à 04, le choix éclairé qui avance de 10 px, l'indication « Entrée ↵ » (souris et clavier seulement), le fond qui change avec le choix.
+- **Ce qui reste du web** : chaque choix est un vrai lien, ouvert au premier clic ou toucher, accessible par Tab. Les flèches ↑ ↓, Début et Fin sont un raccourci en plus. Le premier choix (« Réserver ») porte l'accent.
+- **Mouvement** : fondu du fond et léger recul d'échelle (0,45 s), phrase en fondu. Rien au scroll.
+- **Pièges** : un voile dégradé sous le texte est indispensable, sinon les choix non éclairés deviennent illisibles sur une photo claire (neige, ciel). Au toucher, il n'y a pas de survol : le fond reste celui du premier choix, ce n'est pas un défaut. 4 choix au plus, sinon le titre et les choix ne tiennent plus dans le premier écran sur mobile.
 
 ## Ajouter une recette
 
