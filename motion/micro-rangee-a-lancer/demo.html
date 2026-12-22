@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recette · Rangée à lancer</title>
+<style>
+/* TOKENS : à remplacer par ceux de la fiche DA */
+:root{--fond:#eef0ec;--encre:#1c2420;--accent:#2f5d50;--titre:Georgia,"Times New Roman",serif;--texte:system-ui,-apple-system,"Segoe UI",sans-serif;--marge:6vw;--ecart:16px;--rayon:0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.55 var(--texte);overflow-x:clip}
+h1,h2{font:400 clamp(32px,4.5vw,56px)/1.05 var(--titre);margin:0 0 .4em}
+.intro{padding:10vh var(--marge) 6vh;max-width:76ch}
+.suite{padding:12vh var(--marge);min-height:60vh;max-width:76ch}
+.temoin{min-height:1.6em;color:var(--accent)}
+footer{padding:4vh var(--marge);font-size:13px;opacity:.7}
+
+/* RECETTE : début */
+.rl__tete{display:flex;align-items:end;justify-content:space-between;gap:20px;padding:0 var(--marge);margin-bottom:clamp(20px,3vw,36px)}
+.rl__tete h2{margin:0}
+.rl__boutons{display:none;gap:8px;flex:none}
+.rl--pret .rl__boutons{display:flex}
+.rl__bouton{width:48px;height:48px;padding:0;border:1px solid currentColor;border-radius:var(--rayon);background:none;color:inherit;font:20px/1 var(--texte);cursor:pointer}
+.rl__bouton:focus-visible,.rl__carte:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+/* Sans JavaScript : une rangée qui défile en largeur, nativement. */
+.rl__vue{overflow-x:auto;padding-block:6px}
+.rl__piste{display:flex;list-style:none;margin:0;padding:0 0 0 var(--marge)}
+/* L'écart est DANS la case (padding, pas gap) : la dernière photo garde son écart avant la première. */
+.rl__case{flex:none;width:clamp(260px,32vw,640px);padding-right:var(--ecart)}
+.rl__carte{display:block;color:inherit;text-decoration:none}
+.rl__carte img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:var(--rayon)}
+.rl__carte b{display:block;margin-top:14px;font:400 24px/1.2 var(--titre)}
+.rl__carte small{font-size:15px;opacity:.75}
+/* Avec JavaScript : la rangée suit la main. `clip` et non `hidden` : le focus ne peut pas la faire défiler. */
+.rl--pret .rl__vue{overflow:hidden;overflow:clip;cursor:grab;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+.rl--pret .rl__case{will-change:transform}
+.rl--tenue .rl__vue,.rl--tenue .rl__carte{cursor:grabbing}
+/* RECETTE : fin */
+</style>
+</head>
+<body>
+<section class="intro">
+  <h1>Rangée à lancer</h1>
+  <p>Attrapez la rangée à la souris, au doigt ou au pavé tactile, et lancez-la : elle glisse, ralentit et reste où elle s'arrête. Elle n'a pas de fin. Un clic simple ouvre la chambre ; un glissé ne l'ouvre jamais. Les flèches avancent d'une photo.</p>
+  <p class="temoin" id="temoin" role="status"></p>
+</section>
+
+<!-- RECETTE : début -->
+<section class="rl" data-rl data-glisse="450" aria-labelledby="rl-titre">
+  <div class="rl__tete">
+    <h2 id="rl-titre">Les chambres</h2>
+    <div class="rl__boutons">
+      <button class="rl__bouton" type="button" data-rl-pas="-1" aria-label="Chambre précédente">←</button>
+      <button class="rl__bouton" type="button" data-rl-pas="1" aria-label="Chambre suivante">→</button>
+    </div>
+  </div>
+  <div class="rl__vue">
+    <ul class="rl__piste">
+      <li class="rl__case"><a class="rl__carte" href="#sous-le-toit"><img src="img/LOC-03_ambiance_chambre-a-frame-vue_PX-19737838.jpg" alt="Lit sous une charpente en pointe, baie ouverte sur la montagne" width="1600" height="2400"><b>Sous le toit</b><small>Dès CHF 320.– (exemple)</small></a></li>
+      <li class="rl__case"><a class="rl__carte" href="#les-jumeaux"><img src="img/LOC-03_ambiance_chambre-lambris-lits-jumeaux_PX-14465274.jpg" alt="Chambre lambrissée à deux lits" width="1600" height="2400"><b>Les Jumeaux</b><small>Dès CHF 210.– (exemple)</small></a></li>
+      <li class="rl__case"><a class="rl__carte" href="#l-ombre-douce"><img src="img/LOC-03_ambiance_ombres-fenetre-lit_PX-33312314.jpg" alt="Ombres d'une fenêtre sur un lit défait" width="1600" height="2400"><b>L'Ombre douce</b><small>Dès CHF 240.– (exemple)</small></a></li>
+      <li class="rl__case"><a class="rl__carte" href="#la-lecture"><img src="img/LOC-03_ambiance_coin-lecture-vue-lac_PX-38217286.jpg" alt="Coin lecture face à un lac de montagne" width="1600" height="2400"><b>La Lecture</b><small>Dès CHF 290.– (exemple)</small></a></li>
+      <li class="rl__case"><a class="rl__carte" href="#le-meleze"><img src="img/LOC-03_ambiance_chambre-romantique-bois_PX-26729316.jpg" alt="Chambre tout en bois" width="1600" height="1067"><b>Le Mélèze</b><small>Dès CHF 260.– (exemple)</small></a></li>
+      <li class="rl__case"><a class="rl__carte" href="#la-lampe"><img src="img/LOC-03_ambiance_bureau-lampe-chambre-hotel_PX-31296628.jpg" alt="Bureau et lampe allumée dans une chambre d'hôtel" width="1600" height="2400"><b>La Lampe</b><small>Dès CHF 190.– (exemple)</small></a></li>
+    </ul>
+  </div>
+</section>
+<!-- RECETTE : fin -->
+
+<section class="suite">
+  <h2>La page continue</h2>
+  <p>Un geste vertical commencé sur la rangée fait défiler la page, comme partout ailleurs.</p>
+</section>
+<footer>Photos : voir img/credits.md (Pexels). Démo de la bibliothèque motion UX.D, contenu d'exemple.</footer>
+
+<script>
+/* RECETTE : début */
+document.querySelectorAll('[data-rl]').forEach(rl => {
+  const SEUIL = 6;      // px : en dessous, c'est un clic ; au-dessus, un glissé
+  const MEMOIRE = 80;   // ms : la vitesse du lancer se mesure sur la fin du geste
+  const reduit = matchMedia('(prefers-reduced-motion: reduce)');
+  const GLISSE = +rl.dataset.glisse || 450;
+  const vue = rl.querySelector('.rl__vue');
+  const cases = [...rl.querySelectorAll('.rl__case')];
+  let largeurs, bases, total, ecran, boucle;
+  let pos = 0;          // avancée de la rangée en px ; négative vers la droite de la liste
+  let but = 0, image = 0;
+
+  const modulo = (a, n) => ((a % n) + n) % n;
+  const borner = p => boucle ? p : Math.min(0, Math.max(Math.min(0, ecran - total - 2 * bases[0]), p));
+
+  function mesurer() {
+    const avant = total;
+    largeurs = cases.map(c => c.getBoundingClientRect().width);   // au sous-pixel : pas de fente au raccord
+    total = 0;
+    bases = largeurs.map(l => (total += l) - l + parseFloat(getComputedStyle(cases[0].parentNode).paddingLeft));
+    ecran = vue.clientWidth;
+    // Sans fin seulement si les photos débordent assez l'écran pour ne jamais laisser de trou.
+    boucle = total >= ecran + Math.max(...largeurs);
+    arreter();
+    placer(avant ? pos * total / avant : 0);
+  }
+
+  // Aucune copie des photos : celle qui sort d'un côté est reposée de l'autre, hors de l'écran.
+  function placer(p) {
+    pos = borner(p);
+    cases.forEach((c, i) => {
+      const x = boucle ? modulo(bases[i] + pos + largeurs[i], total) - largeurs[i] : bases[i] + pos;
+      c.style.transform = `translate3d(${x - bases[i]}px,0,0)`;
+    });
+  }
+
+  function arreter() { cancelAnimationFrame(image); image = 0; }
+
+  // Ralentit jusqu'à `p`. La courbe (1 - (1-t)³) part à la vitesse 3 × distance / durée : voir `lancer`.
+  function glisser(p) {
+    arreter();
+    but = borner(p);
+    if (reduit.matches) return placer(but);
+    const de = pos, t0 = performance.now();
+    const pas = t => {
+      const k = Math.min(1, Math.max(0, (t - t0) / GLISSE));
+      placer(de + (but - de) * (1 - (1 - k) ** 3));
+      image = k < 1 ? requestAnimationFrame(pas) : 0;
+    };
+    image = requestAnimationFrame(pas);
+  }
+  // La distance est choisie pour que le glissement parte exactement à la vitesse de la main.
+  const lancer = v => { if (!reduit.matches && Math.abs(v) > .05) glisser(pos + v * GLISSE / 3); };
+
+  /* Souris et doigt */
+  let geste = null, glisseFait = false;
+  vue.addEventListener('pointerdown', e => {
+    if (e.button || !e.isPrimary) return;
+    glisseFait = image !== 0;      // attraper une rangée qui file l'arrête, sans ouvrir la photo
+    arreter();
+    geste = { id: e.pointerId, x: e.clientX, pos, pris: false, traces: [[e.timeStamp, e.clientX]] };
+  });
+  addEventListener('pointermove', e => {
+    if (!geste || e.pointerId !== geste.id) return;
+    const dx = e.clientX - geste.x;
+    if (!geste.pris) {
+      if (Math.abs(dx) < SEUIL) return;
+      geste.pris = glisseFait = true;
+      geste.x = e.clientX;         // part de zéro : pas de saut de 6 px
+      vue.setPointerCapture(geste.id);
+      rl.classList.add('rl--tenue');
+      return;
+    }
+    geste.traces.push([e.timeStamp, e.clientX]);
+    placer(geste.pos + dx);
+  });
+  const lacher = e => {
+    if (!geste || e.pointerId !== geste.id) return;
+    const { pris, traces } = geste;
+    geste = null;
+    rl.classList.remove('rl--tenue');
+    if (!pris || e.type === 'pointercancel') return;
+    const [t1, x1] = [e.timeStamp, e.clientX];
+    const depart = traces.find(([t]) => t1 - t <= MEMOIRE);
+    if (depart && t1 > depart[0]) lancer((x1 - depart[1]) / (t1 - depart[0]));
+  };
+  addEventListener('pointerup', lacher);
+  addEventListener('pointercancel', lacher);
+  vue.addEventListener('click', e => {
+    if (glisseFait && e.detail) { e.preventDefault(); e.stopPropagation(); }   // e.detail = 0 : touche Entrée
+    glisseFait = false;
+  }, true);
+  vue.addEventListener('dragstart', e => e.preventDefault());
+
+  /* Pavé tactile : seul le geste horizontal est pris, le vertical reste à la page */
+  vue.addEventListener('wheel', e => {
+    if (e.ctrlKey || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    arreter();
+    placer(pos - e.deltaX);
+  }, { passive: false });
+
+  /* Boutons : une photo à la fois, posée sur la marge. Des clics rapides s'additionnent. */
+  function avancer(sens) {
+    const ici = image ? but : pos;
+    const decalages = bases.map(b => bases[0] - b);
+    const tours = boucle ? [-1, 0, 1].map(n => (Math.floor(ici / total) + n) * total) : [0];
+    const arrets = tours.flatMap(t => decalages.map(d => d + t));
+    const suivants = arrets.filter(a => sens > 0 ? a < ici - 2 : a > ici + 2);
+    if (suivants.length) glisser(sens > 0 ? Math.max(...suivants) : Math.min(...suivants));
+  }
+  rl.querySelectorAll('[data-rl-pas]').forEach(b => b.addEventListener('click', () => avancer(+b.dataset.rlPas)));
+
+  /* Clavier : la photo qui reçoit le focus par Tab vient se montrer en entier */
+  vue.addEventListener('focusin', e => {
+    if (!e.target.matches(':focus-visible')) return;
+    const r = e.target.getBoundingClientRect(), v = vue.getBoundingClientRect();
+    const gauche = r.left - v.left - bases[0], droite = r.right - v.right + bases[0];
+    if (gauche < 0) glisser(pos - gauche);
+    else if (droite > 0) glisser(pos - Math.min(droite, gauche));
+  });
+
+  vue.scrollLeft = 0;
+  rl.classList.add('rl--pret');
+  mesurer();
+  new ResizeObserver(() => { if (vue.clientWidth !== ecran) mesurer(); }).observe(vue);
+});
+/* RECETTE : fin */
+
+/* Démonstration seulement : dit quel lien s'ouvrirait. */
+document.querySelectorAll('.rl__carte').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault();
+  document.getElementById('temoin').textContent = `Ouvrirait la page « ${a.querySelector('b').textContent} ».`;
+}));
+</script>
+</body>
+</html>
