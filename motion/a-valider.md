@@ -8,6 +8,7 @@ Ouvrir la galerie (`motion/index.html`, ou l'artifact « Bibliothèque motion UX
 
 - `npm run verifier` sur les 45 pages, toutes passées à la suite : 0 bloquant (ordinateur, mobile, mouvement réduit).
 - `npm run interactions` sur les 14 recettes qui réagissent aux clics : 0 bloquant sur les parcours essayés. Réserve connue : dans `micro-onglets` et `micro-plan-a-deplacer`, la touche Tab peut faire défiler la page vers l'élément suivant (comportement du navigateur).
+- Scroll captif mesuré par `verifier` sur les recettes épinglées avec GSAP : 1,5 à 2,5 écrans selon la recette, comme annoncé au catalogue, sous la limite de 3. L'outil ne compte pas les éléments collés en CSS (voir les décisions de règle).
 - Captures relues, un écran par recette et par format. Deux défauts corrigés : le texte de `signature-video-scroll` touchait le verre, la rangée de `scroll-element-voyageur` était illisible sur mobile.
 
 **Pas contrôlé** : un vrai téléphone, Safari, Firefox, un vrai lecteur d'écran. C'est le principal risque restant.
