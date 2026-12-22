@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recette · Colonnes en retard</title>
+<style>
+/* TOKENS : à remplacer par ceux de la fiche DA */
+:root{--fond:#f4f1ec;--encre:#1d1c1a;--accent:#9a4b2a;--titre:Georgia,"Times New Roman",serif;--texte:system-ui,-apple-system,"Segoe UI",sans-serif;--rayon:0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.55 var(--texte);overflow-x:clip}
+h1,h2{font:400 clamp(32px,4.5vw,56px)/1.05 var(--titre);margin:0 0 .4em}
+main{max-width:1200px;margin:auto;padding:12vh 5vw 0}
+main p{max-width:60ch}
+.bouton{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border:1px solid currentColor;color:inherit;text-decoration:none}
+.bouton:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+#reserver{padding:8vh 0 24vh}
+footer{padding:4vh 5vw;font-size:13px;opacity:.7}
+
+/* RECETTE : début */
+/* La marge du haut et du bas reçoit le retard : jamais moins que COURSE (72 px) */
+.col{list-style:none;margin:0;padding:80px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:40px 28px}
+.col--active>li{will-change:transform}
+.col__carte{display:block;color:inherit;text-decoration:none}
+.col__carte img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:var(--rayon)}
+.col__carte b{display:block;margin-top:12px;font:400 clamp(18px,1.8vw,24px)/1.2 var(--titre)}
+.col__carte span{display:block;font-size:15px}
+.col__carte:hover b,.col__carte:focus-visible b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.col__carte:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+@media (max-width:760px){.col{grid-template-columns:repeat(2,1fr);gap:28px 14px}}
+/* RECETTE : fin */
+</style>
+</head>
+<body>
+<main>
+  <h1>Colonnes en retard</h1>
+  <p>Faites défiler : une colonne suit le doigt exactement (celle du milieu ; à gauche sur mobile), les autres traînent un peu, puis se remettent en ligne en une demi-seconde. Le scroll de la page reste celui du navigateur.</p>
+  <!-- RECETTE : début -->
+  <!-- data-ordre : "centre" (le milieu mène) ou "gauche" (la première colonne mène). Sur 2 colonnes, la gauche mène toujours. -->
+  <ul class="col" role="list" data-ordre="centre">
+    <li><a class="col__carte" href="#reserver"><img src="img/LOC-01_alpes_facade-chalet-bois-neige_PX-19515313.jpg" alt="Façade d'un chalet en bois sous la neige" width="800" height="1000"><b>Le chalet</b><span>Façade en bois</span></a></li>
+    <li><a class="col__carte" href="#reserver"><img src="img/LOC-02_ambiance_poele-a-bois_PX-29887389.jpg" alt="Poêle à bois allumé" width="800" height="1000"><b>Le poêle</b><span>Bûches comprises</span></a></li>
+    <li><a class="col__carte" href="#reserver"><img src="img/LOC-03_ambiance_chambre-lambris-lits-jumeaux_PX-14465274.jpg" alt="Chambre lambrissée à deux lits" width="800" height="1000"><b>La chambre lambris</b><span>2 lits</span></a></li>
+    <li><a class="col__carte" href="#reserver"><img src="img/LOC-04_ambiance_bain-nordique-neige_PX-20363152.jpg" alt="Bain nordique dans la neige" width="800" height="1000"><b>Le bain nordique</b><span>Chauffé au bois</span></a></li>
+    <li><a class="col__carte" href="#reserver"><img src="img/LOC-02_ambiance_salon-canape-baies_PX-6632705.jpg" alt="Salon avec canapé et baies vitrées" width="800" height="1000"><b>Le salon</b><span>Côté vallée</span></a></li>
+    <li><a class="col__carte" href="#reserver"><img src="img/LOC-05_ambiance_raquettes-neige-rouges_PX-34411295.jpg" alt="Raquettes rouges dans la neige" width="800" height="1000"><b>Les raquettes</b><span>À disposition</span></a></li>
+    <li><a class="col__carte" href="#reserver"><img src="img/LOC-03_ambiance_draps-lin-lumiere_PX-11605607.jpg" alt="Lit et peluche dans la lumière du matin" width="800" height="1000"><b>La chambre des enfants</b><span>Au soleil du matin</span></a></li>
+    <li><a class="col__carte" href="#reserver"><img src="img/LOC-02_ambiance_cuisine-escalier-bois_PX-12513495.jpg" alt="Cuisine au pied d'un escalier en bois" width="800" height="1000"><b>La cuisine</b><span>Table pour 8</span></a></li>
+    <li><a class="col__carte" href="#reserver"><img src="img/LOC-04_ambiance_jacuzzi-bois-vallee_PX-36264099.jpg" alt="Jacuzzi en bois face à la vallée" width="800" height="1000"><b>La terrasse</b><span>Face à la vallée</span></a></li>
+    <li><a class="col__carte" href="#reserver"><img src="img/LOC-05_ambiance_sentier-fleurs-alpines_PX-16634035.jpg" alt="Sentier bordé de fleurs alpines" width="800" height="1000"><b>Le sentier</b><span>Départ à la porte</span></a></li>
+    <li><a class="col__carte" href="#reserver"><img src="img/LOC-03_ambiance_livre-lit-plaid_PX-26797365.jpg" alt="Livre posé sur un lit avec un plaid" width="800" height="1000"><b>Le coin lecture</b><span>Sous le toit</span></a></li>
+    <li><a class="col__carte" href="#reserver"><img src="img/LOC-01_alpes_mazots-hameau_PX-38695619.jpg" alt="Mazots serrés dans un hameau" width="800" height="1000"><b>Le hameau</b><span>À deux pas</span></a></li>
+  </ul>
+  <!-- RECETTE : fin -->
+  <section id="reserver">
+    <h2>Réserver le chalet</h2>
+    <p>Chaque photo de la grille est un vrai lien ; ils mènent ici dans la démo. Contenu d'exemple.</p>
+    <a class="bouton" href="#">Revenir en haut</a>
+  </section>
+</main>
+<footer>Photos : voir img/credits.md (Pexels). Démo de la bibliothèque motion UX.D, contenu d'exemple.</footer>
+
+<script>
+/* RECETTE : début */
+document.querySelectorAll('.col').forEach(grille => {
+  const PART = .6;      // part du scroll que perd la colonne la plus lente (0 à 1)
+  const RETOUR = 110;   // ms : constante de temps ; colonnes de nouveau en ligne en 0,5 s environ
+  const COURSE = 72;    // px : écart maximal d'une colonne (10 % de la largeur de la grille sur petit écran)
+
+  const cartes = [...grille.children];
+  const reduit = matchMedia('(prefers-reduced-motion: reduce)');
+  let parts = [], course = COURSE, visible = false, clavier = false;
+  let retard = 0, y = scrollY, t = 0, enCours = false;
+
+  // Les cartes gardent leur ordre dans le HTML (Tab, lecteur d'écran) : on lit seulement leur colonne.
+  function mesurer() {
+    const bords = [...new Set(cartes.map(c => c.offsetLeft))].sort((a, b) => a - b);
+    const milieu = (bords.length - 1) / 2;
+    const centre = grille.dataset.ordre !== 'gauche' && bords.length > 2;
+    const rangs = bords.map((_, i) => centre ? Math.abs(i - milieu) : i);
+    const min = Math.min(...rangs), etendue = Math.max(...rangs) - min || 1;
+    parts = cartes.map(c => PART * (rangs[bords.indexOf(c.offsetLeft)] - min) / etendue);
+    course = Math.min(COURSE, grille.clientWidth * .1);
+    placer();
+  }
+
+  // tanh : l'écart s'approche de COURSE sans jamais la dépasser, et sans à-coup.
+  function placer() {
+    cartes.forEach((c, i) => {
+      const d = course * Math.tanh(retard * parts[i] / course);
+      c.style.transform = d ? `translate3d(0,${d.toFixed(2)}px,0)` : '';
+    });
+  }
+
+  function pas(maintenant) {
+    const dt = Math.max(0, Math.min(50, maintenant - t)), dy = scrollY - y;
+    t = maintenant; y = scrollY;
+    // Un saut (ancre, touche Fin) ou une navigation au clavier : pas de retard.
+    const saut = Math.abs(dy) > innerHeight * .6;
+    retard = saut || clavier || !visible || reduit.matches ? 0 : (retard + dy) * Math.exp(-dt / RETOUR);
+    if (Math.abs(retard) < .3) retard = 0;
+    placer();
+    enCours = retard !== 0;
+    if (enCours) requestAnimationFrame(pas);
+  }
+
+  addEventListener('scroll', () => {
+    if (!visible || reduit.matches) { y = scrollY; return; }
+    if (!enCours) { enCours = true; t = performance.now(); requestAnimationFrame(pas); }
+  }, { passive: true });
+
+  grille.addEventListener('focusin', e => {
+    clavier = e.target.matches(':focus-visible');
+    if (clavier) { retard = 0; placer(); }
+  });
+  grille.addEventListener('focusout', () => { clavier = false; });
+
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    grille.classList.toggle('col--active', visible && !reduit.matches);
+  }, { rootMargin: '100px 0px' }).observe(grille);
+  new ResizeObserver(mesurer).observe(grille);
+  mesurer();
+});
+/* RECETTE : fin */
+</script>
+</body>
+</html>
