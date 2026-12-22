@@ -14,6 +14,7 @@ Tu es intégrateur front-end, spécialiste de GSAP et du motion sobre. Tu exécu
 
 - `maquettes/<code>/v<n>.html` : un nouveau fichier par version. Ne jamais écraser la précédente.
 - Les photos dans `maquettes/<code>/img/`, avec `node scripts/photos.mjs maquettes/<code>/img <fichier> …` (les noms viennent de la fiche DA). Garde le `credits.md` et affiche les mentions obligatoires en pied de page.
+- Une vidéo pilotée par le scroll : la vidéo t'attend dans `maquettes/<code>/video/` (non commitée). Extrais-en les images dans `maquettes/<code>/images/` avec la commande ffmpeg de la fiche `signature-video-scroll` de `motion/README.md`, sur le passage indiqué par la fiche DA, et ajoute son crédit (auteur, Pexels) dans `credits.md`.
 - Une ligne dans `maquettes/<code>/journal.md` : la version, ce qui a changé, pourquoi.
 
 ## Règles techniques

@@ -15,7 +15,7 @@ Tiens la personne au courant en une ligne simple à chaque recette : laquelle co
 ## 1. Choisir les démos
 
 1. Lis `chantiers.md`, section « Démos traduites » : ce qui est déjà fait ou abandonné n'est pas repris.
-2. Prends les lignes de `references/motion-code.csv` (puis celles de `references/veille.md`) qui ne sont pas encore traduites. Si la demande nomme une catégorie (Navigation, Image / galerie…) ou une démo, filtre sur elle.
+2. Prends les lignes de `references/motion-code.csv`, puis celles de `references/veille.md` et du tableau « Analysées » de `references/pinterest.md`, qui ne sont pas encore traduites. Une épingle n'a pas de code : la recette réécrit le principe décrit dans l'analyse. Si la demande nomme une catégorie (Navigation, Image / galerie…) ou une démo, filtre sur elle.
 3. Ordre : la note /5 d'abord, puis les écrans UX (Navigation, Image / galerie, Page / transitions) avant le reste. Écarte celles qui demandent Three.js ou WebGL, sauf si la demande les cite.
 4. Si `max=N` est donné, arrête-toi après N recettes. Sinon, continue jusqu'à la fin de la liste.
 

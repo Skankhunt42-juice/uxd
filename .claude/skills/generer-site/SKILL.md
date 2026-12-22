@@ -24,11 +24,14 @@ Tiens la personne au courant en une ligne simple à chaque étape : ce qui comme
 
 Lance l'agent avec : le code, le brief, et la consigne d'écrire `directions.md` puis `fiche-da.md`. Vérifie à son retour que la fiche DA contient une idée en une phrase, un seul effet signature et une liste fermée de tokens. Sinon, relance-le une fois avec ce qui manque.
 
+**Si la fiche DA prévoit une vidéo** : c'est toi qui la télécharges (les agents n'ont pas accès au Drive). Prends son identifiant dans la fiche DA ou dans `references/videos/README.md`, télécharge-la avec l'outil Google Drive (`download_file_content`), puis copie le fichier reçu dans `maquettes/<code>/video/<nom>.mp4` (dossier non commité). Le connecteur refuse les fichiers de plus de 10 Mo : si la vidéo choisie est trop lourde, relance le directeur artistique une fois en lui demandant une vidéo marquée « téléchargeable ». Dis à l'intégrateur où est la vidéo.
+
 ## 2. Boucle de production (1 tour par défaut, 3 au plus)
 
 Pour n = 1 jusqu'au nombre de tours :
 
 1. **`integrateur`** : écrire `v<n>.html` à partir de la fiche DA. À partir du tour 2, lui donner aussi `critique-v<n-1>.md`.
+   Lis la fin de son rapport et `journal.md` : s'il signale un doute de direction (photo qui ne marche pas, contraste, idée qui ne passe pas en page), envoie ce doute au **`directeur-artistique`**, qui tranche et met à jour `fiche-da.md`. L'intégrateur reprend alors sa page avec la fiche corrigée (une fois au plus par tour). Un doute de code (bug, réglage) reste chez l'intégrateur.
 2. **`verificateur`** : vérifier `v<n>.html`. Tant qu'il reste des bloquants, renvoyer à l'intégrateur (2 allers-retours au plus dans un même tour).
 3. **`critique`** : écrire `critique-v<n>.md` avec une note sur 10.
 4. Si la note atteint 8/10, ou si c'était le dernier tour prévu, sortir de la boucle. Si le critique dit que le problème vient de la direction, sortir aussi : on ne corrige pas une mauvaise idée par du code.
