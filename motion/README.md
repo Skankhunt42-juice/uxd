@@ -27,8 +27,9 @@ Chaque `demo.html` suit le même plan :
 | [`micro-panneau-lateral`](micro-panneau-lateral/demo.html) | validée (21.12.2026) | UX · réservation | 1 micro-interaction | Panneau qui glisse depuis la droite (0,45 s), page inactive derrière, Échap ferme | Rien |
 | [`micro-carte-plein-ecran`](micro-carte-plein-ecran/demo.html) | validée (21.12.2026) | UX · galerie | 1 micro-interaction | La photo d'une carte grandit jusqu'au plein écran sans se déformer (transform seul), et revient | Rien |
 | [`ux-choix-chambre`](ux-choix-chambre/demo.html) | validée (21.12.2026) | UX · réservation | 1 micro-interaction | Choix de chambre façon garage de jeu : gros aperçu, caractéristiques en jauges, rangée de chambres en bas, états disponible / complet, flèches du clavier | Rien |
+| [`ux-calendrier-dispo`](ux-calendrier-dispo/demo.html) | à valider | UX · réservation | 1 micro-interaction | Calendrier de disponibilités façon carte de jeu : l'arrivée choisie, seules les cases de départ possibles restent allumées ; cadre à coins qui suit la case ; nuits qui s'allument une à une ; total en CHF | Rien |
 
-Toutes passent `npm run verifier` sans bloquant (ordinateur, mobile, mouvement réduit). Les quatre recettes UX passent aussi `node scripts/interactions.mjs` (clics, flèches, Échap, focus).
+Toutes passent `npm run verifier` sans bloquant (ordinateur, mobile, mouvement réduit). Les cinq recettes UX passent aussi `node scripts/interactions.mjs` (clics, flèches, Échap, focus).
 
 ## Fiches
 
@@ -77,6 +78,16 @@ Toutes passent `npm run verifier` sans bloquant (ordinateur, mobile, mouvement r
 - **Mouvement** : fondu de la fiche, lignes qui montent de 10 px l'une après l'autre (25 ms d'écart), jauges en `scaleX`. Tout tient sous 450 ms, avec `--duree: .35s`.
 - **Paramètres** : `--v` (0 à 1) sur chaque jauge, rapporté à la plus grande chambre de la liste ; `data-etat="libre"` ou `"complet"` sur la plaque et sur la fiche.
 - **Pièges** : les plaques n'ont pas de photo, car une photo ne sert qu'une fois par page. Sur mobile, la rangée passe sous le titre et défile seule à l'horizontale : la page ne bouge jamais. Les jauges ne montrent que des faits (m², personnes), jamais une note inventée (« calme », « vue »).
+
+### ux-calendrier-dispo : calendrier de disponibilités façon carte de jeu
+
+- **Ce qui vient des jeux** : la portée de déplacement d'un jeu de tactique. Une fois l'arrivée choisie, seules les cases de départ possibles restent allumées, les autres s'éteignent (durée minimale, nuit complète sur le chemin). Un cadre à coins glisse de case en case comme une sélection de niveau, et les nuits du séjour s'allument l'une après l'autre (15 ms d'écart, 14 au plus).
+- **Ce qui reste du web** : chaque case est un bouton, un seul arrêt de Tab sur le calendrier, flèches, Début / Fin (semaine), Page préc. / Page suiv. (mois). Un clic ou un toucher suffit : rien à viser ni à attendre. Le cadre sert d'indicateur de focus.
+- **Une case = une nuit** : un jour complet peut quand même être le jour du départ, si la nuit d'avant est libre. Le prix affiché est celui de la nuit (week-end = nuits du vendredi et du samedi).
+- **Messages** : toute date refusée dit pourquoi, dans une zone `aria-live` (« La nuit du 15.01.2027 est complète : partez le 15.01.2027 au plus tard »). « Réserver ces dates » affiche « aucune demande n'est envoyée » ; dans un site, il ouvre `micro-panneau-lateral` avec les dates remplies.
+- **Paramètres** (attributs de la section) : `data-debut="2027-01"`, `data-mois="3"`, `data-minimum="2"`, `data-prix`, `data-prix-weekend`, `data-complet` (plages `aaaa-mm-jj..aaaa-mm-jj` séparées par des virgules), `data-aujourdhui` (facultatif, pour figer la démo). 2 mois visibles sur ordinateur, 1 sur mobile (`--n` sur `.cal__piste`).
+- **Mouvement** : glissement de mois en `transform` (0,4 s), calques de couleur en `opacity`. Rien d'autre ne bouge.
+- **Pièges** : sur mobile, le résumé est sous le calendrier ; dans un site, une barre de réservation collante peut porter le total. Les jours sont générés par le script : sans JavaScript, un message invite à écrire. Prix et disponibilités toujours marqués « exemple ».
 
 ## Ajouter une recette
 

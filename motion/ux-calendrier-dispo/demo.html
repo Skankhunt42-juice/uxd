@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recette · Calendrier de disponibilités façon carte de jeu</title>
+<style>
+/* TOKENS : à remplacer par ceux de la fiche DA */
+:root{--fond:#f3efe8;--encre:#191a17;--accent:#b5652b;--titre:Georgia,"Times New Roman",serif;--texte:system-ui,-apple-system,"Segoe UI",sans-serif;--courbe:cubic-bezier(.22,1,.36,1);--duree:.35s;--rayon:0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.55 var(--texte);overflow-x:clip}
+h1,h2{font:400 clamp(32px,4.5vw,56px)/1.05 var(--titre);margin:0 0 .4em}
+.intro{padding:10vh 6vw;max-width:70ch}
+.bouton{min-height:44px;min-width:44px;padding:0 20px;border:1px solid currentColor;border-radius:var(--rayon);background:transparent;color:inherit;font:inherit;cursor:pointer}
+.bouton--plein{background:var(--accent);border-color:var(--accent);color:var(--fond)}
+.bouton:disabled{opacity:.3;cursor:default}
+.bouton:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+footer{padding:4vh 6vw;font-size:13px;opacity:.7}
+
+/* RECETTE : début */
+.cal{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start;padding:8vh 4vw}
+.cal__tete{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+.cal__tete h2{margin:0;font-size:clamp(28px,3vw,40px)}
+.cal__nav{display:flex;gap:8px}
+.cal__legende{display:flex;flex-wrap:wrap;gap:6px 18px;margin:16px 0 0;padding:0;list-style:none;font-size:13px;opacity:.75}
+.cal__legende span{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px;border:1px solid color-mix(in srgb,var(--encre) 25%,transparent)}
+
+/* La fenêtre montre 2 mois (1 sur mobile) ; la piste glisse d'un mois à l'autre, en transform seulement */
+.cal__fenetre{position:relative;overflow:hidden;padding:4px;margin:-4px}
+/* Le cadre à coins sert d'indicateur de focus : pas de second contour */
+.cal__jour:focus-visible{outline:none}
+.cal__piste{--n:2;--g:40px;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - (var(--n) - 1) * var(--g)) / var(--n));gap:var(--g);align-items:start;
+  transform:translateX(calc(var(--m,0) * -1 * (100% + var(--g)) / var(--n)));transition:transform .4s var(--courbe)}
+.cal__mois h3{margin:0 0 10px;font:400 22px/1.2 var(--titre)}
+.cal__mois h3::first-letter{text-transform:uppercase}
+.cal table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:3px}
+.cal th{padding:0 0 6px;font-size:12px;font-weight:400;opacity:.55}
+.cal td{padding:0}
+
+/* Une case = une nuit. Le fond de couleur est un calque dont seule l'opacité change */
+.cal__jour{position:relative;isolation:isolate;display:grid;place-content:center;width:100%;aspect-ratio:1;min-height:44px;padding:0;border:0;border-radius:var(--rayon);background:transparent;color:inherit;font:inherit;cursor:pointer;transition:opacity .2s}
+.cal__jour::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--accent);opacity:0;transition:opacity .2s var(--courbe);transition-delay:calc(var(--k,0) * 15ms)}
+.cal__num{font:400 18px/1 var(--titre)}
+.cal__prix{margin-top:4px;font-size:11px;line-height:1;opacity:.6}
+.cal__jour.est-complet{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--encre) 14%,transparent) 0 1px,transparent 1px 6px)}
+.cal__jour.est-complet .cal__num{opacity:.45}
+.cal__jour.est-passe{opacity:.2;cursor:default}
+/* Arrivée choisie : seules les cases de départ possibles restent allumées, comme une portée de déplacement */
+.cal__jour.est-hors{opacity:.28}
+.cal__jour.est-apercu::before{opacity:.1;transition-delay:0s}
+.cal__jour.est-entre::before{opacity:.18}
+.cal__jour.est-arrivee::before,.cal__jour.est-depart::before{opacity:1;transition-delay:0s}
+.cal__jour.est-arrivee,.cal__jour.est-depart{color:var(--fond);opacity:1}
+.cal__jour.est-arrivee .cal__prix,.cal__jour.est-depart .cal__prix{opacity:.85}
+.cal__jour.est-arrivee .cal__num,.cal__jour.est-depart .cal__num{opacity:1}
+
+/* Le curseur : un cadre à coins qui glisse de case en case, comme une sélection de niveau */
+.cal__cadre{position:absolute;left:0;top:0;z-index:2;pointer-events:none;opacity:0;transition:transform .2s var(--courbe),opacity .15s;
+  background:linear-gradient(var(--encre),var(--encre)) 0 0/12px 2px,linear-gradient(var(--encre),var(--encre)) 0 0/2px 12px,
+    linear-gradient(var(--encre),var(--encre)) 100% 0/12px 2px,linear-gradient(var(--encre),var(--encre)) 100% 0/2px 12px,
+    linear-gradient(var(--encre),var(--encre)) 0 100%/12px 2px,linear-gradient(var(--encre),var(--encre)) 0 100%/2px 12px,
+    linear-gradient(var(--encre),var(--encre)) 100% 100%/12px 2px,linear-gradient(var(--encre),var(--encre)) 100% 100%/2px 12px;background-repeat:no-repeat}
+.cal__cadre.est-visible{opacity:1}
+
+/* Le résumé du séjour */
+.cal__resume{position:sticky;top:24px;padding:24px;border:1px solid color-mix(in srgb,var(--encre) 18%,transparent)}
+.cal__resume h3{margin:0 0 14px;font:400 24px/1.2 var(--titre)}
+.cal__resume dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0 0 18px;font-size:15px}
+.cal__resume dt{opacity:.6}
+.cal__resume dd{margin:0;text-align:right}
+.cal__total{margin:0 0 4px;padding-top:14px;border-top:1px solid color-mix(in srgb,var(--encre) 18%,transparent);font:400 30px/1.1 var(--titre)}
+.cal__note{margin:0 0 18px;font-size:13px;opacity:.6}
+.cal__actions{display:flex;flex-wrap:wrap;gap:8px}
+.cal__consigne{min-height:3em;margin:14px 0 0;font-size:14px}
+
+@media (max-width:800px){
+  .cal{grid-template-columns:1fr;padding:6vh 4vw}
+  .cal__piste{--n:1;--g:16px}
+  .cal__resume{position:static}
+}
+@media (prefers-reduced-motion:reduce){.cal *,.cal *::before{transition-duration:0s!important;transition-delay:0s!important}}
+/* RECETTE : fin */
+</style>
+</head>
+<body>
+<main id="contenu">
+  <section class="intro">
+    <h1>Calendrier de disponibilités façon carte de jeu</h1>
+    <p>Comme la carte d'un jeu de tactique : choisissez une arrivée, et seules les cases de départ possibles restent allumées. Les nuits du séjour s'allument ensuite une à une. Au clavier : flèches, Début, Fin, Page préc. et Page suiv.</p>
+  </section>
+
+<!-- RECETTE : début -->
+<section class="cal" id="calendrier" aria-labelledby="cal-titre"
+  data-debut="2027-01" data-mois="3" data-minimum="2" data-prix="290" data-prix-weekend="340"
+  data-complet="2027-01-01..2027-01-03,2027-01-15..2027-01-17,2027-01-23..2027-01-24,2027-01-30..2027-01-31,2027-02-06..2027-02-14,2027-02-20..2027-02-21,2027-03-05..2027-03-07,2027-03-19..2027-03-21">
+  <div>
+    <div class="cal__tete">
+      <h2 id="cal-titre">Vos dates</h2>
+      <div class="cal__nav">
+        <button class="bouton cal__prec" type="button" aria-label="Mois précédent">←</button>
+        <button class="bouton cal__suiv" type="button" aria-label="Mois suivant">→</button>
+      </div>
+    </div>
+    <div class="cal__fenetre">
+      <div class="cal__piste"></div>
+      <span class="cal__cadre" aria-hidden="true"></span>
+    </div>
+    <ul class="cal__legende">
+      <li><span></span>Libre, prix de la nuit en CHF</li>
+      <li><span style="background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--encre) 30%,transparent) 0 1px,transparent 1px 4px)"></span>Complet</li>
+      <li><span style="background:var(--accent);border-color:var(--accent)"></span>Votre séjour</li>
+    </ul>
+    <noscript><p>Le calendrier demande JavaScript. Écrivez-nous vos dates, nous vous répondons.</p></noscript>
+  </div>
+
+  <aside class="cal__resume" aria-label="Votre séjour">
+    <h3>Votre séjour</h3>
+    <dl>
+      <dt>Arrivée</dt><dd data-r="arrivee">—</dd>
+      <dt>Départ</dt><dd data-r="depart">—</dd>
+      <dt>Nuits</dt><dd data-r="nuits">—</dd>
+    </dl>
+    <p class="cal__total" data-r="total">CHF —</p>
+    <p class="cal__note">Prix et disponibilités : exemple. Séjour de 2 nuits au minimum.</p>
+    <div class="cal__actions">
+      <button class="bouton bouton--plein" type="button" data-r="reserver" hidden>Réserver ces dates</button>
+      <button class="bouton" type="button" data-r="effacer" hidden>Effacer</button>
+    </div>
+    <p class="cal__consigne" aria-live="polite">Choisissez votre arrivée.</p>
+  </aside>
+</section>
+<!-- RECETTE : fin -->
+
+  <section class="intro">
+    <h2>Après le choix</h2>
+    <p>Dans un site, « Réserver ces dates » ouvre le panneau de réservation (recette <code>micro-panneau-lateral</code>) avec les dates déjà remplies. Ici, la démo l'indique seulement : aucune demande n'est envoyée.</p>
+  </section>
+</main>
+<footer>Démo de la bibliothèque motion UX.D : prix et disponibilités d'exemple.</footer>
+
+<script>
+/* RECETTE : début */
+{
+  const cal = document.getElementById('calendrier');
+  const D = cal.dataset;
+  const piste = cal.querySelector('.cal__piste');
+  const fenetre = cal.querySelector('.cal__fenetre');
+  const cadre = cal.querySelector('.cal__cadre');
+  const prec = cal.querySelector('.cal__prec');
+  const suiv = cal.querySelector('.cal__suiv');
+  const r = nom => cal.querySelector(`[data-r="${nom}"]`);
+  const consigne = cal.querySelector('.cal__consigne');
+  const doux = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Dates à midi, pour ne jamais tomber sur un changement d'heure
+  const jour = (a, m, j) => new Date(a, m, j, 12);
+  const plus = (d, n) => jour(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const deIso = t => { const [a, m, j] = t.split('-').map(Number); return jour(a, m - 1, j); };
+  const court = d => `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}.${d.getFullYear()}`;
+  const chf = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "'");
+  const nuitsEntre = (a, b) => Math.round((b - a) / 864e5);
+  const fmtMois = new Intl.DateTimeFormat('fr-CH', { month: 'long', year: 'numeric' });
+  const fmtLong = new Intl.DateTimeFormat('fr-CH', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+
+  // Paramètres
+  const [an0, m0] = D.debut.split('-').map(Number);
+  const NB = +D.mois || 3;
+  const MIN = +D.minimum || 1;
+  const prix = d => (d.getDay() === 5 || d.getDay() === 6) ? +(D.prixWeekend || D.prix) : +D.prix; // nuits du vendredi et du samedi
+  const complet = new Set();
+  (D.complet || '').split(',').filter(Boolean).forEach(p => {
+    const [a, b] = p.trim().split('..');
+    for (let d = deIso(a), fin = deIso(b || a); d <= fin; d = plus(d, 1)) complet.add(iso(d));
+  });
+  const maintenant = new Date();
+  const auj = D.aujourdhui ? deIso(D.aujourdhui) : jour(maintenant.getFullYear(), maintenant.getMonth(), maintenant.getDate());
+  const premier = jour(an0, m0 - 1, 1);
+  const dernier = jour(an0, m0 - 1 + NB, 0);
+  const moisDe = d => (d.getFullYear() - an0) * 12 + d.getMonth() - (m0 - 1);
+
+  // Construction des mois
+  const boutons = new Map();
+  const mois = [];
+  const JOURS = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
+  for (let k = 0; k < NB; k++) {
+    const d1 = jour(an0, m0 - 1 + k, 1);
+    const n = jour(an0, m0 + k, 0).getDate();
+    const decalage = (d1.getDay() + 6) % 7;
+    const bloc = document.createElement('div');
+    bloc.className = 'cal__mois';
+    let html = `<h3 id="cal-m${k}">${fmtMois.format(d1)}</h3><table role="grid" aria-labelledby="cal-m${k}"><thead><tr>`
+      + JOURS.map(j => `<th scope="col" aria-label="${j}">${j[0].toUpperCase()}</th>`).join('') + '</tr></thead><tbody><tr>';
+    for (let c = 0; c < decalage; c++) html += '<td></td>';
+    for (let j = 1; j <= n; j++) {
+      const d = jour(an0, m0 - 1 + k, j);
+      html += `<td><button class="cal__jour" type="button" tabindex="-1" data-date="${iso(d)}"><span class="cal__num">${j}</span><span class="cal__prix" aria-hidden="true">${complet.has(iso(d)) ? '—' : prix(d)}</span></button></td>`;
+      if ((decalage + j) % 7 === 0 && j < n) html += '</tr><tr>';
+    }
+    bloc.innerHTML = html + '</tr></tbody></table>';
+    piste.append(bloc);
+    mois.push(bloc);
+    bloc.querySelectorAll('.cal__jour').forEach(b => boutons.set(b.dataset.date, b));
+  }
+
+  // État
+  let arrivee = null, depart = null, survol = null;
+  let focus = auj > premier && auj <= dernier ? auj : premier;
+  let debut = 0;
+  const visibles = () => parseInt(getComputedStyle(piste).getPropertyValue('--n')) || 1;
+
+  function nuitPleine(a, d) { // première nuit complète entre l'arrivée et la veille du départ
+    for (let x = a; x < d; x = plus(x, 1)) if (complet.has(iso(x))) return x;
+    return null;
+  }
+  const peutArriver = d => d >= auj && !complet.has(iso(d));
+  const peutPartir = d => arrivee && d > arrivee && nuitsEntre(arrivee, d) >= MIN && !nuitPleine(arrivee, d);
+  const total = (a, d) => { let s = 0; for (let x = a; x < d; x = plus(x, 1)) s += prix(x); return s; };
+
+  function peindre() {
+    const choixDepart = arrivee && !depart;
+    const apercu = choixDepart && survol && peutPartir(survol) ? survol : null;
+    for (const [cle, b] of boutons) {
+      const d = deIso(cle);
+      const passe = d < auj, plein = complet.has(cle);
+      const estArr = arrivee && cle === iso(arrivee), estDep = depart && cle === iso(depart);
+      const entre = arrivee && depart && d > arrivee && d < depart;
+      const hors = choixDepart && d > arrivee && !peutPartir(d);
+      b.classList.toggle('est-passe', passe);
+      b.classList.toggle('est-complet', plein);
+      b.classList.toggle('est-arrivee', !!estArr);
+      b.classList.toggle('est-depart', !!estDep);
+      b.classList.toggle('est-entre', !!entre);
+      b.classList.toggle('est-apercu', !!(apercu && d > arrivee && d < apercu));
+      b.classList.toggle('est-hors', !!hors);
+      b.style.setProperty('--k', entre ? Math.min(nuitsEntre(arrivee, d), 14) : 0);
+      let texte = `${fmtLong.format(d)}, ${passe ? 'passé' : plein ? 'complet' : `libre, CHF ${prix(d)}.– la nuit`}`;
+      if (estArr) texte += ', arrivée';
+      if (estDep) texte += ', départ';
+      if (choixDepart && d > arrivee) texte += peutPartir(d) ? ', départ possible' : ', départ impossible';
+      b.setAttribute('aria-label', texte);
+      b.setAttribute('aria-pressed', String(!!(estArr || estDep)));
+    }
+    r('arrivee').textContent = arrivee ? court(arrivee) : '—';
+    r('depart').textContent = depart ? court(depart) : '—';
+    r('nuits').textContent = arrivee && depart ? nuitsEntre(arrivee, depart) : '—';
+    r('total').textContent = arrivee && depart ? `CHF ${chf(total(arrivee, depart))}.–` : 'CHF —';
+    r('reserver').hidden = !depart;
+    r('effacer').hidden = !arrivee;
+  }
+
+  const dire = t => { consigne.textContent = t; };
+
+  function choisir(d) {
+    if (arrivee && !depart && d > arrivee) {
+      if (peutPartir(d)) {
+        depart = d;
+        dire(`Du ${court(arrivee)} au ${court(d)} : ${nuitsEntre(arrivee, d)} nuits.`);
+      } else {
+        const p = nuitPleine(arrivee, d);
+        dire(p ? `La nuit du ${court(p)} est complète : partez le ${court(p)} au plus tard.`
+               : `${MIN} nuits au minimum : partez le ${court(plus(arrivee, MIN))} ou plus tard.`);
+      }
+    } else if (d < auj) dire('Cette date est passée.');
+    else if (complet.has(iso(d))) dire(`La nuit du ${court(d)} est complète : choisissez une autre arrivée.`);
+    else { arrivee = d; depart = null; dire(`Arrivée le ${court(d)}. Choisissez le départ.`); }
+    peindre();
+  }
+
+  // Le cadre suit la case visée (souris, doigt ou clavier)
+  function cadrer(b) {
+    if (!b) return cadre.classList.remove('est-visible');
+    const f = fenetre.getBoundingClientRect(), c = b.getBoundingClientRect();
+    const premiere = !cadre.classList.contains('est-visible');
+    if (premiere) cadre.style.transition = 'none';
+    cadre.style.width = c.width + 6 + 'px';
+    cadre.style.height = c.height + 6 + 'px';
+    cadre.style.transform = `translate(${c.left - f.left - 3}px, ${c.top - f.top - 3}px)`;
+    cadre.classList.add('est-visible');
+    if (premiere) { cadre.getBoundingClientRect(); cadre.style.transition = ''; }
+  }
+
+  // La piste montre les mois debut … debut + n - 1 ; les autres sont inertes
+  function appliquer() {
+    const n = visibles();
+    debut = Math.max(0, Math.min(debut, NB - n));
+    const avant = piste.style.getPropertyValue('--m');
+    piste.style.setProperty('--m', debut);
+    mois.forEach((m, k) => { m.inert = k < debut || k >= debut + n; });
+    prec.disabled = debut === 0;
+    suiv.disabled = debut >= NB - n;
+    // Le jour qui reçoit Tab doit rester dans un mois visible
+    const mf = moisDe(focus);
+    if (mf < debut || mf >= debut + n) focus = jour(an0, m0 - 1 + debut, 1);
+    boutons.forEach((b, cle) => { b.tabIndex = cle === iso(focus) ? 0 : -1; });
+    if (avant !== '' && avant !== String(debut) && doux) cadre.classList.remove('est-visible');
+  }
+
+  function montrerMois(k) {
+    const n = visibles();
+    if (k < debut) debut = k; else if (k > debut + n - 1) debut = k - n + 1;
+    appliquer();
+  }
+
+  function viser(d, avecFocus) {
+    if (d < premier) d = premier;
+    if (d > dernier) d = dernier;
+    focus = d;
+    montrerMois(moisDe(d));
+    const b = boutons.get(iso(d));
+    boutons.forEach(x => { x.tabIndex = x === b ? 0 : -1; });
+    if (avecFocus) b.focus({ preventScroll: true });
+  }
+
+  piste.addEventListener('click', e => {
+    const b = e.target.closest('.cal__jour');
+    if (b) choisir(deIso(b.dataset.date));
+  });
+  piste.addEventListener('mouseover', e => {
+    const b = e.target.closest('.cal__jour');
+    if (!b) return;
+    survol = deIso(b.dataset.date);
+    cadrer(b);
+    peindre();
+  });
+  fenetre.addEventListener('mouseleave', () => {
+    const actif = document.activeElement.closest?.('.cal__jour');
+    survol = actif ? deIso(actif.dataset.date) : null;
+    cadrer(actif && cal.contains(actif) ? actif : null);
+    peindre();
+  });
+  piste.addEventListener('focusin', e => {
+    const b = e.target.closest('.cal__jour');
+    if (!b) return;
+    focus = survol = deIso(b.dataset.date);
+    boutons.forEach(x => { x.tabIndex = x === b ? 0 : -1; });
+    cadrer(b);
+    peindre();
+  });
+  piste.addEventListener('focusout', e => {
+    if (!piste.contains(e.relatedTarget) && !fenetre.matches(':hover')) { survol = null; cadrer(null); peindre(); }
+  });
+  piste.addEventListener('keydown', e => {
+    const b = e.target.closest('.cal__jour');
+    if (!b) return;
+    const d = deIso(b.dataset.date);
+    const rang = (d.getDay() + 6) % 7;
+    const pas = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7, Home: -rang, End: 6 - rang }[e.key];
+    let cible;
+    if (pas !== undefined) cible = plus(d, pas);
+    else if (e.key === 'PageUp' || e.key === 'PageDown') {
+      const m = d.getMonth() + (e.key === 'PageDown' ? 1 : -1);
+      cible = jour(d.getFullYear(), m, Math.min(d.getDate(), jour(d.getFullYear(), m + 1, 0).getDate()));
+    } else return;
+    e.preventDefault();
+    viser(cible, true);
+  });
+  piste.addEventListener('transitionend', e => {
+    if (e.target !== piste) return;
+    const b = boutons.get(iso(survol || focus));
+    if (b && (fenetre.matches(':hover') || piste.contains(document.activeElement))) cadrer(b);
+  });
+
+  // Au bout de la plage, le bouton devient inactif : le focus passe à l'autre plutôt que de se perdre
+  prec.addEventListener('click', () => { debut--; appliquer(); if (prec.disabled) suiv.focus(); });
+  suiv.addEventListener('click', () => { debut++; appliquer(); if (suiv.disabled) prec.focus(); });
+  r('effacer').addEventListener('click', () => {
+    arrivee = depart = null;
+    peindre();
+    dire('Dates effacées. Choisissez votre arrivée.');
+    viser(focus, true);
+  });
+  // Maquette : on n'envoie rien, et on le dit
+  r('reserver').addEventListener('click', () => dire(`Du ${court(arrivee)} au ${court(depart)}. Démo : aucune demande n'est envoyée.`));
+  addEventListener('resize', () => { appliquer(); cadrer(null); });
+
+  appliquer();
+  peindre();
+}
+/* RECETTE : fin */
+</script>
+</body>
+</html>
