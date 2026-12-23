@@ -1,31 +1,32 @@
 # UX.D : règles du projet
 
-Laboratoire d'agents qui génèrent des sites web premium pour le Valais (vin, chalets, hôtels et spas de montagne). Les clients sont fictifs, les maquettes sont des pages HTML autonomes. Le projet est en phase d'expérimentation : on cherche des automatismes qui produisent un bon site **sans direction donnée au départ**. Toute session lit ce fichier en premier.
+Laboratoire d'agents qui génèrent des sites web premium pour le Valais (vin, chalets, hôtels et spas de montagne). Les clients sont fictifs, ou réels pour une refonte de leur site (`briefs/_modele-refonte.md`). Les maquettes sont des pages HTML autonomes. Le projet est en phase d'expérimentation : on cherche des automatismes qui produisent un bon site **sans direction donnée au départ**. Toute session lit ce fichier en premier.
 
 ## Ce qui est obligatoire, ce qui est libre
 
 **Obligatoire, pour chaque site :**
 
-- `design/grille.md` : la note sur 10 et ses bloquants.
+- `design/gout.md` : le goût du propriétaire (appels à l'action originaux, site fondu dans ses photos, vivant, peu d'interface, facile). Il passe avant tout le reste.
+- `design/grille.md` : la note sur 10, ses bloquants et ses plafonds de goût.
 - `design/regles-motion.md` : le budget de motion.
 - `npm run verifier` : aucun site n'est livré sans son rapport. Si la page a un menu, un panneau ou des cartes qui s'ouvrent, `npm run interactions` en plus.
 - Une fiche DA (`maquettes/<code>/fiche-da.md`) écrite **avant** le code, avec ses propres tokens. Le site ne s'en écarte pas.
 
 **Libre :**
 
-- La direction artistique : idée, palette, typo, effet signature. Le directeur artistique l'invente.
+- La direction artistique : idée, palette, typo, fil et moments wahou. Le directeur artistique l'invente.
 - Les fiches `design/location/DESIGN.md` et `design/viticole/DESIGN.md` : des points de départ possibles, pas des règles. Une direction peut les suivre, les détourner ou les ignorer, à condition de le dire dans la fiche DA.
 - Les skills GitHub et les références : des conseils.
 
 Une demande qui contredit le budget de motion n'est pas appliquée en silence : dis ce qu'elle remplacerait, et laisse trancher.
 
-## Le budget fixe d'une page
+## Le budget d'une page
 
-Le budget ne grossit jamais. Ajouter un effet, c'est en retirer un autre.
+Revu le 23.12.2026 : un seul effet rendait les pages sages. Détail dans `design/regles-motion.md`.
 
-- **1 effet signature** par page, au service de l'idée de la fiche DA.
-- **2 sections épinglées au plus**, signature comprise, et **3 écrans de scroll captif au plus** au total.
-- **1 seule recette d'apparition** (reveal) pour toute la page.
+- **Un fil** : tout ce qui bouge sert la même idée. **3 moments wahou au plus**, répartis dans la page.
+- **2 sections épinglées au plus** et **3 écrans de scroll captif au plus** au total : ces limites gardent le scroll confortable.
+- **1 famille d'apparition** (reveal) pour toute la page.
 - **Aucun recalage automatique du scroll** : la page ne déplace jamais le scroll de l'utilisateur.
 - Les tokens de la fiche DA seulement : aucune couleur, police, rayon ou durée en dehors.
 
@@ -50,10 +51,10 @@ La boucle 2 → 3 → 4 tourne 1 fois par défaut (`tours=2` ou `tours=3` pour p
 
 ## Conventions
 
-- Motion : les recettes testées sont dans `motion/` (catalogue `motion/README.md`). On copie une recette plutôt que de réinventer l'effet.
+- Motion : les recettes testées sont dans `motion/` (catalogue `motion/README.md`). On part d'une recette quand elle sert l'idée ; quand rien ne convient, on invente, avec les mêmes tests. La bibliothèque est un plancher, pas un plafond.
 - Français d'abord, puis allemand et anglais. Prix « CHF 1'250.– », dates « 14.12.2026 », altitudes « 1'466 m ».
 - Aucun avis, chiffre ou label inventé présenté comme réel : le marquer « exemple ».
-- Photos : choisir dans `references/mediatheque.csv` (291 fichiers, colonnes Domaine, Sous-thème, Lieu, Sujet, Licence), puis `node scripts/photos.mjs maquettes/<code>/img <fichier> …`. Le script écrit aussi `credits.md`. Une photo sert une seule fois par page. Les vidéos : `references/videos/README.md` (planches, identifiants Drive, celles que la chaîne peut télécharger).
+- Photos : choisir dans `references/mediatheque.csv` (291 fichiers, colonnes Domaine, Sous-thème, Lieu, Sujet, Licence), puis `node scripts/photos.mjs maquettes/<code>/img <fichier> …`. Le script écrit aussi `credits.md`. Une photo sert une seule fois par page. Les vidéos : `references/videos/README.md` (planches, identifiants Drive, celles que la chaîne peut télécharger). Client réel : ses photos viennent de son site (`node scripts/photos-site.mjs`), dans un code `REEL-…` dont les photos ne sont jamais commitées.
 - Jamais d'image de valais.ch, ni du dossier `99_References-internes_NE-PAS-PUBLIER`.
 - Chaque version d'un site garde son fichier (`v1.html`, `v2.html`…) et une ligne dans `maquettes/<code>/journal.md`.
 - Une session cloud est effacée après inactivité : commiter et pousser à la fin de chaque essai.

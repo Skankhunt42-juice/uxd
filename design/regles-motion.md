@@ -4,12 +4,13 @@ Elles valent pour tous les secteurs et toutes les directions. Les durées et les
 
 ## Le budget
 
-- **1 effet signature** : le seul moment « wahou » de la page. Il illustre l'idée de la fiche DA.
-- **2 sections épinglées au plus** (signature comprise) et **3 écrans de scroll captif au plus** au total.
-- **1 recette d'apparition** pour toute la page (par exemple : montée de 24 px et fondu, 800 ms).
-- **3 micro-interactions au plus** (survol de carte, bouton, ouverture de panneau). Elles restent sous 450 ms.
+Revu le 23.12.2026 à la demande du propriétaire : un seul effet rendait les pages sages. La page doit être vivante, mais le scroll reste confortable.
 
-Pour ajouter un effet, retirer d'abord un effet du même rang.
+- **Un fil** : tout ce qui bouge raconte la même chose (la journée qui passe, la montée, la saison…). Un effet sans lien avec le fil est retiré, même s'il est beau.
+- **3 moments wahou au plus**, répartis dans la page (pas deux à la suite). Chacun est écrit dans la fiche DA avec la recette utilisée ou « nouvelle recette ».
+- **2 sections épinglées au plus** et **3 écrans de scroll captif au plus** au total. Ces deux limites ne bougent pas : ce sont elles qui gardent le scroll confortable.
+- **1 famille d'apparition** pour toute la page (par exemple : montée de 24 px et fondu, 800 ms). Elle peut varier en durée, pas en nature.
+- **Micro-interactions libres** si elles restent sous 450 ms et servent une action (appel à l'action, menu, réservation).
 
 ## Interdits
 
@@ -21,11 +22,11 @@ Pour ajouter un effet, retirer d'abord un effet du même rang.
 - Boucles décoratives qui tournent hors écran.
 - Préchargeur de plus de 1,5 s, WebGL au premier écran sur mobile.
 
-## Recettes autorisées
+## La bibliothèque : un plancher, pas un plafond
 
-Elles sont dans la bibliothèque `motion/` : chaque recette y a sa démo testée et sa fiche (`motion/README.md`). L'intégrateur copie le code entre les marques `RECETTE : début` et `RECETTE : fin`, et remplace les tokens par ceux de la fiche DA.
+La bibliothèque `motion/` contient des recettes testées (démo et fiche dans `motion/README.md`). Quand une recette sert l'idée, on part d'elle : l'intégrateur copie le code entre `RECETTE : début` et `RECETTE : fin` et remplace les tokens par ceux de la fiche DA. Les recettes « validées » sont sûres ; les recettes « à valider » sont permises, signalées dans le journal.
 
-Un effet absent de la bibliothèque peut être codé pour une maquette, sur le même plan. Il est signalé dans le journal, et n'entre dans `motion/` qu'après avoir passé `npm run verifier`.
+Quand rien ne convient, on invente. Un effet inventé suit les mêmes interdits, passe les mêmes tests (`npm run verifier`, et `npm run interactions` s'il réagit aux clics), et se signale dans le journal. Il n'entre dans `motion/` qu'après validation du propriétaire.
 
 ## Mobile
 

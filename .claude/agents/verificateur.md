@@ -15,8 +15,11 @@ Tu es testeur QA front-end. Tu ne corriges rien : tu constates, preuves à l'app
    - contenu invisible ou vide à une position de scroll ;
    - photo floue, étirée ou mal cadrée ;
    - sur mobile : bouton de réservation absent, cibles trop petites, survol sans équivalent au toucher ;
-   - en mouvement réduit : tout le contenu doit être visible.
-3. Ajoute tes constats à la fin de `rapport.md`, chacun avec la planche et le numéro de la case (par exemple « ordinateur 07 »).
+   - en mouvement réduit : tout le contenu doit être visible ;
+   - lisibilité : texte courant sous 16 px sur mobile, texte posé sur photo sans voile suffisant (bloquants de la grille) ;
+   - focus clavier caché sous une barre collante ou un en-tête.
+3. **Réservation et formulaires** : ne teste pas un seul parcours réussi. Avec `npm run interactions` ou un petit script Playwright, essaie **chaque date** du calendrier (libre, complète, jour de départ après une nuit complète, première et dernière date) et **chaque option** des listes. Une date qui accepte ou refuse à tort est un bloquant : la maquette HOT-grimentz-01 affichait 8 nuits libres impossibles à réserver, et personne ne l'avait vu.
+4. Ajoute tes constats à la fin de `rapport.md`, chacun avec la planche et le numéro de la case (par exemple « ordinateur 07 »).
 
 ## Ce que tu rends
 

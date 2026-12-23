@@ -19,6 +19,7 @@ Tiens la personne au courant en une ligne simple à chaque étape : ce qui comme
 
 1. Si `node_modules` manque : `npm install`.
 2. Choisis un code court : secteur en 3 lettres + lieu + numéro d'essai, par exemple `HOT-ovronnaz-01`. Crée `maquettes/<code>/` et écris `brief.md` avec le brief tel que reçu (ou le chemin du document de direction), et la date.
+3. **Client réel** (document de direction tiré de `briefs/_modele-refonte.md`) : le code commence par `REEL-`, par exemple `REEL-hotel-xyz-01`. Avant le directeur artistique, télécharge les photos du site actuel : `node scripts/photos-site.mjs maquettes/<code>/img <page> <page> …` (les pages du brief). Ce dossier n'est jamais commité. Si le réseau refuse le site (« Host not in allowlist »), arrête-toi et dis-le : il faut autoriser son adresse dans l'environnement uxd.
 
 ## 1. Direction (agent `directeur-artistique`)
 
@@ -53,5 +54,5 @@ Dans « Coût », mets le total et le détail par agent (par exemple « 410k : D
 ## 4. Livrer
 
 1. Commite `maquettes/<code>/` et `essais.md`, puis pousse sur la branche de travail.
-2. Si un outil de publication d'artifact est disponible, publie la dernière version avec ses photos et donne le lien.
+2. Si un outil de publication d'artifact est disponible, publie la dernière version avec ses photos et donne le lien. Pour un client réel, c'est le seul moyen de montrer la maquette avec ses photos : l'artifact reste privé, ne le partage pas.
 3. Réponds en 7 lignes au plus : l'idée retenue et pourquoi, la note finale, l'évolution des notes, le coût en tokens, ce qui a coincé, le lien ou le chemin du fichier, et une suggestion pour le prochain essai.
