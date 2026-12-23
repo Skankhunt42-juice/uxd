@@ -48,7 +48,7 @@ node scripts/photos-site.mjs maquettes/REEL-hotel-balance-01/img \
 ```
 
   Le script écarte les photos de moins de 1000 px (deux de VeggieHotels) : les fichiers s'appellent `client-01.jpg` à `client-33.jpg`, dans l'ordre du tableau. Ce dossier n'est jamais commité. Le site de l'hôtel et Google ne donnent rien de mieux : le manager a trié les 532 images de la médiathèque du site et la fiche VeggieHotels de l'hôtel ; Google refuse les robots.
-- **Livrer** : la dernière version en artifact privé, avec ses photos (c'est le seul moyen de la voir).
+- **Livrer** : rien n'est publié, ni en artifact, ni dans le dépôt (il est public, et GitHub Pages le met en ligne ; `.gitignore` écarte les pages `REEL-`). La dernière version part au propriétaire en un seul fichier autonome, photos comprises : `node scripts/page-autonome.mjs maquettes/REEL-hotel-balance-01/v<n>.html maquettes/REEL-hotel-balance-01/apercu-v<n>.html`.
 
 ## 1. Le client (client réel)
 
@@ -115,7 +115,7 @@ Les 5 points de `design/gout.md` : appels à l'action originaux, site fondu dans
 
 ## 5. Règles propres à cette refonte
 
-- Une mention discrète en pied de page : « Concept de refonte non officiel, exercice sans lien avec l'Hôtel Balance. »
+- Un bandeau visible en haut de page, fin mais lisible (il peut défiler avec la page) : « Concept de refonte non officiel, réalisé sans lien avec l'Hôtel Balance. » La page ne se fait pas passer pour le site de l'hôtel. (Corrigé par le manager : la première version de ce brief disait « mention discrète en pied de page », contraire au modèle.)
 - Aucun formulaire n'envoie quoi que ce soit (le bouton e-mail ou WhatsApp peut ouvrir le lien réel, puisque rien n'est publié).
 - Textes et chiffres repris du site actuel ; tout le reste marqué « exemple ».
 

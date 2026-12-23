@@ -29,7 +29,7 @@ Les 5 points de `design/gout.md` : appels à l'action originaux, site fondu dans
 - Bandeau visible en haut de page : « Concept de refonte non officiel, réalisé sans lien avec <entreprise>. » La page ne se fait pas passer pour le site du client.
 - Aucun formulaire n'envoie quoi que ce soit ; aucun champ ne demande de paiement.
 - Textes et chiffres repris du site actuel ; tout le reste marqué « exemple ».
-- La maquette se montre au propriétaire en artifact privé, pas sur GitHub Pages (les photos n'y sont pas).
+- La maquette n'est jamais publiée : ni artifact, ni page dans le dépôt (il est public, et GitHub Pages le met en ligne ; `.gitignore` écarte les pages `REEL-`). Elle part au propriétaire en un seul fichier autonome, photos comprises : `node scripts/page-autonome.mjs maquettes/<code>/v<n>.html maquettes/<code>/apercu-v<n>.html`.
 
 ## 6. Liberté laissée à l'agent
 

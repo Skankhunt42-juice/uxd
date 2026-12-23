@@ -54,5 +54,5 @@ Dans « Coût », mets le total et le détail par agent (par exemple « 410k : D
 ## 4. Livrer
 
 1. Commite `maquettes/<code>/` et `essais.md`, puis pousse sur la branche de travail.
-2. Si un outil de publication d'artifact est disponible, publie la dernière version avec ses photos et donne le lien. Pour un client réel, c'est le seul moyen de montrer la maquette avec ses photos : l'artifact reste privé, ne le partage pas.
+2. Si un outil de publication d'artifact est disponible, publie la dernière version avec ses photos et donne le lien. **Client réel** (`REEL-…`) : ne publie rien, ni artifact ni page dans le dépôt (`.gitignore` l'écarte). Fabrique un fichier autonome, photos comprises, avec `node scripts/page-autonome.mjs maquettes/<code>/v<n>.html maquettes/<code>/apercu-v<n>.html`, et envoie-le au propriétaire.
 3. Réponds en 7 lignes au plus : l'idée retenue et pourquoi, la note finale, l'évolution des notes, le coût en tokens, ce qui a coincé, le lien ou le chemin du fichier, et une suggestion pour le prochain essai.
