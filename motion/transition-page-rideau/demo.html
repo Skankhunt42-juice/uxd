@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recette · Transition de page en rideau</title>
+<style>
+/* TOKENS : à remplacer par ceux de la fiche DA */
+:root{--fond:#f1ede6;--encre:#1f1a17;--clair:#f1ede6;--accent:#9b2f2a;--titre:Georgia,"Times New Roman",serif;--texte:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.55 var(--texte);overflow-x:clip}
+h1,h2{font:400 clamp(34px,5vw,64px)/1.05 var(--titre);margin:0 0 .4em}
+.tete{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 4vw}
+.logo{font:400 22px/1 var(--titre)}
+.tete nav{display:flex;gap:4px}
+.tete nav a{display:inline-flex;white-space:nowrap;align-items:center;min-height:44px;padding:0 14px;color:inherit;text-decoration:none;border-bottom:1px solid transparent}
+.tete nav a[aria-current]{border-bottom-color:var(--encre)}
+.tete nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.une{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:5vw;align-items:center;padding:6vh 4vw 10vh}
+.une p{max-width:40ch}
+.une img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.lien-suite{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:600}
+main section:not(.une){min-height:60vh;display:grid;align-content:center;padding:10vh 6vw;max-width:70ch}
+footer{padding:4vh 6vw;font-size:13px;opacity:.7}
+@media (max-width:800px){
+  .une{grid-template-columns:1fr;padding-top:3vh}
+  .une img{aspect-ratio:4/3}
+  .tete nav a{padding:0 10px}
+}
+
+/* RECETTE : début */
+/* Le voile couvre tout l'écran, au-dessus de la page. Caché tant qu'il ne sert pas. */
+.pt{position:fixed;inset:0;z-index:50;display:grid;place-items:center;visibility:hidden;pointer-events:none}
+.pt.est-visible,html.pt-arrivee .pt{visibility:visible;pointer-events:auto}
+/* Le fond est un aplat plein écran : il part en bande (échelle), jamais en clip-path */
+.pt__fond{position:absolute;inset:0;background:var(--encre);transform:scale(0);transform-origin:left center;will-change:transform}
+.pt__titre{position:relative;margin:0;padding:0 6vw;text-align:center;color:var(--clair);font:400 clamp(40px,7vw,104px)/1.1 var(--titre)}
+/* Chaque mot sort d'un masque (overflow hidden) : il monte, ne se déforme pas */
+.pt__mot{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.pt__mot>span{display:inline-block;transform:translateY(110%);will-change:transform}
+/* À l'arrivée sur la nouvelle page, le voile est déjà fermé avant la première image */
+html.pt-arrivee .pt__fond,html.pt-arrivee .pt__mot>span{transform:none}
+/* RECETTE : fin */
+</style>
+</head>
+<body>
+
+<!-- RECETTE : début -->
+<!-- Le voile se place en tout premier dans <body>, suivi aussitôt de son petit script (avant la première image affichée).
+     data-couvrir / data-decouvrir : durées en ms ; data-courbe : courbe des deux trajets ; data-bande : marge de la bande autour du titre, en px. -->
+<div class="pt" id="pt" aria-hidden="true" data-couvrir="550" data-decouvrir="550" data-courbe="cubic-bezier(.56,0,.35,.98)" data-bande="20">
+  <div class="pt__fond"></div>
+  <p class="pt__titre"></p>
+</div>
+<script>
+  // Arrivée : si la page précédente a fermé le voile, on le garde fermé dès le départ (aucun éclair de la nouvelle page)
+  try {
+    const t = sessionStorage.getItem('pt-titre');
+    sessionStorage.removeItem('pt-titre');
+    if (t && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('pt-arrivee');
+      document.getElementById('pt').dataset.titre = t;
+    }
+  } catch (e) { /* stockage indisponible : la page s'affiche sans voile */ }
+</script>
+<!-- RECETTE : fin -->
+
+<header class="tete">
+  <span class="logo">Domaine exemple</span>
+  <!-- data-pt-titre : le nom écrit sur le voile pendant le passage. Un lien sans cet attribut navigue normalement. -->
+  <nav aria-label="Pages">
+    <a href="demo.html" aria-current="page">Le domaine</a>
+    <a href="page-2.html" data-pt-titre="La cave">La cave</a>
+  </nav>
+</header>
+
+<main>
+  <section class="une">
+    <div>
+      <h1>Le domaine</h1>
+      <p>Cliquez sur « La cave » : une bande sombre traverse l'écran à la hauteur du titre, puis s'ouvre jusqu'à le couvrir, le nom de la page suivante y monte. La nouvelle page arrive sous le voile, les mots s'en vont vers le haut et le voile se replie vers le haut.</p>
+      <p><a class="lien-suite" href="page-2.html" data-pt-titre="La cave">Descendre à la cave →</a></p>
+    </div>
+    <img src="img/VIT-01_suisse_rangs-vignes-montagnes_PX-34459989.jpg" alt="Rangs de vigne, montagnes au fond">
+  </section>
+  <section><h2>Les parcelles</h2><p>Section d'exemple. La transition ne touche jamais au scroll : la page suivante s'ouvre en haut, comme tout lien.</p></section>
+  <section><h2>Les cépages</h2><p>Section d'exemple.</p></section>
+</main>
+<footer>Photos : voir img/credits.md (Pexels). Démo de la bibliothèque motion UX.D, contenu d'exemple.</footer>
+
+<script>
+/* RECETTE : début */
+{
+  const voile = document.getElementById('pt');
+  const fond = voile.querySelector('.pt__fond');
+  const titre = voile.querySelector('.pt__titre');
+  const COUVRIR = +voile.dataset.couvrir;   // ms : bande puis plein écran
+  const DECOUVRIR = +voile.dataset.decouvrir; // ms : les mots partent, le voile se replie
+  const COURBE = voile.dataset.courbe;       // sans rebond
+  const BANDE = +voile.dataset.bande;        // px de bande au-dessus et au-dessous du titre
+  const SORTIE = 'cubic-bezier(.55,0,1,.45)'; // les mots accélèrent en partant
+  const racine = document.documentElement;
+  const reduit = matchMedia('(prefers-reduced-motion: reduce)');
+  let enCours = false;
+
+  // Le titre du voile, un masque par mot
+  function ecrire(texte) {
+    titre.replaceChildren();
+    texte.split(' ').forEach((m, i) => {
+      if (i) titre.append(' ');
+      const masque = document.createElement('span'), mot = document.createElement('span');
+      masque.className = 'pt__mot'; mot.textContent = m;
+      masque.append(mot); titre.append(masque);
+    });
+    return [...titre.querySelectorAll('.pt__mot > span')];
+  }
+
+  function remettre() {
+    voile.getAnimations({ subtree: true }).forEach(a => a.cancel());
+    voile.classList.remove('est-visible');
+    racine.classList.remove('pt-arrivee');
+    fond.style.transformOrigin = '';
+    enCours = false;
+  }
+
+  // Départ : le voile couvre l'écran, puis le lien fait son travail
+  document.addEventListener('click', e => {
+    const lien = e.target.closest('a[data-pt-titre]');
+    if (!lien || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (lien.target && lien.target !== '_self') return;
+    if (lien.origin !== location.origin || reduit.matches) return; // mouvement réduit : navigation normale
+    e.preventDefault();
+    if (enCours) return;
+    enCours = true;
+    try { sessionStorage.setItem('pt-titre', lien.dataset.ptTitre); } catch (err) {}
+    const mots = ecrire(lien.dataset.ptTitre);
+    voile.classList.add('est-visible');
+    // La bande a la hauteur du titre, en proportion de l'écran
+    const b = Math.min(1, (titre.offsetHeight + 2 * BANDE) / innerHeight);
+    const trajet = fond.animate([
+      { transform: `scale(0, ${b})`, easing: COURBE },
+      { transform: `scale(1, ${b})`, offset: 0.45, easing: COURBE },
+      { transform: 'scale(1, 1)' }
+    ], { duration: COUVRIR, fill: 'forwards' });
+    mots.forEach((m, i) => m.animate(
+      [{ transform: 'translateY(110%)' }, { transform: 'none' }],
+      { duration: COUVRIR * 0.55, delay: COUVRIR * 0.3 + i * 40, easing: COURBE, fill: 'forwards' }
+    ));
+    trajet.finished.then(() => { location.href = lien.href; });
+  });
+
+  // Arrivée : les mots partent vers le haut, le voile se replie vers le haut
+  if (racine.classList.contains('pt-arrivee')) {
+    const mots = ecrire(voile.dataset.titre || '');
+    fond.style.transformOrigin = 'center top';
+    mots.forEach((m, i) => m.animate(
+      [{ transform: 'none' }, { transform: 'translateY(-110%)' }],
+      { duration: DECOUVRIR * 0.45, delay: i * 40, easing: SORTIE, fill: 'forwards' }
+    ));
+    fond.animate([{ transform: 'none' }, { transform: 'scale(1, 0)' }],
+      { duration: DECOUVRIR * 0.7, delay: DECOUVRIR * 0.3, easing: COURBE, fill: 'forwards' })
+      .finished.then(() => { remettre(); document.dispatchEvent(new CustomEvent('pt:decouvert')); });
+  }
+
+  // Retour arrière (page gardée en mémoire par le navigateur) : le voile ne doit pas rester fermé
+  addEventListener('pageshow', e => { if (e.persisted) remettre(); });
+}
+/* RECETTE : fin */
+</script>
+</body>
+</html>

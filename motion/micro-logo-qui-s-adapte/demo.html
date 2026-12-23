@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recette · Logo qui s'adapte à ce qui passe dessous</title>
+<style>
+/* TOKENS : à remplacer par ceux de la fiche DA */
+:root{
+  --fond:#f5f1e8;--encre:#241a17;--sombre:#36141b;--pierre:#ddd3c1;
+  --sur-clair:#241a17;   /* couleur du logo sur un fond clair */
+  --sur-sombre:#f5f1e8;  /* couleur du logo sur un fond sombre */
+  --titre:Georgia,"Times New Roman",serif;--texte:system-ui,-apple-system,"Segoe UI",sans-serif;
+  --rayon:0;--duree:.4s;--courbe:cubic-bezier(.22,1,.36,1)
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.6 var(--texte);overflow-x:clip}
+section,footer{padding:19vh 6vw}
+section[data-fond="sombre"],footer{background:var(--sombre);color:var(--fond)}
+.accueil{min-height:88vh;padding-top:26vh}
+.pierre{background:var(--pierre)}
+h1,h2{font:400 clamp(34px,5vw,68px)/1.06 var(--titre);margin:0 0 .5em;max-width:16ch;text-wrap:balance}
+p{max-width:52ch;margin:0 0 1.2em}
+.photo{padding:0}
+.photo img{display:block;width:100%;height:80vh;object-fit:cover}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:8vh 6vw}
+footer{padding-bottom:6vh;font-size:14px}
+
+/* RECETTE : début */
+/* Sans JavaScript, l'en-tête reste en haut de la page, dans la couleur de data-ton. */
+.lc{position:absolute;z-index:30;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:20px 6vw;pointer-events:none}
+.lc.est-pret{position:fixed}
+.lc,.lc__vue{--plein:var(--sur-clair);--creux:var(--sur-sombre)}
+.lc[data-ton="sombre"],.lc__vue[data-ton="sombre"]{--plein:var(--sur-sombre);--creux:var(--sur-clair)}
+.lc__vue[data-ton="clair"]{--plein:var(--sur-clair);--creux:var(--sur-sombre)}
+.lc__item{position:relative;display:block;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.lc__vue{display:block;overflow:hidden}
+.lc__vue + .lc__vue{position:absolute;inset:0}
+.lc__face{display:flex;align-items:center}
+.lc__sceau{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--plein);color:var(--creux);font:400 20px/1 var(--titre);letter-spacing:.04em;pointer-events:auto}
+.lc__nom{overflow:hidden;padding-left:12px;color:var(--plein);font:400 19px/1.15 var(--titre);white-space:nowrap;pointer-events:auto}
+.lc__nom > span{display:block;transition:transform var(--duree) var(--courbe) .12s}
+.lc.est-plie .lc__nom{pointer-events:none}
+.lc.est-plie .lc__nom > span{transform:translateX(calc(-100% - 12px));transition-delay:0s}
+.lc__bouton{display:grid;place-items:center;min-height:48px;padding:0 22px;border-radius:var(--rayon);background:var(--plein);color:var(--creux);font:500 16px/1 var(--texte);pointer-events:auto}
+/* Focus : un double trait, clair et foncé, visible sur tous les fonds */
+.lc__item:focus{outline:none}
+.lc__item:focus-visible::after{content:"";position:absolute;inset:-5px;border:2px solid var(--sur-sombre);border-radius:var(--rayon);box-shadow:0 0 0 2px var(--sur-clair),inset 0 0 0 2px var(--sur-clair)}
+.lc__logo:focus-visible::after{right:auto;width:66px;border-radius:50%}
+@media (prefers-reduced-motion:reduce){.lc .lc__nom > span{transition:none}}
+/* RECETTE : fin */
+</style>
+</head>
+<body>
+<!-- RECETTE : début -->
+<!-- Avant les sections, jamais dedans. data-ton : la couleur du fond tout en haut de la page. -->
+<header class="lc" data-ton="clair">
+  <a class="lc__item lc__logo" href="#accueil" aria-label="Domaine Exemple, accueil">
+    <span class="lc__face"><span class="lc__sceau">DE</span><span class="lc__nom"><span>Domaine<br>Exemple</span></span></span>
+  </a>
+  <a class="lc__item" href="#visite"><span class="lc__face"><span class="lc__bouton">Réserver</span></span></a>
+</header>
+<!-- RECETTE : fin -->
+
+<main>
+  <!-- RECETTE : chaque section dit si son fond est clair ou sombre, avec data-fond -->
+  <section class="accueil" id="accueil" data-fond="clair">
+    <h1>Un logo qui laisse passer le texte</h1>
+    <p>Faites défiler. Le nom du domaine se range derrière son sceau dès qu'un texte ou une photo arrive dessous, et ressort quand la place est libre. Entre deux fonds, il change de couleur exactement à la ligne.</p>
+  </section>
+  <section class="photo" data-fond="sombre"><img src="img/VIT-01_suisse_vignes-alpes-enneigees_PX-39669128.jpg" alt="Rangs de vigne devant des sommets enneigés"></section>
+  <section data-fond="sombre">
+    <h2>La vigne, en terrasses</h2>
+    <p>Des murs de pierres sèches, un sol maigre et beaucoup de soleil. Tout se fait à la main, parce que rien d'autre ne passe. Texte d'exemple.</p>
+    <p>À l'automne, les caisses remontent une à une jusqu'au chemin. Texte d'exemple.</p>
+  </section>
+  <section class="pierre" data-fond="clair">
+    <div class="duo">
+      <div><h2>La cave, sous la maison</h2><p>Douze marches, une porte basse, et la même fraîcheur toute l'année. Les fûts dorment là jusqu'au printemps. Texte d'exemple.</p></div>
+      <img src="img/VIT-03_ambiance_allee-barriques-lumiere_PX-338347.jpg" alt="Allée de barriques dans une cave éclairée" style="width:100%;aspect-ratio:4/3;object-fit:cover">
+    </div>
+  </section>
+  <section data-fond="sombre">
+    <h2>La table, à midi</h2>
+    <p>Du pain de seigle, un fromage d'alpage, un verre de blanc. On reste assis plus longtemps que prévu. Texte d'exemple.</p>
+  </section>
+  <section id="visite" data-fond="clair">
+    <h2>Venir au domaine</h2>
+    <p>Visite de la cave et dégustation, sur rendez-vous. Exemple : CHF 35.– par personne.</p>
+  </section>
+</main>
+<footer data-fond="sombre"><p>Domaine, sceau et textes fictifs : exemples. Photos : voir img/credits.md (Pexels). Démo de la bibliothèque motion UX.D.</p></footer>
+
+<script>
+/* RECETTE : début */
+{
+  // Ce qui gêne le nom s'il passe dessous. Photo posée en fond CSS : ajouter data-gene sur son bloc.
+  const GENE = 'h1,h2,h3,h4,p,li,dl,table,form,figure,img,video,svg,canvas,button,[data-gene]';
+  const PLIER = 24;   // px : le nom se range avant que le texte le touche
+  const OUVRIR = 48;  // px : place libre à retrouver au-dessus et au-dessous pour ressortir
+
+  const entete = document.querySelector('.lc');
+  const fonds = [...document.querySelectorAll('[data-fond]')];
+
+  // Chaque élément existe en deux vues superposées : celle du fond d'au-dessus, celle du fond d'au-dessous.
+  // La seconde est cachée aux lecteurs d'écran : le lien n'est lu qu'une fois.
+  const items = [...entete.querySelectorAll('.lc__item')].map(el => {
+    const vues = [document.createElement('span'), document.createElement('span')];
+    const face = el.querySelector('.lc__face');
+    vues[1].append(face.cloneNode(true)); vues[0].append(face);
+    vues.forEach(v => { v.className = 'lc__vue'; });
+    vues[1].setAttribute('aria-hidden', 'true');
+    el.append(...vues);
+    return { el, vues, avant: '' };
+  });
+  const nom = entete.querySelector('.lc__nom');
+  let dernier = entete.dataset.ton, demande = 0;
+
+  // Le fond visible à la hauteur y (la dernière section l'emporte : elle est posée par-dessus)
+  const tonA = (y, r) => {
+    for (let i = fonds.length - 1; i >= 0; i--) if (r[i].top <= y && r[i].bottom > y) return fonds[i].dataset.fond;
+    return dernier;
+  };
+
+  // Une vue glisse, sa face glisse d'autant à l'envers : le logo ne bouge pas, seule la part visible change.
+  function couper(vue, y) {
+    vue.style.transform = y ? `translateY(${y}px)` : '';
+    vue.firstElementChild.style.transform = y ? `translateY(${-y}px)` : '';
+  }
+
+  function mettreAJour() {
+    demande = 0;
+    // 1. Lire
+    const r = fonds.map(f => f.getBoundingClientRect());
+    const poses = items.map(({ el }) => {
+      const b = el.getBoundingClientRect();
+      const haut = tonA(b.top, r), bas = tonA(b.bottom - 1, r);
+      const ligne = haut === bas ? null : r.find((s, i) => s.top > b.top && s.top < b.bottom && fonds[i].dataset.fond === bas);
+      return { h: b.height, haut, bas, y: ligne ? Math.round(ligne.top - b.top) : b.height };
+    });
+    dernier = poses[0].haut;
+    const n = nom.getBoundingClientRect();
+    const marge = entete.classList.contains('est-plie') ? OUVRIR : PLIER;
+    const gene = fonds.some((f, i) => r[i].bottom > n.top - marge && r[i].top < n.bottom + marge &&
+      [...f.querySelectorAll(GENE)].some(e => {
+        const b = e.getBoundingClientRect();
+        return b.width && b.height && b.left < n.right && b.right > n.left && b.top < n.bottom + marge && b.bottom > n.top - marge;
+      }));
+    // 2. Écrire, seulement si quelque chose change
+    items.forEach((it, i) => {
+      const { h, haut, bas, y } = poses[i], cle = [h, haut, bas, y].join();
+      if (cle === it.avant) return;
+      it.avant = cle;
+      it.vues[0].dataset.ton = haut; it.vues[1].dataset.ton = bas;
+      couper(it.vues[0], y - h); couper(it.vues[1], y);
+    });
+    entete.classList.toggle('est-plie', gene);
+  }
+  const demander = () => { demande ||= requestAnimationFrame(mettreAJour); };
+
+  entete.classList.add('est-pret');
+  mettreAJour();
+  addEventListener('scroll', demander, { passive: true });
+  addEventListener('resize', demander);
+  new ResizeObserver(demander).observe(document.body); // photo chargée, accordéon ouvert…
+}
+/* RECETTE : fin */
+</script>
+</body>
+</html>

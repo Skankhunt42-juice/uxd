@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recette · Grille qui se range</title>
+<style>
+/* TOKENS : à remplacer par ceux de la fiche DA */
+:root{--fond:#f4f1ec;--encre:#1d1c1a;--accent:#9a4b2a;--titre:Georgia,"Times New Roman",serif;--texte:system-ui,-apple-system,"Segoe UI",sans-serif;--rayon:0;--ecart:24px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.55 var(--texte);overflow-x:clip}
+h1,h2{font:400 clamp(32px,4.5vw,56px)/1.05 var(--titre);margin:0 0 .4em}
+main{max-width:1200px;margin:auto;padding:12vh 6vw}
+.suite{max-width:60ch;margin:12vh 0 0}
+footer{padding:4vh 6vw;font-size:13px;opacity:.7}
+
+/* RECETTE : début */
+.gr__outils{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;margin:5vh 0 3vh}
+.gr__groupe{display:flex;flex-wrap:wrap;gap:8px}
+.gr__bouton{min-height:44px;padding:0 18px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-size:15px;cursor:pointer;transition:background-color .2s,color .2s}
+.gr__bouton[aria-pressed="true"]{background:var(--encre);color:var(--fond)}
+.gr__bouton:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.gr__grille{position:relative;display:grid;grid-template-columns:repeat(var(--col),1fr);gap:var(--ecart);align-items:start;--col:3}
+.gr__grille[data-vue="large"]{--col:2}
+.gr__grille[data-vue="serree"]{--col:4}
+@media (max-width:700px){
+  .gr__grille{--col:2}
+  .gr__grille[data-vue="large"]{--col:1}
+  .gr__grille[data-vue="serree"]{--col:3}
+}
+.gr__item{margin:0;transform-origin:0 0}
+.gr__item[hidden]{display:none}
+.gr__item img{display:block;width:100%;aspect-ratio:var(--format,4/5);object-fit:cover;border-radius:var(--rayon)}
+.gr__item figcaption{margin-top:8px;font-size:14px;line-height:1.3}
+.gr__item.est-sortant{position:absolute;pointer-events:none}
+.gr__compte{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* RECETTE : fin */
+</style>
+</head>
+<body>
+<main>
+  <h1>Grille qui se range</h1>
+  <p>Choisissez un filtre ou une taille : les photos glissent jusqu'à leur nouvelle place en 0,45 s, au lieu de sauter. Seuls <code>transform</code> et <code>opacity</code> bougent.</p>
+
+  <!-- RECETTE : début -->
+  <div class="gr" data-duree="450">
+    <div class="gr__outils">
+      <div class="gr__groupe" role="group" aria-label="Filtrer les photos">
+        <button class="gr__bouton" type="button" data-filtre="tout" aria-pressed="true">Tout</button>
+        <button class="gr__bouton" type="button" data-filtre="chambre" aria-pressed="false">Chambres</button>
+        <button class="gr__bouton" type="button" data-filtre="spa" aria-pressed="false">Spa</button>
+        <button class="gr__bouton" type="button" data-filtre="dehors" aria-pressed="false">Dehors</button>
+      </div>
+      <div class="gr__groupe" role="group" aria-label="Taille des photos">
+        <button class="gr__bouton" type="button" data-vue="large" aria-pressed="false">Grandes</button>
+        <button class="gr__bouton" type="button" data-vue="moyenne" aria-pressed="true">Moyennes</button>
+        <button class="gr__bouton" type="button" data-vue="serree" aria-pressed="false">Petites</button>
+      </div>
+    </div>
+    <p class="gr__compte" aria-live="polite"></p>
+    <div class="gr__grille" data-vue="moyenne">
+      <figure class="gr__item" data-cat="chambre" style="--format:4/5"><img src="img/LOC-03_ambiance_chambre-a-frame-vue_PX-19737838.jpg" alt="Chambre sous la charpente, vue sur la forêt"><figcaption>Chambre Arolle · exemple</figcaption></figure>
+      <figure class="gr__item" data-cat="spa" style="--format:4/5"><img src="img/LOC-04_ambiance_piscine-debordement-vue-alpes_PX-20868196.jpg" alt="Piscine à débordement face aux Alpes"><figcaption>Piscine extérieure · exemple</figcaption></figure>
+      <figure class="gr__item" data-cat="dehors" style="--format:3/2"><img src="img/LOC-01_alpes_chalet-isole-neige_PX-29951931.jpg" alt="Chalet isolé dans la neige"><figcaption>Le chalet en hiver · exemple</figcaption></figure>
+      <figure class="gr__item" data-cat="chambre" style="--format:3/2"><img src="img/LOC-03_ambiance_chambre-bois-fenetre_PX-30070551.jpg" alt="Chambre en bois près de la fenêtre"><figcaption>Chambre Mélèze · exemple</figcaption></figure>
+      <figure class="gr__item" data-cat="spa" style="--format:4/5"><img src="img/LOC-04_ambiance_bain-nordique-neige_PX-20363152.jpg" alt="Bain nordique dans la neige"><figcaption>Bain nordique · exemple</figcaption></figure>
+      <figure class="gr__item" data-cat="dehors" style="--format:4/5"><img src="img/LOC-01_alpes_mazot-prairie-glacier_PX-33474002.jpg" alt="Mazot dans une prairie, glacier au fond"><figcaption>Le mazot · exemple</figcaption></figure>
+      <figure class="gr__item" data-cat="chambre" style="--format:3/2"><img src="img/LOC-03_ambiance_lit-tete-bois-claire_PX-19045888.jpg" alt="Lit à tête de bois clair"><figcaption>Chambre Cembro · exemple</figcaption></figure>
+      <figure class="gr__item" data-cat="spa" style="--format:4/5"><img src="img/LOC-04_ambiance_spa-baie-vitree-montagnes_PX-19068959.jpg" alt="Spa derrière une baie vitrée, montagnes"><figcaption>Spa · exemple</figcaption></figure>
+      <figure class="gr__item" data-cat="dehors" style="--format:3/2"><img src="img/LOC-01_champex_chalet-volets-rouges_WM-146786611.jpg" alt="Chalet aux volets rouges à Champex"><figcaption>Champex · exemple</figcaption></figure>
+    </div>
+  </div>
+  <!-- RECETTE : fin -->
+
+  <section class="suite">
+    <h2>Sous la grille</h2>
+    <p>La suite de la page. Quand un filtre raccourcit la grille, ce texte remonte d'un coup : seule la grille est animée. Garder assez de contenu après la grille pour que la page ne raccourcisse pas sous le lecteur.</p>
+    <p>Contenu d'exemple : noms de chambres et photos de démonstration.</p>
+  </section>
+</main>
+
+<footer>Photos : voir img/credits.md (Pexels, Wikimedia Commons). Démo de la bibliothèque motion UX.D, contenu d'exemple.</footer>
+
+<script>
+/* RECETTE : début */
+{
+  const racine = document.querySelector('.gr');
+  const grille = racine.querySelector('.gr__grille');
+  const items = [...grille.querySelectorAll('.gr__item')];
+  const compte = racine.querySelector('.gr__compte');
+  const DUREE = +racine.dataset.duree || 450;     // ms, sous les 450 ms d'une micro-interaction
+  const COURBE = 'cubic-bezier(.76,0,.24,1)';     // douce au départ et à l'arrivée, sans rebond
+  const SORTIE = 0.4;                             // part de DUREE pour l'effacement des photos filtrées
+  const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let filtre = 'tout';
+
+  const garde = it => filtre === 'tout' || it.dataset.cat === filtre;
+
+  // Une photo qui part en plein vol est rangée tout de suite.
+  function ranger(it) {
+    it.classList.remove('est-sortant');
+    it.style.left = it.style.top = it.style.width = '';
+    it.hidden = true;
+  }
+
+  // FLIP à la main : mesurer (First), changer la mise en page, mesurer (Last),
+  // poser l'écart en transform (Invert), puis le ramener à zéro (Play).
+  function changer(appliquer) {
+    const g0 = grille.getBoundingClientRect();
+    const avant = new Map();
+    items.forEach(it => { if (!it.hidden) avant.set(it, it.getBoundingClientRect()); });
+    items.forEach(it => {
+      it.getAnimations().forEach(a => a.cancel());
+      if (it.classList.contains('est-sortant')) { ranger(it); avant.delete(it); }
+    });
+
+    appliquer();
+
+    // Les photos filtrées sortent du flux mais restent à leur place le temps de s'effacer.
+    const sortants = [];
+    items.forEach(it => {
+      if (garde(it)) { it.hidden = false; return; }
+      if (it.hidden) return;
+      const r = avant.get(it);
+      if (reduit || !r) { it.hidden = true; return; }
+      it.classList.add('est-sortant');
+      it.style.left = (r.left - g0.left) + 'px';
+      it.style.top = (r.top - g0.top) + 'px';
+      it.style.width = r.width + 'px';
+      sortants.push(it);
+    });
+
+    const n = items.filter(garde).length;
+    compte.textContent = n + (n > 1 ? ' photos affichées' : ' photo affichée');
+    if (reduit) return;
+
+    const g1 = grille.getBoundingClientRect();
+    const dy = g1.top - g0.top, dx = g1.left - g0.left;
+    items.forEach(it => {
+      if (it.hidden || it.classList.contains('est-sortant')) return;
+      const a = avant.get(it), b = it.getBoundingClientRect();
+      if (!a) {   // photo qui revient : fondu et légère montée en échelle
+        it.animate([{ opacity: 0, transform: 'scale(.96)' }, { opacity: 1, transform: 'none' }],
+          { duration: DUREE, easing: COURBE, delay: DUREE * SORTIE * .5, fill: 'backwards' });
+        return;
+      }
+      const s = a.width / b.width;   // une seule échelle : la photo ne se déforme jamais
+      const x = a.left - dx - b.left, y = a.top - dy - b.top;
+      if (Math.abs(x) < .5 && Math.abs(y) < .5 && Math.abs(s - 1) < .001) return;
+      it.animate([{ transform: `translate(${x}px,${y}px) scale(${s})` }, { transform: 'none' }],
+        { duration: DUREE, easing: COURBE });
+    });
+    sortants.forEach(it => {
+      it.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.96)' }],
+        { duration: DUREE * SORTIE, easing: 'ease-out', fill: 'forwards' })
+        .onfinish = () => { if (it.classList.contains('est-sortant')) { it.getAnimations().forEach(x => x.cancel()); ranger(it); } };
+    });
+  }
+
+  function choisir(groupe, bouton, appliquer) {
+    if (bouton.getAttribute('aria-pressed') === 'true') return;
+    racine.querySelectorAll(groupe).forEach(b => b.setAttribute('aria-pressed', String(b === bouton)));
+    changer(appliquer);
+  }
+
+  racine.querySelectorAll('[data-filtre]').forEach(b => b.addEventListener('click', () =>
+    choisir('[data-filtre]', b, () => { filtre = b.dataset.filtre; })));
+  racine.querySelectorAll('.gr__outils [data-vue]').forEach(b => b.addEventListener('click', () =>
+    choisir('.gr__outils [data-vue]', b, () => { grille.dataset.vue = b.dataset.vue; })));
+}
+/* RECETTE : fin */
+</script>
+</body>
+</html>

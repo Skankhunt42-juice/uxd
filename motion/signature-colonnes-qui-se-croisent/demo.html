@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recette · Les colonnes qui se croisent</title>
+<style>
+/* TOKENS : à remplacer par ceux de la fiche DA */
+:root{--fond:#f3efe8;--encre:#1f2421;--accent:#7a3b1d;--titre:Georgia,"Times New Roman",serif;--texte:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.55 var(--texte);overflow-x:clip}
+h1,h2{font:400 clamp(34px,5vw,60px)/1.05 var(--titre);margin:0 0 .4em}
+.bloc{min-height:80vh;display:grid;place-content:center;padding:10vh 6vw;max-width:66ch;margin:auto}
+footer{padding:4vh 6vw;font-size:13px;opacity:.7}
+
+/* RECETTE : début */
+/* Sans la classe .cc--anime (mouvement réduit, sans GSAP, sans JavaScript) : le texte, puis la grille à plat */
+.cc{padding:10vh 6vw;background:var(--fond)}
+.cc__texte{max-width:640px;margin:0 auto 6vh;text-align:center}
+.cc__titre{font:400 clamp(34px,4.6vw,64px)/1.08 var(--titre);margin:0}
+.cc__suite p{margin:20px auto 0;max-width:42ch}
+.cc__lien{display:inline-block;margin-top:14px;padding:12px 4px;color:var(--accent);font-weight:600;text-underline-offset:5px}
+.cc__lien:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.cc__grille{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.6vw,24px);max-width:900px;margin:0 auto;padding:0;list-style:none}
+.cc__grille img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+
+/* La grille est posée à sa taille FINALE et part réduite (scale .5) : aucune photo n'est agrandie */
+.cc--anime{--haut:51vh;--large:calc(var(--haut) * .8);--gap:7vh;position:relative;height:100vh;height:100svh;padding:0;overflow:hidden}
+.cc--anime .cc__grille{position:absolute;left:50%;top:50%;max-width:none;
+  width:calc(3 * var(--large) + 2 * var(--gap));height:calc(4 * var(--haut) + 3 * var(--gap));
+  margin:calc((4 * var(--haut) + 3 * var(--gap)) / -2) 0 0 calc((3 * var(--large) + 2 * var(--gap)) / -2);
+  grid-template-rows:repeat(4,var(--haut));gap:var(--gap)}
+.cc--anime .cc__grille img{height:100%;aspect-ratio:auto}
+.cc--anime .cc__texte{position:absolute;z-index:1;left:50%;top:50%;width:min(640px,86vw);margin:0;transform:translate(-50%,-50%);pointer-events:none}
+/* Le lien n'est cliquable qu'une fois le texte revenu */
+.cc--ouverte .cc__lien{pointer-events:auto}
+/* Au clavier, le lien reste atteignable à tout moment : le texte se montre et les photos s'effacent */
+.cc--anime .cc__texte:has(:focus-visible) :is(.cc__titre,.cc__suite){opacity:1!important}
+.cc--anime:not(.cc--ouverte):has(.cc__lien:focus-visible) .cc__grille{opacity:.08}
+@media (max-width:760px){.cc--anime{--large:min(58vw,30vh);--haut:calc(var(--large) * 1.25);--gap:5vw}}
+/* RECETTE : fin */
+</style>
+</head>
+<body>
+<section class="bloc">
+  <h1>Les colonnes qui se croisent</h1>
+  <p>Douze photos d'un hôtel arrivent par trois colonnes : celles des bords descendent, celle du milieu monte. Elles se rangent un instant en grille, puis s'écartent pour laisser la place à une phrase et à un lien. L'écran reste fixe pendant 1,5 écran. Faites défiler.</p>
+</section>
+
+<!-- RECETTE : début -->
+<section class="cc" id="cc" data-ecrans="1.5" data-approche="0.15" data-ecart="0.4" data-marge="32">
+  <div class="cc__texte">
+    <h2 class="cc__titre">Un hiver, une seule adresse</h2>
+    <div class="cc__suite">
+      <p>Le feu, la neige, le bain chaud : tout est à quelques pas de votre chambre.</p>
+      <a class="cc__lien" href="#chambres">Voir les chambres</a>
+    </div>
+  </div>
+  <!-- 12 photos, ligne par ligne. Les photos 4 à 9 (les deux lignes du milieu) restent à l'écran à la fin : y mettre les plus belles -->
+  <ul class="cc__grille">
+    <li><img src="img/LOC-01_alpes_pignon-chalet-sapins-neige_PX-6599128.jpg" alt="Un chalet sous les sapins enneigés"></li>
+    <li><img src="img/LOC-03_ambiance_bureau-lampe-chambre-hotel_PX-31296628.jpg" alt="Un bureau et sa lampe dans une chambre"></li>
+    <li><img src="img/LOC-03_ambiance_coin-lecture-vue-lac_PX-38217286.jpg" alt="Un fauteuil devant une fenêtre ouverte sur le lac"></li>
+    <li><img src="img/LOC-02_ambiance_salon-sous-pente-baie_PX-19737858.jpg" alt="Un salon en bois sous la pente du toit"></li>
+    <li><img src="img/LOC-02_ambiance_cheminee-feu_PX-34963015.jpg" alt="Un feu dans une cheminée de brique claire"></li>
+    <li><img src="img/LOC-05_ambiance_raquettes-bois-anciennes_PX-11012831.jpg" alt="Des raquettes anciennes en bois posées dans la neige"></li>
+    <li><img src="img/LOC-03_ambiance_vasque-pierre-carrelage-vert_PX-6580379.jpg" alt="Une vasque en pierre devant un carrelage vert"></li>
+    <li><img src="img/LOC-01_alpes_facade-bois-volets_PX-6913417.jpg" alt="Une façade de bois et ses volets sous la neige"></li>
+    <li><img src="img/LOC-04_ambiance_jacuzzi-terrasse-panorama_PX-30777517.jpg" alt="Un bain chaud sur une terrasse face aux collines"></li>
+    <li><img src="img/LOC-03_ambiance_ombres-fenetre-lit_PX-33312314.jpg" alt="L'ombre d'une fenêtre sur un lit"></li>
+    <li><img src="img/LOC-02_ambiance_baie-vitree-vue-montagne_PX-19694696.jpg" alt="Un salon ouvert sur le paysage par une baie vitrée"></li>
+    <li><img src="img/LOC-04_ambiance_spa-baie-vitree-montagnes_PX-19068959.jpg" alt="Des montagnes derrière une grande vitre"></li>
+  </ul>
+</section>
+<!-- RECETTE : fin -->
+
+<section class="bloc" id="chambres">
+  <h2>Les chambres</h2>
+  <p>La page reprend. Seuls bougent les photos et leur grille (transform), puis le texte (opacity). En remontant, les photos se rangent et repartent par où elles sont venues.</p>
+</section>
+<footer>Photos : voir img/credits.md (Pexels). Démo de la bibliothèque motion UX.D, contenu d'exemple.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+/* RECETTE : début */
+{
+  const DEPART = .5; // échelle de la grille quand les colonnes se croisent
+  const section = document.getElementById('cc');
+  const grille = section.querySelector('.cc__grille');
+  const texte = section.querySelector('.cc__texte');
+  const titre = section.querySelector('.cc__titre');
+  const suite = section.querySelector('.cc__suite');
+  const photos = [...grille.children];
+  const colonnes = [0, 1, 2].map(c => photos.filter((_, i) => i % 3 === c));
+  const bords = [...colonnes[0], ...colonnes[2]];
+  const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!reduit && window.gsap && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+    section.classList.add('cc--anime');
+    const { ecrans, approche, ecart, marge } = section.dataset;
+
+    // Distance pour qu'une colonne parte entièrement hors de l'écran, avec 60 px de marge (à l'échelle de départ)
+    const dehors = () => (section.clientHeight / 2 + 60) / DEPART + grille.offsetHeight / 2;
+    const joint = () => photos[3].offsetTop - photos[0].offsetTop - photos[0].offsetHeight;
+    // Ouverture en hauteur : assez pour le texte et sa marge, mesurés
+    const ouvertureY = () => Math.max(photos[0].offsetHeight * ecart, (texte.offsetHeight + 2 * marge - joint()) / 2);
+    // Ouverture de côté : les bords s'écartent jusqu'à dégager le texte. 0 s'il n'y a pas la place (mobile)
+    const ouvertureX = () => {
+      const l = photos[0].offsetWidth, bord = l / 2 + joint();
+      const voulu = Math.max(bord + l * ecart, texte.offsetWidth / 2 + +marge);
+      return voulu > section.clientWidth / 2 - l * .2 ? 0 : voulu - bord;
+    };
+    const versLeHautOuLeBas = i => (i < 2 ? -1 : 1) * ouvertureY();
+
+    ScrollTrigger.create({ trigger: section, pin: true, start: 'top top', end: () => '+=' + section.clientHeight * ecrans, invalidateOnRefresh: true });
+    const tl = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: {
+        trigger: section, scrub: true, invalidateOnRefresh: true,
+        // Le mouvement commence un peu avant l'épinglage : moins de scroll captif
+        start: () => 'top ' + approche * 100 + '%',
+        end: () => '+=' + section.clientHeight * (+ecrans + +approche),
+        onUpdate: s => section.classList.toggle('cc--ouverte', s.progress > .88)
+      }
+    });
+
+    // 1. Le titre est seul, au milieu ; il s'efface quand les photos l'atteignent
+    tl.fromTo(titre, { opacity: 1 }, { opacity: 0, duration: .08 }, .1)
+      .fromTo(titre, { y: () => (texte.offsetHeight - titre.offsetHeight) / 2 }, { y: 0, duration: .05 }, .3);
+    // 2. Les colonnes se croisent : bords par le haut, milieu par le bas, une photo après l'autre
+    colonnes.forEach((col, c) => tl.fromTo(col,
+      { y: () => dehors() * (c === 1 ? 1 : -1) },
+      { y: 0, duration: .42, ease: 'power1.inOut', immediateRender: true, stagger: { each: .05, from: c === 1 ? 'start' : 'end' } }, 0));
+    // 3. La grille grandit et s'ouvre autour du texte
+    tl.fromTo(grille, { scale: DEPART }, { scale: 1, duration: .75, ease: 'power2.inOut' }, .15)
+      .fromTo(bords, { x: 0 }, { x: i => (i < 4 ? -1 : 1) * ouvertureX(), duration: .6, ease: 'power2.inOut' }, .3)
+      .fromTo(colonnes[1], { y: 0 }, { y: versLeHautOuLeBas, duration: .32, ease: 'power1.inOut', immediateRender: false }, .58)
+      .fromTo(bords, { y: 0 }, { y: i => ouvertureX() ? 0 : versLeHautOuLeBas(i % 4), duration: .32, ease: 'power1.inOut', immediateRender: false }, .58)
+    // 4. Le titre revient, avec la phrase et le lien
+      .fromTo(titre, { opacity: 0 }, { opacity: 1, duration: .08, immediateRender: false }, .82)
+      .fromTo(suite, { opacity: 0 }, { opacity: 1, duration: .08 }, .86)
+      .to({}, { duration: .06 }, .94);
+  }
+}
+/* RECETTE : fin */
+</script>
+</body>
+</html>

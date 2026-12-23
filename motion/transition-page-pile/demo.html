@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recette · Transition de page en pile</title>
+<style>
+/* TOKENS : à remplacer par ceux de la fiche DA */
+:root{--fond:#f3efe8;--encre:#1c1a18;--accent:#8a5a2b;--titre:Georgia,"Times New Roman",serif;--texte:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.55 var(--texte);overflow-x:clip}
+h1,h2{font:400 clamp(34px,5vw,64px)/1.05 var(--titre);margin:0 0 .4em}
+.tete{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 4vw}
+.logo{font:400 22px/1 var(--titre)}
+.tete nav{display:flex;gap:4px}
+.tete nav a{display:inline-flex;white-space:nowrap;align-items:center;min-height:44px;padding:0 14px;color:inherit;text-decoration:none;border-bottom:1px solid transparent}
+.tete nav a[aria-current]{border-bottom-color:var(--encre)}
+.tete nav a:focus-visible,.lien-suite:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.une{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:5vw;align-items:center;padding:6vh 4vw 10vh}
+.une p{max-width:40ch}
+.une img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.lien-suite{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:600}
+main section:not(.une){min-height:60vh;display:grid;align-content:center;padding:10vh 6vw;max-width:70ch}
+footer{padding:4vh 6vw;font-size:13px;opacity:.7}
+@media (max-width:800px){
+  .une{grid-template-columns:1fr;padding-top:3vh}
+  .une img{aspect-ratio:4/3}
+  .tete nav a{padding:0 10px}
+}
+
+/* RECETTE : début */
+/* Toute la page (en-tête compris) est dans .tp-page : c'est elle qui recule comme une carte.
+   Aucun élément position:fixed à l'intérieur (un parent transformé le décrocherait de l'écran). */
+.tp-page{background:var(--fond)}
+/* Pendant le départ, le fond derrière la carte est sombre : la carte s'y assombrit en perdant de l'opacité */
+html.tp-depart,html.tp-depart body{background:var(--encre)}
+/* La feuille, couleur de la page, monte par-dessus la carte. Cachée tant qu'elle ne sert pas. */
+.tp-feuille{position:fixed;inset:0;z-index:50;background:var(--fond);transform:translateY(100%);visibility:hidden;pointer-events:none;will-change:transform,opacity}
+.tp-feuille.est-visible,html.tp-arrivee .tp-feuille{visibility:visible;pointer-events:auto}
+/* À l'arrivée sur la nouvelle page, la feuille couvre déjà l'écran avant la première image */
+html.tp-arrivee .tp-feuille{transform:none}
+/* RECETTE : fin */
+</style>
+</head>
+<body>
+
+<!-- RECETTE : début -->
+<!-- La feuille se place en tout premier dans <body>, hors de .tp-page, suivie aussitôt de son petit script.
+     data-couvrir : durée du départ (la carte recule, la feuille monte), ms ; data-decouvrir : durée de l'arrivée (la feuille s'efface), ms ;
+     data-echelle : taille de la carte à la fin du recul ; data-ombre : assombrissement de la carte, de 0 à 1 ; data-montee : px dont la nouvelle page monte en arrivant. -->
+<div class="tp-feuille" id="tp-feuille" aria-hidden="true" data-couvrir="600" data-decouvrir="450" data-courbe="cubic-bezier(.87,0,.13,1)" data-echelle="0.9" data-ombre="0.5" data-montee="24"></div>
+<script>
+  // Arrivée : si la page précédente a fermé la feuille, on la garde fermée dès le départ (aucun éclair de la nouvelle page)
+  try {
+    const v = sessionStorage.getItem('tp-pile');
+    sessionStorage.removeItem('tp-pile');
+    if (v && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('tp-arrivee');
+  } catch (e) { /* stockage indisponible : la page s'affiche sans transition */ }
+</script>
+<div class="tp-page" id="tp-page">
+<!-- RECETTE : fin -->
+
+<header class="tete">
+  <span class="logo">Chalet exemple</span>
+  <!-- data-tp : ce lien passe par la transition. Un lien sans cet attribut navigue normalement. -->
+  <nav aria-label="Pages">
+    <a href="demo.html" aria-current="page">Le chalet</a>
+    <a href="page-2.html" data-tp>Le séjour</a>
+  </nav>
+</header>
+
+<main>
+  <section class="une">
+    <div>
+      <h1>Le chalet</h1>
+      <p>Cliquez sur « Le séjour » : toute la page recule comme une carte posée sur une pile, et s'assombrit ; une feuille de la couleur de la page monte par-dessus. La nouvelle page s'ouvre sous la feuille, qui s'efface pendant que le contenu monte un peu.</p>
+      <p><a class="lien-suite" href="page-2.html" data-tp>Entrer dans le séjour →</a></p>
+    </div>
+    <img src="img/LOC-01_alpes_chalet-isole-neige_PX-29951931.jpg" alt="Chalet de bois isolé dans la neige">
+  </section>
+  <section><h2>L'emplacement</h2><p>Section d'exemple. Faites défiler, puis cliquez sur « Voir le séjour » plus bas : la carte qui recule est l'écran visible, à l'endroit où vous êtes. La transition ne touche jamais au scroll : la page suivante s'ouvre en haut, comme tout lien.</p></section>
+  <section><h2>Les chambres</h2><p>Section d'exemple.</p><p><a class="lien-suite" href="page-2.html" data-tp>Voir le séjour →</a></p></section>
+</main>
+<footer>Photos : voir img/credits.md (Pexels). Démo de la bibliothèque motion UX.D, contenu d'exemple.</footer>
+
+<!-- RECETTE : début -->
+</div><!-- fin de .tp-page -->
+<!-- RECETTE : fin -->
+
+<script>
+/* RECETTE : début */
+{
+  const feuille = document.getElementById('tp-feuille');
+  const page = document.getElementById('tp-page');
+  const COUVRIR = +feuille.dataset.couvrir;     // ms : la carte recule, la feuille monte
+  const DECOUVRIR = +feuille.dataset.decouvrir; // ms : la feuille s'efface sur la nouvelle page
+  const COURBE = feuille.dataset.courbe;        // lente, vive, lente ; sans rebond
+  const ECHELLE = +feuille.dataset.echelle;     // taille finale de la carte
+  const OMBRE = +feuille.dataset.ombre;         // 0 : pas assombrie, 1 : noire
+  const MONTEE = +feuille.dataset.montee;       // px
+  const racine = document.documentElement;
+  const reduit = matchMedia('(prefers-reduced-motion: reduce)');
+  let enCours = false;
+
+  function remettre() {
+    [...page.getAnimations(), ...feuille.getAnimations()].forEach(a => a.cancel());
+    feuille.classList.remove('est-visible');
+    racine.classList.remove('tp-depart', 'tp-arrivee');
+    page.style.clipPath = page.style.transformOrigin = '';
+    enCours = false;
+  }
+
+  // Départ : la page recule et s'assombrit, la feuille monte, puis le lien fait son travail
+  document.addEventListener('click', e => {
+    const lien = e.target.closest('a[data-tp]');
+    if (!lien || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (lien.target && lien.target !== '_self') return;
+    if (lien.origin !== location.origin || reduit.matches) return; // mouvement réduit : navigation normale
+    e.preventDefault();
+    if (enCours) return;
+    enCours = true;
+    try { sessionStorage.setItem('tp-pile', '1'); } catch (err) {}
+    // La carte, c'est l'écran visible : on coupe (sans l'animer) ce qui dépasse, et on la fait reculer vers le centre de l'écran.
+    // Le scroll ne bouge pas.
+    const r = page.getBoundingClientRect();
+    const haut = Math.max(0, -r.top), bas = Math.max(0, r.bottom - innerHeight);
+    page.style.clipPath = `inset(${haut}px 0 ${bas}px 0)`;
+    page.style.transformOrigin = `50% ${haut + (Math.min(innerHeight, r.bottom) - Math.max(0, r.top)) / 2}px`;
+    racine.classList.add('tp-depart');
+    feuille.classList.add('est-visible');
+    page.animate([{ transform: 'none', opacity: 1 }, { transform: `scale(${ECHELLE})`, opacity: 1 - OMBRE }],
+      { duration: COUVRIR, easing: COURBE, fill: 'forwards' });
+    feuille.animate([{ transform: 'translateY(100%)' }, { transform: 'none' }],
+      { duration: COUVRIR * 0.85, delay: COUVRIR * 0.15, easing: COURBE, fill: 'forwards' })
+      .finished.then(() => {
+        // La feuille couvre tout : on remet la page à plat dessous, sinon le navigateur note une position de scroll faussée
+        // par l'échelle et le retour arrière ne retombe pas au bon endroit.
+        page.getAnimations().forEach(a => a.cancel());
+        page.style.clipPath = page.style.transformOrigin = '';
+        location.href = lien.href;
+      });
+  });
+
+  // Arrivée : la feuille s'efface, la page monte un peu sous elle
+  if (racine.classList.contains('tp-arrivee')) {
+    const sortie = { duration: DECOUVRIR, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'forwards' };
+    page.animate([{ transform: `translateY(${MONTEE}px)` }, { transform: 'none' }], sortie);
+    feuille.animate([{ opacity: 1 }, { opacity: 0 }], sortie)
+      .finished.then(() => { remettre(); document.dispatchEvent(new CustomEvent('tp:decouvert')); });
+  }
+
+  // Retour arrière (page gardée en mémoire par le navigateur) : elle ne doit pas rester reculée ni couverte
+  addEventListener('pageshow', e => { if (e.persisted) remettre(); });
+}
+/* RECETTE : fin */
+</script>
+</body>
+</html>

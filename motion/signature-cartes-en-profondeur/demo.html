@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recette · Cartes qui viennent de la profondeur au scroll</title>
+<style>
+/* TOKENS : à remplacer par ceux de la fiche DA */
+:root{--fond:#1b1613;--encre:#f1e9df;--accent:#d3a06f;--papier:#efe6d8;--encre-papier:#2a1f19;--titre:Georgia,"Times New Roman",serif;--texte:system-ui,-apple-system,"Segoe UI",sans-serif;--rayon:0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.55 var(--texte);overflow-x:clip}
+h1,h2{font:400 clamp(34px,5vw,60px)/1.05 var(--titre);margin:0 0 .4em}
+.bloc{min-height:80vh;display:grid;place-content:center;padding:10vh 6vw;max-width:66ch;margin:auto}
+footer{padding:4vh 6vw;font-size:13px;opacity:.7}
+
+/* RECETTE : début */
+/* Sans JavaScript ou en mouvement réduit : le texte, puis une simple grille de cartes */
+.prof{position:relative;padding:12vh 6vw}
+.prof__texte{max-width:36ch}
+.prof__texte p{margin:0 0 1em}
+.prof__paquet{list-style:none;margin:6vh 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:20px}
+.prof__carte{display:flex;flex-direction:column;background:var(--papier);color:var(--encre-papier);border-radius:var(--rayon);overflow:hidden}
+.prof__carte img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
+.prof__carte h3{font:400 clamp(20px,1.7vw,25px)/1.15 var(--titre);margin:0;padding:.7em .8em 0}
+.prof__carte p{margin:0;padding:.35em 1.15em 1.2em;font-size:14px;line-height:1.4}
+
+/* Version 3D : posée par le script (classe prof--3d) */
+.prof{--prof-carte:clamp(190px,min(23vw,38svh),340px)}
+.prof--3d{min-height:100vh;min-height:100svh;overflow:clip;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:center;gap:4vw}
+.prof--3d .prof__texte{position:relative;z-index:1}
+.prof--3d .prof__scene{position:relative;height:calc(var(--prof-carte) * 1.5);perspective:calc(var(--prof-carte) * 4)}
+.prof--3d .prof__paquet{display:block;position:absolute;left:50%;top:50%;width:var(--prof-carte);height:calc(var(--prof-carte) * 1.42);margin:calc(var(--prof-carte) * -.71) 0 0 calc(var(--prof-carte) / -2);transform-style:preserve-3d}
+.prof--3d .prof__carte{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform,opacity}
+/* La photo prend la place que le texte laisse : le texte n'est jamais coupé */
+.prof--3d .prof__carte img{flex:1 1 0;min-height:0;aspect-ratio:auto}
+@media (max-width:760px){
+  .prof{--prof-carte:clamp(190px,min(56vw,32svh),300px)}
+  .prof--3d{grid-template-columns:minmax(0,1fr);align-content:center;gap:9vh}
+}
+/* RECETTE : fin */
+</style>
+</head>
+<body>
+<section class="bloc">
+  <h1>Cartes qui viennent de la profondeur</h1>
+  <p>Faites défiler : un paquet de cartes arrive de loin, vu de biais. Chaque carte se redresse face à vous, puis passe à côté et s'efface pour laisser voir la suivante. La page est épinglée pendant 1,5 écran.</p>
+</section>
+
+<!-- RECETTE : début -->
+<!-- data-ecrans : longueur captive, en écrans ; data-espace : distance entre deux cartes (en largeurs de carte) ; data-tour : degrés tournés d'une carte à l'autre ; data-biais : angle du paquet, en degrés -->
+<section class="prof" id="prof" aria-labelledby="prof-titre" data-ecrans="1.5" data-espace="1.3" data-tour="14" data-biais="26">
+  <div class="prof__texte">
+    <h2 id="prof-titre">Cinq cuvées, une pente</h2>
+    <p>Du blanc du bas du coteau à la syrah des dernières terrasses : la gamme se découvre dans l'ordre de la dégustation.</p>
+  </div>
+  <div class="prof__scene">
+    <ul class="prof__paquet">
+      <li class="prof__carte"><img src="img/VIT-02_ambiance_grappes-blanches-mures_PX-34707049.jpg" alt="Grappes de raisin blanc mûres"><h3>Fendant</h3><p>Blanc, sec et vif<br>CHF 18.– (exemple)</p></li>
+      <li class="prof__carte"><img src="img/VIT-04_ambiance_verres-rose-reflets_PX-7270551.jpg" alt="Verres de vin rosé et leurs reflets"><h3>Œil-de-Perdrix</h3><p>Rosé de pinot noir<br>CHF 19.– (exemple)</p></li>
+      <li class="prof__carte"><img src="img/VIT-04_ambiance_verre-rouge-lumiere-chaude_PX-14465764.jpg" alt="Verre de vin rouge dans une lumière chaude"><h3>Pinot noir</h3><p>Rouge, souple<br>CHF 24.– (exemple)</p></li>
+      <li class="prof__carte"><img src="img/VIT-02_ambiance_grappes-noires-gros-plan_PX-6439510.jpg" alt="Grappes de raisin noir en gros plan"><h3>Cornalin</h3><p>Rouge, fruits noirs<br>CHF 34.– (exemple)</p></li>
+      <li class="prof__carte"><img src="img/VIT-04_ambiance_verre-rouge-silhouette_PX-10834747.jpg" alt="Silhouette d'un verre de vin rouge"><h3>Syrah</h3><p>Rouge, poivrée, de garde<br>CHF 38.– (exemple)</p></li>
+    </ul>
+  </div>
+</section>
+<!-- RECETTE : fin -->
+
+<section class="bloc">
+  <h2>La page reprend</h2>
+  <p>Seuls <code>transform</code> et <code>opacity</code> bougent. La dernière carte ne passe pas : elle reste face au lecteur. Vins et prix : exemples.</p>
+</section>
+<footer>Photos : voir img/credits.md (Pexels). D'après « On-Scroll 3D Stack Motion » (Codrops, MIT), réécrit pour la bibliothèque motion UX.D. Contenu d'exemple.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+/* RECETTE : début */
+{
+  const section = document.getElementById('prof');
+  const cartes = [...section.querySelectorAll('.prof__carte')];
+  const ESPACE = +section.dataset.espace || 1.3;   // distance entre deux cartes, en largeurs de carte
+  const TOUR = +(section.dataset.tour ?? 14);      // degrés tournés d'une carte à l'autre
+  const BIAIS = +(section.dataset.biais ?? 26);    // angle sous lequel on voit le paquet
+  const ECRANS = +section.dataset.ecrans || 1.5;   // longueur captive, en hauteurs d'écran
+  const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const N = cartes.length;
+  const borner = (v, a, b) => Math.min(b, Math.max(a, v));
+
+  // ecrans : écrans défilés depuis que le haut de la section est entré par le bas (1 = section en place)
+  function poser(ecrans) {
+    const largeur = cartes[0].offsetWidth;
+    // La carte n° i est face au lecteur quand avance = i. Le paquet s'approche pendant que la section monte,
+    // puis les cartes passent pendant l'épinglage ; la dernière reste en place sur les 10 derniers %.
+    const avance = ecrans < 1 ? -2 + ecrans * 1.8 : -0.2 + Math.min(1, (ecrans - 1) / ECRANS / 0.9) * (N - 0.8);
+    cartes.forEach((carte, i) => {
+      const d = avance - i;                            // négatif : encore loin ; 0 : face au lecteur ; positif : elle passe
+      const z = d * ESPACE * largeur;
+      const biais = BIAIS * Math.min(1, Math.abs(d) * 1.4);
+      const x = z * Math.sin(BIAIS * Math.PI / 180), y = x * 0.45;
+      carte.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) rotateX(${(-biais * 0.45).toFixed(2)}deg) rotateY(${biais.toFixed(2)}deg) rotateZ(${(d * TOUR).toFixed(2)}deg)`;
+      carte.style.opacity = borner((0.95 - d) / 0.6, 0, 1).toFixed(3);
+      carte.style.visibility = d > 0.95 ? 'hidden' : 'visible';
+    });
+  }
+
+  if (!reduit && window.gsap && window.ScrollTrigger && N > 1) {
+    gsap.registerPlugin(ScrollTrigger);
+    section.classList.add('prof--3d');
+    poser(0);
+    ScrollTrigger.create({ trigger: section, pin: true, start: 'top top', end: () => '+=' + innerHeight * ECRANS, invalidateOnRefresh: true });
+    const suivre = t => poser(t.progress * (1 + ECRANS));
+    ScrollTrigger.create({ trigger: section, start: 'top bottom', end: () => '+=' + innerHeight * (1 + ECRANS), onUpdate: suivre, onRefresh: suivre });
+  }
+  // Sinon (mouvement réduit, GSAP absent) : la grille du CSS reste.
+}
+/* RECETTE : fin */
+</script>
+</body>
+</html>

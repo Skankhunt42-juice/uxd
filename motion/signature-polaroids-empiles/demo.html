@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recette · Polaroïds qui tombent et s'empilent au scroll</title>
+<style>
+/* TOKENS : à remplacer par ceux de la fiche DA */
+:root{--fond:#efe8dc;--encre:#2a211b;--accent:#8a3b2e;--papier:#fbf8f2;--ombre:rgba(42,33,27,.22);--titre:Georgia,"Times New Roman",serif;--texte:system-ui,-apple-system,"Segoe UI",sans-serif;--rayon:2px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.55 var(--texte);overflow-x:clip}
+h1,h2{font:400 clamp(34px,5vw,60px)/1.05 var(--titre);margin:0 0 .4em}
+.bloc{min-height:80vh;display:grid;place-content:center;padding:10vh 6vw;max-width:66ch;margin:auto}
+footer{padding:4vh 6vw;font-size:13px;opacity:.7}
+
+/* RECETTE : début */
+.pol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:4vw;padding:12vh 6vw;overflow:clip}
+.pol__texte{position:relative;z-index:1;max-width:38ch}
+.pol__texte p{margin:0 0 1em}
+.pol__pile{position:relative;z-index:0;list-style:none;margin:0 auto;padding:0;width:min(100%,560px);aspect-ratio:1/1}
+/* La place finale de chaque photo sur la pile : écrite en CSS, jamais animée */
+.pol__place{position:absolute;left:calc(50% + var(--x,0%));top:calc(50% + var(--y,0%));width:var(--pol-carte,46%);transform:translate(-50%,-50%) rotate(var(--r,0deg));z-index:var(--i,0)}
+.pol__carte{margin:0;padding:6% 6% 0;background:var(--papier);border-radius:var(--rayon);box-shadow:0 1px 2px var(--ombre),0 10px 24px -8px var(--ombre)}
+.pol__carte img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
+.pol__carte figcaption{font:italic 400 clamp(13px,1.3vw,17px)/1.2 var(--titre);color:var(--encre);padding:.8em 0 1em;text-align:center}
+@media (max-width:760px){
+  .pol{grid-template-columns:1fr;gap:6vh;padding:10vh 6vw}
+  .pol__pile{width:min(100%,380px)}
+  .pol__carte figcaption{font-size:13px}
+}
+/* RECETTE : fin */
+</style>
+</head>
+<body>
+<section class="bloc">
+  <h1>Polaroïds qui tombent et s'empilent</h1>
+  <p>Faites défiler : les photos tombent l'une après l'autre sur la table et forment une pile, au rythme du scroll. Remontez, elles repartent. La page n'est jamais épinglée.</p>
+</section>
+
+<!-- RECETTE : début -->
+<section class="pol" aria-labelledby="pol-titre">
+  <div class="pol__texte">
+    <h2 id="pol-titre">Les vendanges, en souvenirs</h2>
+    <p>Six jours dans les rangs, de la première grappe au verre sur la terrasse. Les photos se posent sur la pile à mesure que l'on descend.</p>
+  </div>
+  <!-- data-chute : hauteur de chute, en écrans ; data-ecart : chevauchement entre deux photos (1 = l'une après l'autre) -->
+  <ul class="pol__pile" id="pol" data-chute="0.9" data-ecart="0.55">
+    <li class="pol__place" style="--i:1;--x:-14%;--y:-10%;--r:-7deg"><figure class="pol__carte"><img src="img/VIT-02_ambiance_vendangeurs-rangs_PX-5653941.jpg" alt="Vendangeurs dans les rangs de vigne" loading="lazy"><figcaption>Lundi, les premiers rangs</figcaption></figure></li>
+    <li class="pol__place" style="--i:2;--x:16%;--y:-13%;--r:6deg"><figure class="pol__carte"><img src="img/VIT-02_ambiance_secateur-grappe-blanche_PX-8164276.jpg" alt="Sécateur coupant une grappe blanche" loading="lazy"><figcaption>La petite arvine</figcaption></figure></li>
+    <li class="pol__place" style="--i:3;--x:-17%;--y:12%;--r:4deg"><figure class="pol__carte"><img src="img/VIT-02_ambiance_mains-grappe-noire_PX-13996552.jpg" alt="Mains tenant une grappe noire" loading="lazy"><figcaption>Cornalin, mercredi</figcaption></figure></li>
+    <li class="pol__place" style="--i:4;--x:15%;--y:11%;--r:-5deg"><figure class="pol__carte"><img src="img/VIT-02_ambiance_vendangeur-caisse-epaule_PX-11387742.jpg" alt="Vendangeur portant une caisse sur l'épaule" loading="lazy"><figcaption>La dernière caisse</figcaption></figure></li>
+    <li class="pol__place" style="--i:5;--x:-2%;--y:-3%;--r:-2deg"><figure class="pol__carte"><img src="img/VIT-01_ambiance_vignes-feuilles-jaunes_PX-14423787.jpg" alt="Vignes aux feuilles jaunes" loading="lazy"><figcaption>Le coteau en octobre</figcaption></figure></li>
+    <li class="pol__place" style="--i:6;--x:4%;--y:4%;--r:5deg"><figure class="pol__carte"><img src="img/VIT-04_ambiance_verre-terrasse-vue-montagne_PX-28250354.jpg" alt="Verre de vin sur une terrasse face aux montagnes" loading="lazy"><figcaption>Le soir, sur la terrasse</figcaption></figure></li>
+  </ul>
+</section>
+<!-- RECETTE : fin -->
+
+<section class="bloc">
+  <h2>La page reprend</h2>
+  <p>Seuls <code>transform</code> et <code>opacity</code> bougent. La place de chaque photo sur la pile est écrite en CSS : sans JavaScript ou en mouvement réduit, la pile est simplement posée. Légendes : exemples.</p>
+</section>
+<footer>Photos : voir img/credits.md (Pexels). D'après « Scroll-Driven Polaroid Animation » (Tom Miller, CodePen, MIT) : principe réécrit pour la bibliothèque motion UX.D, code d'origine non lu. Contenu d'exemple.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+/* RECETTE : début */
+{
+  const pile = document.getElementById('pol');
+  const cartes = [...pile.querySelectorAll('.pol__carte')];
+  const CHUTE = +pile.dataset.chute || 0.9;    // hauteur de chute, en hauteurs d'écran
+  const ECART = +pile.dataset.ecart || 0.55;   // départ de la photo suivante, en durée d'une chute
+  const VRILLE = 14;                           // rotation en plus pendant la chute, en degrés (s'annule à la pose)
+  const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!reduit && window.gsap && window.ScrollTrigger && cartes.length) {
+    gsap.registerPlugin(ScrollTrigger);
+    const tl = gsap.timeline({
+      scrollTrigger: { trigger: pile, start: 'top 95%', end: 'center 50%', scrub: 0.5, invalidateOnRefresh: true },
+    });
+    cartes.forEach((carte, i) => {
+      const sens = i % 2 ? 1 : -1;
+      const t = i * ECART;
+      // La photo arrive d'au-dessus (masquée par le bord haut de la section), un peu plus grande et plus tournée,
+      // puis se pose à sa place : y, rotation et échelle reviennent à 0, 0 et 1.
+      tl.fromTo(carte,
+        { y: () => -innerHeight * CHUTE, rotation: sens * VRILLE, scale: 1.08 },
+        { y: 0, rotation: 0, scale: 1, duration: 1, ease: 'power2.out' }, t)
+        .fromTo(carte, { opacity: 0 }, { opacity: 1, duration: 0.25, ease: 'none' }, t);
+    });
+  }
+  // Sinon (mouvement réduit, GSAP absent) : la pile du CSS reste posée.
+}
+/* RECETTE : fin */
+</script>
+</body>
+</html>

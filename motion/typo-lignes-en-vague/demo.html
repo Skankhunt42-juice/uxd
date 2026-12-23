@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recette · Les lignes en vague</title>
+<style>
+/* TOKENS : à remplacer par ceux de la fiche DA */
+:root{--fond:#f3efe6;--encre:#23201a;--accent:#8a3b2a;--titre:Georgia,"Times New Roman",serif;--texte:system-ui,-apple-system,"Segoe UI",sans-serif;--vague-repos:.68}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.55 var(--texte)}
+main{max-width:1280px;margin:auto;padding:0 6vw}
+.ouverture,.fin{min-height:80svh;display:grid;align-content:center;justify-items:start;gap:1.4rem;padding:12vh 0}
+.sur-titre{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0}
+h1,h2{font:400 clamp(40px,7vw,88px)/1.05 var(--titre);margin:0;max-width:14ch}
+h2{font-size:clamp(32px,4.5vw,60px)}
+.ouverture p:last-child,.fin p{max-width:52ch;margin:0}
+footer{padding:4vh 6vw;font-size:13px}
+
+/* RECETTE : début */
+/* Sans JavaScript ou en mouvement réduit : les lignes restent alignées, à pleine encre. */
+.vague{margin:0 0 clamp(80px,14vh,140px)}
+.vague p{margin:0;font:400 clamp(23px,3.6vw,46px)/1.4 var(--titre)}
+.vague .vague__titre{max-width:none;margin:0 0 .12em;font:400 clamp(76px,15vw,208px)/.95 var(--titre);color:var(--accent)}
+.vague [data-ligne]{display:block;width:fit-content}
+.vague[data-vers=gauche] [data-ligne]{margin-left:auto;text-align:right}
+.vague--visible [data-ligne]{will-change:transform,opacity}
+/* RECETTE : fin */
+</style>
+</head>
+<body>
+<main>
+  <section class="ouverture">
+    <p class="sur-titre">Domaine viticole · exemple</p>
+    <h1>Une famille, trois élans</h1>
+    <p>Faites défiler : chaque ligne s'écarte en arrivant au milieu de l'écran, puis reprend sa place. Le récit serpente comme un chemin de vigne.</p>
+  </section>
+
+  <section aria-label="Histoire du domaine (exemple)">
+    <!-- RECETTE : début (HTML) -->
+    <!-- data-vers : "droite" (texte calé à gauche, qui s'écarte à droite) ou "gauche" (l'inverse).
+         data-decalage : écart, en part de la largeur du bloc. Une ligne = un élément [data-ligne]. -->
+    <div class="vague" data-vers="droite" data-decalage="0.38">
+      <h2 class="vague__titre" data-ligne>1920</h2>
+      <p>
+        <span data-ligne>Notre aïeule achète</span>
+        <span data-ligne>un coteau de pierre.</span>
+        <span data-ligne>On la dit folle.</span>
+        <span data-ligne>Elle plante quand même,</span>
+        <span data-ligne>rang après rang,</span>
+        <span data-ligne>à la pioche.</span>
+      </p>
+    </div>
+    <div class="vague" data-vers="gauche" data-decalage="0.38">
+      <h2 class="vague__titre" data-ligne>1962</h2>
+      <p>
+        <span data-ligne>Ses fils montent</span>
+        <span data-ligne>les murs de pierre sèche.</span>
+        <span data-ligne>Le mulet s'en va,</span>
+        <span data-ligne>le monorail arrive.</span>
+        <span data-ligne>Le premier vin</span>
+        <span data-ligne>porte notre nom.</span>
+      </p>
+    </div>
+    <div class="vague" data-vers="droite" data-decalage="0.38">
+      <h2 class="vague__titre" data-ligne>2026</h2>
+      <p>
+        <span data-ligne>Trois cousines</span>
+        <span data-ligne>reprennent la cave.</span>
+        <span data-ligne>Même coteau,</span>
+        <span data-ligne>même pierre,</span>
+        <span data-ligne>et toujours la main</span>
+        <span data-ligne>pour vendanger.</span>
+      </p>
+    </div>
+    <!-- RECETTE : fin -->
+  </section>
+
+  <section class="fin">
+    <h2>Goûter la suite</h2>
+    <p>La section d'après laisse aux dernières lignes le temps de passer au milieu de l'écran.</p>
+  </section>
+</main>
+<footer>Démo de la bibliothèque motion UX.D, récit d'exemple. Principe : « On-Scroll Text Motion », Codrops (MIT).</footer>
+
+<script>
+/* RECETTE : début */
+{
+  // Hauteurs d'écran (0 = haut, 1 = bas) : la ligne part à ENTREE, est écartée à MILIEU, est rentrée à SORTIE.
+  const ENTREE = .9, MILIEU = .5, SORTIE = 0;
+  const RAIDEUR = 4;   // 3 = vague douce ; 5 = marche nette entre deux lignes voisines
+
+  const calme = matchMedia('(prefers-reduced-motion: reduce)');
+  const borne = t => Math.min(1, Math.max(0, t));
+  const courbe = t => t < .5 ? Math.pow(2 * t, RAIDEUR) / 2 : 1 - Math.pow(2 - 2 * t, RAIDEUR) / 2;
+  // Part de l'écart pour une ligne à la hauteur u : 0 au bord, 1 au milieu. Lente au milieu, donc lisible.
+  const part = u => u > MILIEU
+    ? courbe(borne((ENTREE - u) / (ENTREE - MILIEU)))
+    : courbe(borne((u - SORTIE) / (MILIEU - SORTIE)));
+
+  document.querySelectorAll('.vague').forEach(bloc => {
+    const sens = bloc.dataset.vers === 'gauche' ? -1 : 1;
+    const decalage = parseFloat(bloc.dataset.decalage) || .38;
+    const lignes = [...bloc.querySelectorAll('[data-ligne]')].map(el => ({ el }));
+    let ecran = 1, repos = 1, visible = false, attente = false;
+
+    // transform en X seulement : la hauteur des lignes ne change pas, on ne la mesure qu'une fois.
+    function mesurer() {
+      const haut = bloc.getBoundingClientRect().top;
+      ecran = document.documentElement.clientHeight;
+      repos = parseFloat(getComputedStyle(bloc).getPropertyValue('--vague-repos')) || 1;
+      for (const l of lignes) {
+        const r = l.el.getBoundingClientRect();
+        l.y = r.top - haut + r.height / 2;
+        // Jamais plus loin que le bord du bloc : aucun débordement, même sur téléphone.
+        l.course = sens * Math.max(0, Math.min(bloc.clientWidth * decalage, bloc.clientWidth - r.width));
+      }
+      placer();
+    }
+
+    function placer() {
+      attente = false;
+      if (calme.matches) {
+        for (const { el } of lignes) el.style.transform = el.style.opacity = '';
+        return;
+      }
+      const haut = bloc.getBoundingClientRect().top;
+      for (const l of lignes) {
+        const p = part((haut + l.y) / ecran);
+        l.el.style.transform = `translate3d(${(l.course * p).toFixed(1)}px,0,0)`;
+        l.el.style.opacity = (repos + (1 - repos) * p).toFixed(3);
+      }
+    }
+
+    // La position se lit dans le scroll : aucun retard sur le doigt, même chemin à l'aller et au retour.
+    addEventListener('scroll', () => {
+      if (visible && !attente) { attente = true; requestAnimationFrame(placer); }
+    }, { passive: true });
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      bloc.classList.toggle('vague--visible', visible && !calme.matches);
+      placer();
+    }, { rootMargin: '100px 0px' }).observe(bloc);
+    new ResizeObserver(mesurer).observe(bloc);
+    addEventListener('resize', mesurer);
+    calme.addEventListener('change', mesurer);
+    document.fonts?.ready.then(mesurer);
+  });
+}
+/* RECETTE : fin */
+</script>
+</body>
+</html>

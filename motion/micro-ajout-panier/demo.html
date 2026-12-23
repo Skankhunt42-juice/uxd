@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recette · La bouteille va au panier</title>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* TOKENS : à remplacer par ceux de la fiche DA */
+:root{--fond:#f4f0e8;--encre:#231c18;--accent:#7a2432;--case:#e7dfd1;--titre:Georgia,"Times New Roman",serif;--texte:system-ui,-apple-system,"Segoe UI",sans-serif;--courbe:cubic-bezier(.22,1,.36,1);--rayon:0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.55 var(--texte);overflow-x:clip}
+h1,h2,h3{font-family:var(--titre);font-weight:400;margin:0}
+h1{font-size:clamp(32px,4.4vw,58px);line-height:1.05}
+h2{font-size:clamp(28px,3.4vw,44px);line-height:1.1}
+.intro{padding:6vh 5vw 5vh;max-width:74ch}
+.intro p{margin:.8em 0 0}
+footer{padding:4vh 5vw;font-size:14px}
+
+/* RECETTE : début */
+.ap-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* L'en-tête reste à l'écran : c'est la cible du vol */
+.ap__tete{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;height:68px;padding:0 5vw;background:var(--fond);border-bottom:1px solid var(--case)}
+.ap__tete b{font:400 20px var(--titre)}
+.ap__lien{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:inherit;text-decoration:none}
+.ap__lien>span:first-child{text-decoration:underline;text-underline-offset:5px}
+.ap__pastille{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;overflow:hidden;background:var(--accent);color:var(--fond);font-size:14px;line-height:1;transition:transform .15s var(--courbe)}
+.ap__pastille.est-vide{transform:scale(0)}
+/* Les produits */
+.ap__liste{list-style:none;margin:0;padding:0 5vw 10vh;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:32px 20px}
+.ap__produit{display:flex;flex-direction:column;gap:4px;transition:opacity .2s,transform .2s var(--courbe)}
+.est-en-vol .ap__produit:not(.est-choisi){opacity:.4;transform:scale(.97)}
+.ap__scene{display:grid;place-items:center;height:clamp(260px,50vh,440px);margin-bottom:12px;padding:20px 0;background:var(--case);border-radius:var(--rayon)}
+.ap__visuel{display:block;height:100%;max-height:100%;min-height:0;width:auto;aspect-ratio:100/340}
+.ap__produit h3{font-size:22px;line-height:1.2}
+.ap__produit p{margin:0;font-size:15px}
+.ap__ajouter{display:grid;place-items:center;min-height:48px;margin-top:12px;padding:0 12px;border:1px solid var(--accent);border-radius:var(--rayon);background:var(--accent);color:var(--fond);font:inherit;font-size:16px;cursor:pointer}
+.ap__ajouter>span:not(.ap-vh){grid-area:1/1;transition:opacity .2s}
+.ap__fait,.est-ajoute .ap__mot{opacity:0}
+.est-ajoute .ap__fait{opacity:1}
+html:not(.js) .ap__ajouter,html:not(.js) .ap__panier{display:none}
+/* Le double qui vole : Y sur l'enveloppe, X et échelle dedans (d'où la courbe) */
+.ap__vol{position:fixed;left:0;top:0;z-index:11;pointer-events:none;will-change:transform}
+.ap__vol>*{display:block;max-width:none;max-height:none;margin:0;will-change:transform,opacity}
+/* Le panier, sans mouvement (peut aller dans micro-panneau-lateral) */
+.ap__panier{min-height:calc(100svh - 68px);scroll-margin-top:68px;padding:8vh 5vw;border-top:1px solid var(--case)}
+.ap__panier ul{list-style:none;margin:3vh 0;padding:0;max-width:720px}
+.ap__panier li{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:16px;min-height:64px;border-bottom:1px solid var(--case)}
+.ap__retirer{min-height:44px;padding:0 8px;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.ap__lien:focus-visible,.ap__ajouter:focus-visible,.ap__retirer:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.ap__produit,.ap__pastille,.ap__ajouter>span:not(.ap-vh){transition:none}}
+/* RECETTE : fin */
+</style>
+</head>
+<body>
+<!-- Bouteilles de démonstration, dessinées pour la recette (à remplacer par des photos détourées) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <linearGradient id="reflet"><stop offset="0" stop-opacity=".35"/><stop offset=".2" stop-color="#fff" stop-opacity=".28"/><stop offset=".34" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-opacity="0"/><stop offset="1" stop-opacity=".42"/></linearGradient>
+  <symbol id="bourgogne" viewBox="0 0 100 340">
+    <path d="M41 8h18v84c0 30 25 44 25 82v150q0 10-10 10H26q-10 0-10-10V174c0-38 25-52 25-82z" fill="var(--verre)"/>
+    <path d="M40 6q0-3 3-3h14q3 0 3 3v52H40z" fill="var(--capsule)"/>
+    <path d="M16 206h68v84H16z" fill="var(--etiquette)"/><path d="M26 268l14-22 9 13 8-11 17 20z" fill="var(--capsule)"/><path d="M34 222h32M40 230h20" stroke="var(--verre)" stroke-width="2"/>
+    <path d="M41 8h18v84c0 30 25 44 25 82v150q0 10-10 10H26q-10 0-10-10V174c0-38 25-52 25-82z" fill="url(#reflet)"/>
+  </symbol>
+  <symbol id="bordeaux" viewBox="0 0 100 340">
+    <path d="M41 8h18v86c0 18 23 18 23 44v186q0 10-10 10H28q-10 0-10-10V138c0-26 23-26 23-44z" fill="var(--verre)"/>
+    <path d="M40 6q0-3 3-3h14q3 0 3 3v58H40z" fill="var(--capsule)"/>
+    <path d="M18 178h64v108H18z" fill="var(--etiquette)"/><path d="M28 262l13-24 9 14 8-12 14 22z" fill="var(--capsule)"/><path d="M34 198h32M40 207h20" stroke="var(--verre)" stroke-width="2"/>
+    <path d="M41 8h18v86c0 18 23 18 23 44v186q0 10-10 10H28q-10 0-10-10V138c0-26 23-26 23-44z" fill="url(#reflet)"/>
+  </symbol>
+</svg>
+
+<!-- RECETTE : début -->
+<header class="ap__tete">
+  <b>Cave d'exemple</b>
+  <a class="ap__lien" id="ap-lien" href="#panier"><span>Panier</span><span class="ap-vh" id="ap-lien-nombre"> : 0 article</span><span class="ap__pastille est-vide" id="ap-pastille" aria-hidden="true"><span>0</span></span></a>
+</header>
+<p class="ap-vh" id="ap-annonce" role="status" aria-live="polite" aria-atomic="true"></p>
+<!-- RECETTE : fin -->
+
+<main>
+  <div class="intro">
+    <h1>La bouteille va au panier</h1>
+    <p>Ajoutez une bouteille : elle quitte sa place, monte au panier en 0,45 s, et le nombre change quand elle arrive. Les autres s'effacent un instant pour laisser voir le trajet.</p>
+  </div>
+
+  <!-- RECETTE : début -->
+  <ul class="ap__liste" id="ap-liste" data-duree="450">
+    <li class="ap__produit" data-id="petite-arvine" data-nom="Petite arvine" data-prix="32">
+      <div class="ap__scene"><svg class="ap__visuel" data-ap-visuel viewBox="0 0 100 340" aria-hidden="true" style="--verre:#6f7a45;--capsule:#b89a55;--etiquette:#f7f2e6"><use href="#bourgogne"/></svg></div>
+      <h3>Petite arvine</h3><p>Blanc, 75 cl (exemple)</p><p>CHF 32.–</p>
+      <button class="ap__ajouter" type="button" data-ap-ajouter><span class="ap__mot">Ajouter</span><span class="ap__fait" aria-hidden="true">Ajouté</span><span class="ap-vh"> au panier : Petite arvine</span></button>
+    </li>
+    <li class="ap__produit" data-id="cornalin" data-nom="Cornalin" data-prix="38">
+      <div class="ap__scene"><svg class="ap__visuel" data-ap-visuel viewBox="0 0 100 340" aria-hidden="true" style="--verre:#2b1a1c;--capsule:#7a2432;--etiquette:#f7f2e6"><use href="#bordeaux"/></svg></div>
+      <h3>Cornalin</h3><p>Rouge, 75 cl (exemple)</p><p>CHF 38.–</p>
+      <button class="ap__ajouter" type="button" data-ap-ajouter><span class="ap__mot">Ajouter</span><span class="ap__fait" aria-hidden="true">Ajouté</span><span class="ap-vh"> au panier : Cornalin</span></button>
+    </li>
+    <li class="ap__produit" data-id="fendant" data-nom="Fendant" data-prix="21">
+      <div class="ap__scene"><svg class="ap__visuel" data-ap-visuel viewBox="0 0 100 340" aria-hidden="true" style="--verre:#8d9358;--capsule:#3f5a4a;--etiquette:#f7f2e6"><use href="#bordeaux"/></svg></div>
+      <h3>Fendant</h3><p>Blanc, 75 cl (exemple)</p><p>CHF 21.–</p>
+      <button class="ap__ajouter" type="button" data-ap-ajouter><span class="ap__mot">Ajouter</span><span class="ap__fait" aria-hidden="true">Ajouté</span><span class="ap-vh"> au panier : Fendant</span></button>
+    </li>
+    <li class="ap__produit" data-id="humagne-rouge" data-nom="Humagne rouge" data-prix="34">
+      <div class="ap__scene"><svg class="ap__visuel" data-ap-visuel viewBox="0 0 100 340" aria-hidden="true" style="--verre:#33211b;--capsule:#231c18;--etiquette:#e9dcc2"><use href="#bourgogne"/></svg></div>
+      <h3>Humagne rouge</h3><p>Rouge, 75 cl (exemple)</p><p>CHF 34.–</p>
+      <button class="ap__ajouter" type="button" data-ap-ajouter><span class="ap__mot">Ajouter</span><span class="ap__fait" aria-hidden="true">Ajouté</span><span class="ap-vh"> au panier : Humagne rouge</span></button>
+    </li>
+  </ul>
+
+  <section class="ap__panier" id="panier" aria-labelledby="ap-panier-titre">
+    <h2 id="ap-panier-titre" tabindex="-1">Votre panier</h2>
+    <ul id="ap-lignes"></ul>
+    <p id="ap-total">Votre panier est vide.</p>
+  </section>
+  <!-- RECETTE : fin -->
+</main>
+
+<footer>Démo de la bibliothèque motion UX.D. Vins, prix et cave d'exemple : rien n'est vendu.</footer>
+
+<script>
+/* RECETTE : début */
+{
+  const $ = id => document.getElementById(id);
+  const liste = $('ap-liste'), pastille = $('ap-pastille'), chiffre = pastille.firstElementChild;
+  const DUREE = +liste.dataset.duree || 450;  // 450 ms au plus : c'est une micro-interaction
+  const CONFIRME = 1600;                      // durée du mot « Ajouté » sur le bouton
+  const reduit = matchMedia('(prefers-reduced-motion:reduce)');
+  const panier = new Map();                   // id → { nom, prix, quantite }
+  const minuteurs = new WeakMap();
+  let vols = 0;
+
+  const chf = n => 'CHF\u00a0' + (Number.isInteger(n) ? n + '.–' : n.toFixed(2)).replace(/\B(?=(\d{3})+\.)/g, "'");
+  const compter = () => [...panier.values()].reduce((s, a) => ({ nombre: s.nombre + a.quantite, total: s.total + a.quantite * a.prix }), { nombre: 0, total: 0 });
+  const articles = n => n + (n > 1 ? ' articles' : ' article');
+
+  // Le contenu change tout de suite ; seul le nombre visible attend l'arrivée de la bouteille
+  function ecrire(annonce) {
+    const { nombre, total } = compter();
+    $('ap-lien-nombre').textContent = ' : ' + articles(nombre);
+    $('ap-annonce').textContent = annonce + (nombre ? ` Panier : ${articles(nombre)}, ${chf(total)}` : ' Votre panier est vide.');
+    $('ap-total').textContent = nombre ? `Total : ${chf(total)}` : 'Votre panier est vide.';
+    $('ap-lignes').replaceChildren(...[...panier].map(([id, a]) => {
+      const li = document.createElement('li'), nom = document.createElement('span'), prix = document.createElement('span'), b = document.createElement('button');
+      nom.textContent = `${a.quantite} × ${a.nom}`;
+      prix.textContent = chf(a.quantite * a.prix);
+      b.type = 'button'; b.className = 'ap__retirer'; b.dataset.id = id;
+      b.textContent = 'Retirer'; b.setAttribute('aria-label', 'Retirer du panier : ' + a.nom);
+      li.append(nom, prix, b);
+      return li;
+    }));
+  }
+  function montrerNombre(anime) {
+    const { nombre } = compter();
+    if (chiffre.textContent === String(nombre)) return;
+    chiffre.textContent = nombre;
+    pastille.classList.toggle('est-vide', !nombre);
+    if (anime && nombre > 1) chiffre.animate([{ transform: 'translateY(160%)' }, { transform: 'none' }], { duration: DUREE / 3, easing: 'cubic-bezier(.22,1,.36,1)' });
+  }
+
+  function voler(produit) {
+    const visuel = produit.querySelector('[data-ap-visuel]');
+    const d = visuel.getBoundingClientRect(), a = pastille.parentElement.getBoundingClientRect();
+    const enveloppe = document.createElement('div'), double = visuel.cloneNode(true);
+    enveloppe.className = 'ap__vol';
+    enveloppe.setAttribute('aria-hidden', 'true');
+    double.style.width = d.width + 'px'; double.style.height = d.height + 'px';
+    enveloppe.append(double);
+    document.body.append(enveloppe);
+
+    // La pastille est au bout du lien (elle peut être à l'échelle 0) : 14 px = son rayon
+    const dx = a.right - 14 - d.width / 2, dy = a.top + a.height / 2 - d.height / 2, petit = 30 / d.height;
+    const reglage = { duration: DUREE, fill: 'forwards' };
+    // Y part vite, X et l'échelle partent lentement : la bouteille monte d'abord, puis file vers le panier
+    enveloppe.animate([{ transform: `translateY(${d.top}px)` }, { transform: `translateY(${dy}px)` }], { ...reglage, easing: 'cubic-bezier(.3,.5,.3,1)' });
+    double.animate([{ opacity: 1 }, { opacity: 1, offset: .8 }, { opacity: 0 }], reglage);
+    const course = double.animate([{ transform: `translateX(${d.left}px) scale(1)` }, { transform: `translateX(${dx}px) scale(${petit})` }], { ...reglage, easing: 'cubic-bezier(.6,0,.4,1)' });
+
+    vols++;
+    produit.classList.add('est-choisi');
+    liste.classList.add('est-en-vol');
+    setTimeout(() => montrerNombre(true), DUREE * .66);
+    setTimeout(() => {
+      if (--vols) return;
+      liste.classList.remove('est-en-vol');
+      liste.querySelectorAll('.est-choisi').forEach(p => p.classList.remove('est-choisi'));
+    }, DUREE * .55);
+    course.finished.finally(() => enveloppe.remove());
+  }
+
+  liste.addEventListener('click', e => {
+    const bouton = e.target.closest('[data-ap-ajouter]');
+    if (!bouton) return;
+    const produit = bouton.closest('[data-id]'), { id, nom, prix } = produit.dataset;
+    const article = panier.get(id) || { nom, prix: +prix, quantite: 0 };
+    article.quantite++;
+    panier.set(id, article);
+    ecrire(`Ajouté au panier : ${nom}.`);
+    bouton.classList.add('est-ajoute');
+    clearTimeout(minuteurs.get(bouton));
+    minuteurs.set(bouton, setTimeout(() => bouton.classList.remove('est-ajoute'), CONFIRME));
+    if (reduit.matches) montrerNombre(false); else voler(produit);
+  });
+
+  $('ap-lignes').addEventListener('click', e => {
+    const b = e.target.closest('.ap__retirer');
+    if (!b) return;
+    const { nom } = panier.get(b.dataset.id);
+    panier.delete(b.dataset.id);
+    ecrire(`Retiré du panier : ${nom}.`);
+    montrerNombre(false);
+    $('ap-panier-titre').focus({ preventScroll: true });  // le bouton a disparu : le focus ne se perd pas
+  });
+}
+/* RECETTE : fin */
+</script>
+</body>
+</html>

@@ -20,15 +20,18 @@ button.r b{display:block;font:400 19px/1.2 var(--titre)}
 button.r small{display:block;font-size:12.5px;opacity:.8}
 button.r:hover,button.r:focus-visible{opacity:.85;outline:none}
 button.r[aria-pressed=true]{opacity:1;border-color:var(--accent);transform:translateX(6px)}
-.fiche{margin-top:auto;padding-top:20px;font-size:13.5px;opacity:.85}
+.fiche{position:sticky;bottom:-28px;z-index:1;margin-top:auto;padding:14px 0 28px;background:var(--fond);border-top:1px solid #ffffff1a;font-size:13.5px}
 .fiche a{color:var(--accent)}
 .aide{margin-top:14px;font-size:12px;opacity:.5}
+.credits{opacity:.75}
+.credits a{color:var(--accent)}
 main{position:relative;background:#fff}
 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 @media (max-width:800px){
   body{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);overflow:auto}
   aside{border-right:0;padding:16px;max-height:45vh}
-  .aide{display:none}
+  .fiche{bottom:-16px;padding-bottom:16px}
+  .aide:not(.credits){display:none}
 }
 </style>
 </head>
@@ -39,6 +42,7 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
   <ol id="liste"></ol>
   <div class="fiche" id="fiche"></div>
   <p class="aide">↑ ↓ pour parcourir</p>
+  <details class="aide credits"><summary>Crédits photo</summary>Pexels, et via Wikimedia Commons (images redimensionnées) : Chalet à Saint-Luc : Gzzz, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a> ; Chalet à Champex : Rémih, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a> ; Murs de Clavau, Sion : Alain Rouiller, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.fr">CC BY-SA 2.0</a> ; Raclette au feu de bois : Ka23 13, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a> ; Assiette valaisanne : Adrian Michael, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr">CC BY-SA 3.0</a> ; Viande séchée : Popo le Chien, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr">CC BY-SA 3.0</a> ; Brisolée : Fanny Schertzer, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr">CC BY-SA 3.0</a>.</details>
 </aside>
 <main><iframe id="demo" title="Démo de la recette"></iframe></main>
 <script>
@@ -51,6 +55,42 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
     ['menu-jeu', 'Menu façon jeu', 'UX · navigation', 'Cliquez sur « Menu », puis survolez ou utilisez les flèches.'],
     ['micro-panneau-lateral', 'Panneau de réservation', 'UX · réservation', 'Cliquez sur « Réserver ». Échap referme.'],
     ['micro-carte-plein-ecran', 'Carte plein écran', 'UX · galerie', 'Cliquez sur une carte. Échap ou « Fermer » la ramènent.'],
+    ['signature-carte-trace', 'Carte qui se trace', 'Signature · 1 épinglage, 2 écrans', 'Faites défiler : le chemin des vignes se dessine, les parcelles apparaissent.'],
+    ['signature-dessin-encre', 'Dessin à l\'encre', 'Signature · sans épinglage', 'Faites défiler : la carte se peint au pinceau quand elle entre à l\'écran, une seule fois.'],
+    ['signature-carrousel-3d', 'Carrousel 3D', 'Signature · sans épinglage', 'Faites défiler : l\'anneau de cartes tourne d\'un demi-tour en traversant l\'écran.'],
+    ['scroll-sections-empilees', 'Sections empilées', 'Scroll · 1 épinglage, 0 écran', 'Faites défiler : chaque section se pose, la suivante monte par-dessus.'],
+    ['scroll-element-voyageur', 'Photo voyageuse', 'Signature · sans épinglage', 'Faites défiler : la bouteille passe de section en section et se pose dans chaque case.'],
+    ['signature-trou-de-serrure', 'Trou de serrure', 'Signature · 1 épinglage, 1,5 écran', 'Faites défiler : la serrure s\'agrandit jusqu\'à ouvrir la cave en plein écran.'],
+    ['typo-mot-qui-change', 'Mot qui change de fin', 'Signature · sans épinglage', 'Au chargement : « Sommet » monte lettre par lettre puis devient « Sommeil ». Faites défiler pour le second exemple.'],
+    ['typo-texte-mise-au-point', 'Texte qui fait sa mise au point', 'Apparition · au scroll, sans épinglage', 'Faites défiler : le manifeste passe du flou au net, mot après mot. Remontez, il redevient flou.'],
+    ['typo-phrase-illustree', 'Phrase illustrée', 'Signature · sans épinglage', 'Faites défiler : les vignettes s\'ouvrent entre les mots et les poussent, l\'une après l\'autre.'],
+    ['micro-galerie-vers-fiche', 'Galerie vers fiche', 'UX · galerie', 'Cliquez sur une photo : elle se range en colonne et la fiche apparaît. Échap ou « Retour » la ramènent.'],
+    ['micro-grille-qui-se-range', 'Grille qui se range', 'UX · galerie', 'Cliquez sur un filtre ou une taille : les photos glissent à leur nouvelle place.'],
+    ['intro-pile-de-photos', 'Pile de photos en couronne', 'Signature · intro du premier écran', 'Au chargement : les photos tombent sur une pile, puis s\'ouvrent en couronne autour du titre. « Rejouer » pour revoir.'],
+    ['micro-sommaire-photos', 'Sommaire qui compose ses photos', 'UX · navigation', 'Survolez une entrée ou passez dessus avec Tab : ses trois photos entrent chacune par un bord. Sur mobile, elles sont posées sous chaque lien.'],
+    ['micro-menu-rideau', 'Menu rideau', 'UX · navigation', 'Ouvrez le menu : le rideau monte, les photos s\'écartent. Refermez-le, même pendant l\'ouverture : il repart du point atteint, vif au départ.'],
+    ['signature-bento-qui-s-ouvre', 'Mosaïque qui s\'ouvre', 'Signature · 1 épinglage, 1,5 écran', 'Faites défiler : on entre dans la mosaïque, la photo du milieu remplit l\'écran et les autres s\'écartent.'],
+    ['signature-polaroids-empiles', 'Polaroïds qui s\'empilent', 'Signature · sans épinglage', 'Faites défiler : les photos tombent l\'une après l\'autre et forment une pile. Remontez, elles repartent.'],
+    ['micro-onglets', 'Onglets qui glissent', 'UX · navigation', 'Cliquez sur Suites ou Chalets, ou utilisez les flèches : le trait glisse, la photo se fond, le texte arrive du côté de l\'onglet.'],
+    ['micro-accordeon', 'Accordéon fluide', 'UX · navigation', 'Ouvrez une question : la réponse se dévoile et les questions du dessous glissent vers le bas. Refermez-la, même pendant le mouvement.'],
+    ['micro-rangee-a-lancer', 'Rangée à lancer', 'UX · galerie', 'Attrapez la rangée et lancez-la : elle glisse, ralentit et n\'a pas de fin. Les flèches avancent d\'une photo.'],
+    ['transition-page-rideau', 'Transition de page en rideau', 'Transition · entre pages', 'Cliquez sur « La cave » : une bande traverse l\'écran, s\'ouvre en plein écran avec le nom de la page, puis la nouvelle page se découvre. « Le domaine » ramène.'],
+    ['transition-page-pile', 'Transition de page en pile', 'Transition · entre pages', 'Cliquez sur « Le séjour » : la page recule comme une carte et s\'assombrit, une feuille monte par-dessus, puis s\'efface sur la page suivante. « Le chalet » ramène.'],
+    ['micro-ajout-panier', 'Bouteille au panier', 'UX · boutique', 'Cliquez sur « Ajouter » : la bouteille monte jusqu\'au panier et le nombre change à son arrivée. « Panier » montre le total.'],
+    ['signature-cartes-en-profondeur', 'Cartes en profondeur', 'Signature · 1 épinglage, 1,5 écran', 'Faites défiler : les cuvées viennent de loin, se redressent une à une face à vous, puis passent à côté. Remontez, elles reviennent.'],
+    ['signature-grappe-au-verre', 'Grappe qui devient un verre', 'Signature · 1 épinglage, 1,5 écran', 'Faites défiler : la grappe se défait, ses grains s\'ouvrent en éventail puis remplissent le verre. Remontez, elle se reforme.'],
+    ['signature-persienne', 'Persienne', 'Signature · 1 épinglage, 2 écrans', 'Faites défiler : des lames s\'ouvrent de bas en haut et découvrent la photo suivante, du matin au soir. Remontez, elles se referment.'],
+    ['scroll-colonnes-en-retard', 'Colonnes en retard', 'Signature · sans épinglage', 'Faites défiler la grille : une colonne suit le doigt, les autres traînent un peu puis se remettent en ligne. Chaque photo reste un lien.'],
+    ['typo-mots-geants', 'Mots géants', 'Signature · 1 épinglage, 2 écrans', 'Faites défiler : la phrase se dit un mot à la fois, en plein écran, chaque lettre suivie de sa trace de couleur. Remontez, elle se rejoue à l\'envers.'],
+    ['typo-lignes-en-vague', 'Lignes en vague', 'Signature · sans épinglage', 'Faites défiler : chaque ligne du récit s\'écarte en passant au milieu de l\'écran, puis se réaligne. Remontez, la vague repart à l\'envers.'],
+    ['typo-surligneur', 'Surligneur', 'Signature · sans épinglage', 'Faites défiler : un feutre surligne les passages importants quand ils arrivent à hauteur de lecture, ligne après ligne, une seule fois.'],
+    ['signature-mur-de-photos', 'Mur de photos', 'Signature · sans épinglage', 'Promenez la souris d\'un bord à l\'autre : le mur glisse avec elle, la rangée du milieu d\'abord, les autres un peu après. Sur mobile, faites défiler.'],
+    ['micro-plan-a-deplacer', 'Plan à déplacer', 'UX · galerie', 'Attrapez le plan et tirez-le dans tous les sens, puis lancez-le. Les quatre flèches font pareil. Au doigt, partez de côté : un geste vertical fait défiler la page.'],
+    ['micro-logo-qui-s-adapte', 'Logo qui s\'adapte', 'UX · navigation', 'Faites défiler : le nom se range derrière son sceau quand un texte ou une photo passe dessous, puis ressort. Entre deux fonds, le logo change de couleur à la ligne.'],
+    ['signature-colonnes-qui-se-croisent', 'Colonnes qui se croisent', 'Signature · 1 épinglage, 1,5 écran', 'Faites défiler : les colonnes de photos se croisent, se rangent en grille, puis s\'écartent autour d\'une phrase et d\'un lien. En remontant, tout repart en sens inverse.'],
+    ['signature-grille-qui-bascule', 'Grille qui bascule', 'Signature · sans épinglage', 'Faites défiler : les photos se redressent en entrant par le bas, restent à plat au milieu de l\'écran, puis se couchent en sortant par le haut.'],
+    ['scroll-parallaxe-cadre', 'Photo qui glisse dans son cadre', 'Signature · sans épinglage', 'Faites défiler : le cadre suit la page, la photo avance deux fois moins vite. Chaque photo s\'ouvre depuis son milieu, puis se referme sur son milieu.'],
+    ['typo-accords-en-miroir', 'Accords en miroir', 'Signature · sans épinglage', 'Faites défiler : les vins et les plats s\'approchent et s\'éloignent en miroir. La paire à hauteur de lecture s\'éclaire et sa photo se pose au milieu.'],
     ['ux-choix-chambre', 'Choix de chambre', 'UX · réservation', 'Cliquez sur une plaque en bas, ou utilisez ← → sur la rangée. Essayez une chambre complète.'],
     ['ux-calendrier-dispo', 'Calendrier de disponibilités', 'UX · réservation', 'Choisissez une arrivée : seuls les départs possibles restent allumés. Essayez le 12.01, puis le 18.01.'],
     ['ux-barre-reservation', 'Barre de réservation', 'UX · réservation', 'Faites défiler : la barre arrive en bas, puis se retire avant « Nous écrire ». Essayez + et −.'],

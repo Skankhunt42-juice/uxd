@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recette · Le surligneur</title>
+<style>
+/* TOKENS : à remplacer par ceux de la fiche DA */
+:root{--fond:#f5f2e9;--encre:#20261f;--surligneur:#efca63;--fond-soir:#1b2420;--encre-soir:#f1eee4;--surligneur-soir:#7d2a3b;--titre:Georgia,"Times New Roman",serif;--texte:system-ui,-apple-system,"Segoe UI",sans-serif;--sg-debord:.12em;--sg-rayon:2px;--sg-courbe:cubic-bezier(.6,0,.3,1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.55 var(--texte);overflow-x:clip}
+section,footer{padding:0 max(6vw,calc(50vw - 520px))}
+section{min-height:88svh;display:grid;align-content:center;gap:1.5rem;padding-block:12vh}
+.ouverture{min-height:78svh}
+.repere{margin:0;font-size:15px}
+h1{font:400 clamp(44px,8vw,104px)/1.02 var(--titre);letter-spacing:-.02em;margin:0;max-width:11ch}
+h2{font:400 clamp(20px,2vw,26px)/1.2 var(--titre);margin:0}
+.chapo{max-width:52ch;margin:0}
+.recit{font:400 clamp(25px,3.3vw,44px)/1.42 var(--titre);max-width:25em;margin:0;text-wrap:pretty}
+.soir{background:var(--fond-soir);color:var(--encre-soir);--surligneur:var(--surligneur-soir)}
+footer{padding-block:4vh;font-size:14px}
+
+/* RECETTE : début */
+/* État de base (sans JavaScript, mouvement réduit, impression) : le passage est déjà surligné. */
+[data-surligneur]{position:relative;isolation:isolate}
+[data-surligneur] mark{
+  color:inherit;background:var(--surligneur);
+  box-shadow:var(--sg-debord) 0 var(--surligneur),calc(-1*var(--sg-debord)) 0 var(--surligneur); /* déborde sans décaler le texte */
+  border-radius:var(--sg-rayon);
+  -webkit-box-decoration-break:clone;box-decoration-break:clone}
+/* Avant le passage du feutre : le texte est là, lisible, sans aplat */
+@media not print{[data-surligneur] mark.sg-attend{background:none;box-shadow:none}}
+/* Une bande par ligne, posée derrière le texte le temps du tracé */
+.sg-bande{position:absolute;z-index:-1;background:var(--surligneur);border-radius:var(--sg-rayon);transform-origin:0 50%;pointer-events:none}
+/* RECETTE : fin */
+</style>
+</head>
+<body>
+<main>
+  <section class="ouverture">
+    <p class="repere">Domaine viticole, récit d'exemple</p>
+    <h1>Lire un coteau</h1>
+    <p class="chapo">Faites défiler. Quand un passage important arrive à hauteur de lecture, un feutre le surligne, ligne après ligne, une seule fois.</p>
+  </section>
+  <section>
+    <h2>Le sol</h2>
+    <!-- RECETTE : début (HTML) -->
+    <p class="recit" data-surligneur>Ici, la vigne tient dans <mark>un schiste qui se délite à la main</mark>. L'eau file, la racine descend, et le grain reste petit. C'est la pierre qui décide du rendement, pas nous.</p>
+    <!-- RECETTE : fin -->
+  </section>
+  <section>
+    <h2>L'altitude</h2>
+    <p class="recit" data-surligneur>Les dernières terrasses montent à <mark>1'050&nbsp;m</mark>. Le jour y chauffe la pierre, la nuit la refroidit d'un coup, et <mark>le raisin garde son acidité jusqu'aux vendanges d'octobre</mark>.</p>
+  </section>
+  <section class="soir">
+    <h2>Le cépage</h2>
+    <p class="recit" data-surligneur>La petite arvine mûrit tard. On l'attend, on la goûte rang par rang, puis on la rentre en une matinée. <mark>Elle finit sur une pointe de sel</mark>, et c'est à cela qu'on la reconnaît.</p>
+  </section>
+</main>
+<footer>Démo de la bibliothèque motion UX.D, contenu d'exemple. Principe : « On-Scroll Text Highlight Animations », Codrops (MIT).</footer>
+
+<script>
+/* RECETTE : début */
+{
+  const VITESSE = 16;            // avance du feutre, en largeurs de caractère (em) par seconde
+  const MIN = 350, MAX = 1200;   // durée d'un passage entier, en ms
+  const HAUTEUR = 70;            // le tracé part quand le passage atteint 70 % de la hauteur d'écran
+
+  const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const restants = new Set(calme ? [] : document.querySelectorAll('[data-surligneur] mark'));
+  restants.forEach(m => m.classList.add('sg-attend'));
+
+  const tracer = async m => {
+    const bloc = m.closest('[data-surligneur]');
+    const vu = m.getBoundingClientRect();
+    if (vu.bottom > 0 && vu.top < innerHeight) {
+      // Un rectangle par ligne : le passage peut se replier sur 2 ou 3 lignes
+      const lignes = [...m.getClientRects()].filter(r => r.width > 1);
+      const origine = bloc.getBoundingClientRect();
+      const style = getComputedStyle(m);
+      const em = parseFloat(style.fontSize);
+      const debord = (parseFloat(style.getPropertyValue('--sg-debord')) || 0) * em;   // jeton en em
+      const total = lignes.reduce((s, r) => s + r.width, 0);
+      const duree = Math.min(MAX, Math.max(MIN, total / em / VITESSE * 1000));
+      let delai = 0;
+      const traits = lignes.map(r => {
+        const b = document.createElement('span');
+        b.className = 'sg-bande';
+        b.setAttribute('aria-hidden', 'true');
+        b.style.cssText = `top:${r.top - origine.top - bloc.clientTop}px;height:${r.height}px;` +
+          `left:${r.left - origine.left - bloc.clientLeft - debord}px;width:${r.width + 2 * debord}px`;
+        bloc.append(b);
+        const part = duree * r.width / total;
+        const a = b.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
+          { duration: part, delay: delai, easing: style.getPropertyValue('--sg-courbe').trim() || 'ease', fill: 'both' });
+        delai += part;
+        return { b, a };
+      });
+      // Si le texte se replie autrement pendant le tracé (téléphone tourné), on finit tout de suite
+      const finir = () => traits.forEach(t => t.a.finish());
+      addEventListener('resize', finir, { once: true });
+      await Promise.all(traits.map(t => t.a.finished)).catch(() => {});
+      removeEventListener('resize', finir);
+      traits.forEach(t => t.b.remove());
+    }
+    m.classList.remove('sg-attend');   // l'aplat normal du <mark> prend le relais, au même endroit
+  };
+
+  // Un seul feutre : les passages se tracent l'un après l'autre, dans l'ordre de lecture
+  let file = Promise.resolve();
+  const lancer = m => {
+    if (!restants.delete(m)) return;
+    vigie.unobserve(m);
+    file = file.then(() => tracer(m));
+  };
+  const vigie = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && lancer(e.target)),
+    { rootMargin: `0px 0px ${HAUTEUR - 100}% 0px` });
+  restants.forEach(m => vigie.observe(m));
+  // En bas de page, un passage peut ne jamais atteindre la hauteur de lecture : on le trace quand même
+  const fin = () => {
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) [...restants].forEach(lancer);
+    if (!restants.size) removeEventListener('scroll', fin);
+  };
+  addEventListener('scroll', fin, { passive: true });
+  fin();
+}
+/* RECETTE : fin */
+</script>
+</body>
+</html>

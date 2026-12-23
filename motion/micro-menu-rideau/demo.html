@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recette · Menu rideau qui se referme à l'endroit</title>
+<style>
+/* TOKENS : à remplacer par ceux de la fiche DA */
+:root{--fond:#f1ede6;--encre:#1b1d1a;--clair:#f1ede6;--accent:#c8923a;--titre:Georgia,"Times New Roman",serif;--texte:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.55 var(--texte);overflow-x:clip}
+h1,h2{font:400 clamp(32px,4.5vw,56px)/1.05 var(--titre);margin:0 0 .4em}
+.logo{position:absolute;top:22px;left:4vw;font:400 22px/1 var(--titre)}
+.une{min-height:100vh;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:4vw;align-items:center;padding:12vh 4vw 6vh}
+.une p{max-width:38ch}
+.mosaique{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.mosaique img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.mosaique img:nth-child(3n+2){transform:translateY(8vh)}
+main section:not(.une){min-height:70vh;display:grid;align-content:center;padding:10vh 6vw;max-width:70ch}
+footer{padding:4vh 6vw;font-size:13px;opacity:.7}
+@media (max-width:800px){
+  .une{grid-template-columns:1fr;padding-top:14vh}
+  .mosaique{grid-template-columns:repeat(2,1fr)}
+  .mosaique img:nth-child(3n+2){transform:none}
+  .mosaique img:nth-child(2n){transform:translateY(4vh)}
+}
+
+/* RECETTE : début */
+html.menu-ouvert{overflow:hidden}
+.mr-bouton{position:fixed;top:12px;right:4vw;z-index:30;min-height:44px;min-width:88px;padding:0 20px;border:1px solid var(--encre);background:var(--fond);color:var(--encre);font:inherit;cursor:pointer}
+.mr-bouton:focus-visible,.mr a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+/* Le cadre fixe coupe tout ce qui dépasse : c'est lui qui joue le rôle du clip-path */
+.mr{position:fixed;inset:0;z-index:20;overflow:hidden;visibility:hidden}
+.mr.est-visible{visibility:visible}
+/* Le volet monte depuis le bas, son contenu descend d'autant : le texte reste immobile, seul le bord avance */
+.mr__volet{height:100%;background:var(--encre);color:var(--clair);transform:translate3d(0,100%,0);will-change:transform}
+.mr__contenu{height:100%;display:grid;align-content:center;padding:12vh 8vw 8vh;transform:translate3d(0,-100%,0);will-change:transform}
+.mr__liste{margin:0;padding:0;list-style:none}
+.mr__liste li{opacity:0;will-change:transform,opacity}
+.mr__liste a{display:inline-block;padding:.12em 0;color:inherit;text-decoration:none;font:400 clamp(38px,6vw,84px)/1.1 var(--titre)}
+.mr__liste a:hover{color:var(--accent)}
+.mr__pied{margin:6vh 0 0;font-size:15px;opacity:.7}
+/* RECETTE : fin */
+</style>
+</head>
+<body>
+
+<!-- RECETTE : début -->
+<button class="mr-bouton" id="mr-bouton" type="button" aria-expanded="false" aria-controls="mr-menu">Menu</button>
+<nav class="mr" id="mr-menu" aria-label="Menu principal" inert
+     data-ouverture="450" data-fermeture="350" data-distance="140" data-rotation="5">
+  <div class="mr__volet">
+    <div class="mr__contenu">
+      <ul class="mr__liste">
+        <li><a href="#chalet">Le chalet</a></li>
+        <li><a href="#sejour">Le séjour</a></li>
+        <li><a href="#chambres">Les chambres</a></li>
+        <li><a href="#reserver">Réserver</a></li>
+      </ul>
+      <p class="mr__pied">Chalet exemple · Evolène · 1'371 m</p>
+    </div>
+  </div>
+</nav>
+<!-- RECETTE : fin -->
+
+<main id="contenu">
+  <section class="une">
+    <span class="logo">Chalet exemple</span>
+    <div>
+      <h1>Menu rideau</h1>
+      <p>Ouvrez le menu : les photos de la page s'écartent du centre, le rideau monte. Refermez-le, même au milieu de l'ouverture : il repart du point où il est, par le même chemin, vif au départ et doux à l'arrivée.</p>
+    </div>
+    <!-- data-mr-ecarte : chaque élément marqué s'écarte du centre de l'écran à l'ouverture -->
+    <div class="mosaique">
+      <img data-mr-ecarte src="img/LOC-01_alpes_village-chalets-neige_PX-11346257.jpg" alt="Village de chalets sous la neige">
+      <img data-mr-ecarte src="img/LOC-01_alpes_pignon-chalet-ciel-bleu_PX-11258665.jpg" alt="Pignon d'un chalet sur ciel bleu">
+      <img data-mr-ecarte src="img/LOC-02_ambiance_cheminee-feu_PX-34963015.jpg" alt="Feu dans la cheminée">
+      <img data-mr-ecarte src="img/LOC-02_ambiance_baie-vitree-vue-montagne_PX-19694696.jpg" alt="Baie vitrée ouverte sur la montagne">
+      <img data-mr-ecarte src="img/LOC-01_alpes_mazot-prairie-glacier_PX-33474002.jpg" alt="Mazot dans la prairie, glacier au fond">
+      <img data-mr-ecarte src="img/LOC-02_ambiance_salon-charpente-apparente_PX-7598361.jpg" alt="Salon sous la charpente">
+    </div>
+  </section>
+  <section id="chalet"><h2>Le chalet</h2><p>Section d'exemple.</p></section>
+  <section id="sejour"><h2>Le séjour</h2><p>Section d'exemple.</p></section>
+  <section id="chambres"><h2>Les chambres</h2><p>Section d'exemple.</p></section>
+  <section id="reserver"><h2>Réserver</h2><p>Section d'exemple.</p></section>
+</main>
+<footer id="pied">Photos : voir img/credits.md (Pexels). Démo de la bibliothèque motion UX.D, contenu d'exemple.</footer>
+
+<script>
+/* RECETTE : début */
+{
+  const menu = document.getElementById('mr-menu');
+  const bouton = document.getElementById('mr-bouton');
+  const derriere = [document.getElementById('contenu'), document.getElementById('pied')]; // la page à rendre inerte
+  const volet = menu.querySelector('.mr__volet');
+  const contenu = menu.querySelector('.mr__contenu');
+  const lignes = [...menu.querySelectorAll('.mr__liste li')];
+  const ecartes = [...document.querySelectorAll('[data-mr-ecarte]')];
+  const OUVERTURE = +menu.dataset.ouverture;  // ms pour un trajet complet
+  const FERMETURE = +menu.dataset.fermeture;
+  const DISTANCE = +menu.dataset.distance;    // px parcourus par chaque élément écarté
+  const ROTATION = +menu.dataset.rotation;    // degrés au plus
+  const reduit = matchMedia('(prefers-reduced-motion: reduce)');
+  // Une seule courbe, appliquée dans le sens du trajet : à l'ouverture comme à la fermeture,
+  // le départ est vif et l'arrivée douce (c'est l'idée de « easeReverse »).
+  const courbe = t => 1 - Math.pow(1 - t, 3);
+
+  // Toute l'animation est une fonction d'un seul nombre p (0 fermé, 1 ouvert).
+  // Chaque morceau occupe une plage de p, linéaire : la courbe est posée une seule fois, sur p.
+  const plage = (p, debut, fin) => Math.min(1, Math.max(0, (p - debut) / (fin - debut)));
+  let p = 0, cible = 0, depart = 0, debutTrajet = 0, duree = 0, image = 0, trajets = [];
+
+  function mesurer() {
+    // Direction de chaque élément depuis le centre de l'écran ; les plus éloignés partent les premiers
+    const cx = innerWidth / 2, cy = innerHeight / 2, max = Math.hypot(cx, cy);
+    trajets = ecartes.map(el => {
+      const r = el.getBoundingClientRect();
+      const dx = r.left + r.width / 2 - cx, dy = r.top + r.height / 2 - cy, d = Math.hypot(dx, dy) || 1;
+      const avance = 0.15 * (1 - Math.min(d / max, 1));
+      return { el, x: dx / d * DISTANCE, y: dy / d * DISTANCE, r: Math.sign(dx || 1) * ROTATION, debut: avance, fin: avance + 0.55 };
+    });
+  }
+
+  function dessiner() {
+    trajets.forEach(t => {
+      const u = plage(p, t.debut, t.fin);
+      t.el.style.transform = u ? `translate3d(${t.x * u}px,${t.y * u}px,0) rotate(${t.r * u}deg)` : '';
+      t.el.style.opacity = u ? 1 - u : '';
+    });
+    const c = 1 - plage(p, 0.2, 1);
+    volet.style.transform = `translate3d(0,${c * 100}%,0)`;
+    contenu.style.transform = `translate3d(0,${-c * 100}%,0)`;
+    lignes.forEach((li, i) => {
+      const l = plage(p, 0.4 + i * 0.06, 0.8 + i * 0.06);
+      li.style.transform = `translate3d(0,${(1 - l) * 40}px,0)`;
+      li.style.opacity = l;
+    });
+    menu.classList.toggle('est-visible', p > 0);
+  }
+
+  function pas(maintenant) {
+    const t = Math.min(1, (maintenant - debutTrajet) / duree);
+    p = depart + (cible - depart) * courbe(t);
+    dessiner();
+    image = t < 1 ? requestAnimationFrame(pas) : 0;
+  }
+
+  // Un nouveau trajet part toujours du point actuel : une fermeture pendant l'ouverture ne saute pas
+  function aller(vers) {
+    cancelAnimationFrame(image);
+    if (p === 0) mesurer();
+    depart = p; cible = vers;
+    duree = (vers ? OUVERTURE : FERMETURE) * Math.abs(vers - p);
+    if (reduit.matches || !duree) { p = vers; dessiner(); return; }
+    debutTrajet = performance.now();
+    image = requestAnimationFrame(pas);
+  }
+
+  function ouvrir() {
+    bouton.setAttribute('aria-expanded', 'true');
+    bouton.textContent = 'Fermer';
+    document.documentElement.classList.add('menu-ouvert');
+    derriere.forEach(el => el.inert = true);
+    menu.inert = false;
+    menu.classList.add('est-visible'); // visible avant le focus : un élément caché ne le reçoit pas
+    aller(1);
+    lignes[0].querySelector('a').focus({ preventScroll: true });
+  }
+
+  function fermer(rendreFocus) {
+    bouton.setAttribute('aria-expanded', 'false');
+    bouton.textContent = 'Menu';
+    document.documentElement.classList.remove('menu-ouvert');
+    derriere.forEach(el => el.inert = false);
+    menu.inert = true;
+    aller(0);
+    if (rendreFocus) bouton.focus({ preventScroll: true });
+  }
+
+  const estOuvert = () => bouton.getAttribute('aria-expanded') === 'true';
+  bouton.addEventListener('click', () => estOuvert() ? fermer(true) : ouvrir());
+  // Un clic sur un lien suffit : le menu se referme et le lien fait son travail
+  menu.addEventListener('click', e => { if (e.target.closest('a')) fermer(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && estOuvert()) fermer(true); });
+}
+/* RECETTE : fin */
+</script>
+</body>
+</html>

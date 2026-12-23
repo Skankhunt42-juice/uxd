@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recette · Les mots géants</title>
+<style>
+/* TOKENS : à remplacer par ceux de la fiche DA */
+:root{--fond:#f3efe7;--encre:#211a1b;--geants-fond:#1d1517;--geants-encre:#f7f0e4;--trace-1:#cf9b52;--trace-2:#a04a34;--trace-3:#5c2230;--titre:Georgia,"Times New Roman",serif;--texte:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.55 var(--texte);overflow-x:clip}
+.bloc{min-height:80vh;display:grid;place-content:center;padding:10vh 6vw;max-width:66ch;margin:auto}
+.bloc h1,.bloc h2{font:400 clamp(34px,5vw,60px)/1.05 var(--titre);margin:0 0 .4em}
+footer{padding:4vh 6vw;font-size:13px;opacity:.7}
+
+/* RECETTE : début */
+/* Sans JavaScript ou en mouvement réduit : la phrase entière, en grand, sur un écran */
+.geants{position:relative;min-height:100vh;min-height:100svh;display:grid;align-content:center;padding:10vh 6vw;background:var(--geants-fond);color:var(--geants-encre)}
+.geants__phrase{font:400 clamp(48px,11vw,170px)/1.05 var(--titre);letter-spacing:-.02em;margin:0}
+/* Version animée (classe posée par le script) : la phrase reste pour les lecteurs d'écran, la scène la montre mot par mot */
+.geants--active{height:100vh;height:100svh;min-height:0;padding:0;overflow:hidden}
+.geants--active .geants__phrase{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* La taille est posée par le script : le mot le plus long remplit la largeur */
+.geants__scene{position:absolute;inset:0;user-select:none;font:400 18vw/1.1 var(--titre);letter-spacing:-.02em}
+.geants__mot{position:absolute;inset:0;display:grid;place-content:center}
+/* Un mot = 4 copies superposées : les 3 traces dessous, le mot lisible toujours au-dessus */
+.geants__couche{grid-area:1/1;white-space:pre}
+.geants__couche>span{display:inline-block}
+.geants__couche[data-rang="0"]{color:var(--geants-encre)}
+.geants__couche[data-rang="1"]{color:var(--trace-1)}
+.geants__couche[data-rang="2"]{color:var(--trace-2)}
+.geants__couche[data-rang="3"]{color:var(--trace-3)}
+/* RECETTE : fin */
+</style>
+</head>
+<body>
+<section class="bloc">
+  <h1>Les mots géants</h1>
+  <p>Une phrase de trois mots se dit un mot à la fois, en plein écran. Au scroll, les lettres montent en file, petites, suivies de leur trace de couleur ; le mot grandit au centre, tient, puis part vers le haut et laisse la place au suivant. Faites défiler.</p>
+</section>
+
+<!-- RECETTE : début -->
+<section class="geants" id="geants" data-ecrans="2">
+  <h2 class="geants__phrase"><span>Pierre</span>, <span>soleil</span>, <span>patience</span></h2>
+</section>
+<!-- RECETTE : fin -->
+
+<section class="bloc">
+  <h2>La page reprend</h2>
+  <p>Le dernier mot reste en place et s'en va avec la page. Chaque mot est posé quatre fois, l'un sur l'autre : le mot lisible, et trois copies teintées qui font le même trajet un peu plus tard. Seul <code>transform</code> bouge.</p>
+</section>
+<footer>D'après « Choreographing Kinetic Typography on Scroll with GSAP » d'Antoine Wodniack (Codrops, MIT), réécrit pour la bibliothèque motion UX.D. Contenu d'exemple.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+/* RECETTE : début */
+{
+  const section = document.getElementById('geants');
+  const mots = [...section.querySelectorAll('.geants__phrase>span')].map(s => s.textContent.trim());
+  const ECRANS = +section.dataset.ecrans || 2;
+  // Toutes les durées sont en écrans de scroll
+  const AVANCE = .7;                 // le premier mot part avant l'épinglage : jamais d'écran vide
+  const ENTREE = .6, SORTIE = .5;    // trajet d'un mot, dernière trace comprise
+  const LECTURE = .2;                // le mot tient, immobile et net
+  const FILE = .16, TRACE = .022;    // retard de la dernière lettre sur la première ; d'une trace sur la précédente
+  const TRACES = 3, PETIT = .3;      // nombre de traces ; échelle des lettres à l'arrivée
+  const LARGEUR = 86, HAUTEUR = 46;  // place du mot le plus long, en % de la largeur et de la hauteur de l'écran
+  const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!reduit && window.gsap && window.ScrollTrigger && mots.length > 1) {
+    gsap.registerPlugin(ScrollTrigger);
+    const scene = document.createElement('div');
+    scene.className = 'geants__scene';
+    scene.setAttribute('aria-hidden', 'true');
+    const lettres = []; // { el, m : rang du mot, couche, k : rang de la trace, i : place dans le mot (0 à 1) }
+    mots.forEach((texte, m) => {
+      const mot = document.createElement('div');
+      mot.className = 'geants__mot';
+      for (let k = TRACES; k >= 0; k--) {
+        const couche = document.createElement('div');
+        couche.className = 'geants__couche';
+        couche.dataset.rang = k;
+        const signes = Array.from(texte);
+        signes.forEach((c, i) => {
+          const el = document.createElement('span');
+          el.textContent = c;
+          couche.append(el);
+          lettres.push({ el, m, couche, k, i: i / Math.max(1, signes.length - 1) });
+        });
+        mot.append(couche);
+      }
+      scene.append(mot);
+    });
+    section.append(scene);
+    section.classList.add('geants--active');
+
+    // Mesures, refaites à chaque redimensionnement (offset… ignore les transform)
+    let loin = 0;
+    const mesurer = () => {
+      // La taille : le mot le plus long remplit LARGEUR de l'écran, sans dépasser HAUTEUR
+      const large = Math.max(...lettres.map(l => l.couche.offsetWidth)) / parseFloat(getComputedStyle(scene).fontSize);
+      scene.style.fontSize = `min(${(LARGEUR / large).toFixed(2)}vw, ${HAUTEUR}vh)`;
+      loin = section.clientHeight / 2 + lettres[0].el.offsetHeight; // hors de l'écran, en bas ou en haut
+      // Les lettres grandissent depuis le centre du mot, pas chacune depuis le sien : le mot reste un mot
+      lettres.map(({ el, couche }) => [el, couche.offsetWidth / 2 - (el.offsetLeft - couche.offsetLeft)])
+        .forEach(([el, x]) => { el.style.transformOrigin = `${x}px 50%`; });
+    };
+
+    // La position de chaque lettre se calcule depuis le scroll seul : aller et retour sont identiques
+    const arrive = gsap.parseEase('power2.out'), grandit = gsap.parseEase('power2.inOut'), part = gsap.parseEase('power2.in');
+    const borne = gsap.utils.clamp(0, 1);
+    const pas = (ECRANS - LECTURE * 2) / (mots.length - 1);
+    const retardMax = FILE + TRACES * TRACE, entree = ENTREE - retardMax, sortie = SORTIE - retardMax;
+    const rendre = t => lettres.forEach(l => {
+      const pose = AVANCE + l.m * pas; // instant où le mot est complet
+      const retard = l.i * FILE + l.k * TRACE;
+      const e = borne((t - (pose - ENTREE + retard)) / entree);
+      const s = l.m < mots.length - 1 ? borne((t - (pose + LECTURE + retard)) / sortie) : 0; // le dernier mot reste
+      const y = loin * (1 - arrive(e) - part(s));
+      const echelle = PETIT + (1 - PETIT) * grandit(borne((e - .4) / .6));
+      const transform = `translate3d(0,${y.toFixed(1)}px,0) scale(${echelle.toFixed(4)})`;
+      if (transform !== l.avant) l.el.style.transform = l.avant = transform;
+    });
+
+    const suivre = st => rendre(st.progress * (AVANCE + ECRANS));
+    mesurer();
+    ScrollTrigger.addEventListener('refreshInit', mesurer);
+    ScrollTrigger.create({ trigger: section, pin: true, start: 'top top', end: () => '+=' + ECRANS * innerHeight });
+    ScrollTrigger.create({ trigger: section, start: () => 'top ' + AVANCE * innerHeight + 'px', end: () => '+=' + (AVANCE + ECRANS) * innerHeight, onUpdate: suivre, onRefresh: suivre });
+    document.fonts?.ready.then(() => ScrollTrigger.refresh()); // la police de la fiche DA change la largeur des mots
+  }
+  // Sinon (mouvement réduit, GSAP absent) : la phrase est écrite en entier, rien n'est épinglé.
+}
+/* RECETTE : fin */
+</script>
+</body>
+</html>

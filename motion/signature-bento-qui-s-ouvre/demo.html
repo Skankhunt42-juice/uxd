@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recette · La mosaïque qui s'ouvre</title>
+<style>
+/* TOKENS : à remplacer par ceux de la fiche DA */
+:root{--fond:#f3efe8;--encre:#1f2421;--fond-mosaique:#e8e1d6;--titre:Georgia,"Times New Roman",serif;--texte:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.55 var(--texte);overflow-x:clip}
+h1,h2{font:400 clamp(34px,5vw,60px)/1.05 var(--titre);margin:0 0 .4em}
+.bloc{min-height:80vh;display:grid;place-content:center;padding:10vh 6vw;max-width:66ch;margin:auto}
+footer{padding:4vh 6vw;font-size:13px;opacity:.7}
+
+/* RECETTE : début */
+/* La mosaïque est posée à sa taille FINALE : la case du cœur fait l'écran entier,
+   les autres l'entourent, hors de l'écran. Au départ, tout est réduit (scale < 1)
+   pour tenir dans l'écran ; au scroll, on revient à l'échelle 1. Aucune image n'est agrandie. */
+.gb{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--fond-mosaique)
+  ;--cote:46vw;--haut:42vh;--gap:3vmin}
+.gb__grille{position:absolute;left:50%;top:50%;display:grid;
+  width:calc(100vw + 2 * var(--cote) + 2 * var(--gap));height:calc(100vh + 2 * var(--haut) + 2 * var(--gap));
+  margin:calc((100vh + 2 * var(--haut) + 2 * var(--gap)) / -2) 0 0 calc((100vw + 2 * var(--cote) + 2 * var(--gap)) / -2);
+  grid-template-columns:var(--cote) 100vw var(--cote);grid-template-rows:var(--haut) 100vh var(--haut);
+  gap:var(--gap);transform-origin:50% 50%}
+.gb__case{position:relative;overflow:hidden;margin:0;background:var(--encre)}
+.gb__case img{display:block;width:100%;height:100%;object-fit:cover}
+/* Voile sombre sous le titre, sur le cœur seulement ; il s'efface avec le titre */
+.gb__voile{position:absolute;inset:0;background:rgba(15,15,15,.38);pointer-events:none}
+/* Le moulinet : 6 cases autour du cœur */
+.gb__case:nth-child(1){grid-column:1;grid-row:1/3}
+.gb__case:nth-child(2){grid-column:2;grid-row:1}
+.gb__case:nth-child(3){grid-column:3;grid-row:1}
+.gb__case--coeur{grid-column:2;grid-row:2}
+.gb__case:nth-child(5){grid-column:3;grid-row:2/4}
+.gb__case:nth-child(6){grid-column:1;grid-row:3}
+.gb__case:nth-child(7){grid-column:2;grid-row:3}
+.gb__titre{position:absolute;z-index:2;left:0;right:0;top:50%;margin:0;padding:0 8vw;transform:translateY(-50%);text-align:center;color:#fff;
+  font:400 clamp(28px,4.4vw,58px)/1.05 var(--titre);text-shadow:0 2px 18px rgba(0,0,0,.5);pointer-events:none}
+.gb__legende{position:absolute;z-index:2;left:6vw;bottom:8vh;margin:0;max-width:30ch;color:#fff;opacity:0;
+  font-size:clamp(17px,1.6vw,21px);text-shadow:0 1px 12px rgba(0,0,0,.5)}
+/* Mouvement réduit ou sans GSAP : la mosaïque posée dans la page, à plat */
+.gb--statique{height:auto;padding:10vh 6vw;display:flex;flex-direction:column}
+.gb--statique .gb__voile{display:none}
+.gb--statique .gb__grille{position:relative;left:auto;top:auto;margin:0 auto;width:auto;height:auto;max-width:1200px;
+  grid-template-columns:1fr 2fr 1fr;grid-template-rows:20vh 40vh 20vh;gap:12px}
+.gb--statique .gb__titre{order:-1;position:relative;top:auto;transform:none;color:var(--encre);text-shadow:none;margin-bottom:5vh;padding:0}
+.gb--statique .gb__legende{position:relative;left:auto;bottom:auto;opacity:1;color:var(--encre);text-shadow:none;margin:3vh auto 0;max-width:1200px}
+/* RECETTE : fin */
+</style>
+</head>
+<body>
+<section class="bloc">
+  <h1>La mosaïque qui s'ouvre</h1>
+  <p>Sept photos d'un hôtel sont rangées en mosaïque. Au scroll, l'écran reste fixe pendant 1,5 écran : on entre dans la mosaïque, la photo du milieu remplit l'écran et les autres s'écartent vers les bords. Faites défiler.</p>
+</section>
+
+<!-- RECETTE : début -->
+<section class="gb" id="gb" data-ecrans="1.5" data-marge="0.86" data-ecart="0.12">
+  <div class="gb__grille">
+    <figure class="gb__case"><img src="img/LOC-04_ambiance_spa-baie-vitree-montagnes_PX-19068959.jpg" alt="Un spa derrière une grande baie vitrée ouverte sur les montagnes"></figure>
+    <figure class="gb__case"><img src="img/LOC-03_ambiance_chambre-baie-vitree_PX-30835932.jpg" alt="Une chambre claire avec une baie vitrée"></figure>
+    <figure class="gb__case"><img src="img/LOC-03_ambiance_lit-tete-bois-claire_PX-19045888.jpg" alt="Un lit à tête de bois clair"></figure>
+    <figure class="gb__case gb__case--coeur"><img src="img/LOC-04_ambiance_piscine-exterieure-vue-hiver_PX-41691113.jpg" alt="Une piscine extérieure chauffée face aux montagnes en hiver"><span class="gb__voile" aria-hidden="true"></span></figure>
+    <figure class="gb__case"><img src="img/LOC-04_ambiance_bain-nordique-neige_PX-20363152.jpg" alt="Un bain nordique dans la neige"></figure>
+    <figure class="gb__case"><img src="img/LOC-02_ambiance_fenetre-hiver-salon_PX-41667728.jpg" alt="Un salon devant une fenêtre ouverte sur l'hiver"></figure>
+    <figure class="gb__case"><img src="img/LOC-04_ambiance_jacuzzi-bois-vallee_PX-36264099.jpg" alt="Un bain chaud en bois au-dessus de la vallée"></figure>
+  </div>
+  <h2 class="gb__titre">Sept espaces, une seule maison</h2>
+  <p class="gb__legende">Exemple : la piscine extérieure, chauffée tout l'hiver.</p>
+</section>
+<!-- RECETTE : fin -->
+
+<section class="bloc">
+  <h2>La page reprend</h2>
+  <p>Seuls bougent l'échelle de la mosaïque et le décalage des cases du bord (transform), puis le titre et la légende (opacity). Les photos ne sont jamais agrandies au-delà de leur taille finale.</p>
+</section>
+<footer>Photos : voir img/credits.md (Pexels). Démo de la bibliothèque motion UX.D, contenu d'exemple.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+/* RECETTE : début */
+{
+  const section = document.getElementById('gb');
+  const grille = section.querySelector('.gb__grille');
+  const coeur = section.querySelector('.gb__case--coeur');
+  const bords = [...section.querySelectorAll('.gb__case:not(.gb__case--coeur)')];
+  const titre = section.querySelector('.gb__titre');
+  const legende = section.querySelector('.gb__legende');
+  const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Échelle de départ : toute la mosaïque tient dans l'écran, avec une marge
+  const depart = () => +section.dataset.marge *
+    Math.min(section.clientWidth / grille.offsetWidth, section.clientHeight / grille.offsetHeight);
+  // Écart d'une case du bord : elle s'éloigne du cœur, dans sa direction, d'une part de l'écran
+  const ecart = (axe) => (i, el) => {
+    const dx = el.offsetLeft + el.offsetWidth / 2 - grille.offsetWidth / 2;
+    const dy = el.offsetTop + el.offsetHeight / 2 - grille.offsetHeight / 2;
+    const n = Math.hypot(dx, dy) || 1;
+    return (axe === 'x' ? dx : dy) / n * Math.max(section.clientWidth, section.clientHeight) * +section.dataset.ecart;
+  };
+
+  if (reduit || !window.gsap || !window.ScrollTrigger) {
+    section.classList.add('gb--statique');
+  } else {
+    gsap.registerPlugin(ScrollTrigger);
+    const tl = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: {
+        trigger: section, pin: true, start: 'top top',
+        end: '+=' + (+section.dataset.ecrans * 100) + '%', scrub: true,
+        invalidateOnRefresh: true
+      }
+    });
+    tl.to([titre, coeur.querySelector('.gb__voile')], { opacity: 0, duration: .2 }, 0)
+      // power1.inOut : l'entrée dans la mosaïque démarre et se pose en douceur
+      .fromTo(grille, { scale: depart }, { scale: 1, ease: 'power1.inOut', duration: .85 }, 0)
+      .fromTo(bords, { x: 0, y: 0 }, { x: ecart('x'), y: ecart('y'), ease: 'power1.in', duration: .85 }, 0)
+      .fromTo(coeur.querySelector('img'), { scale: 1.15 }, { scale: 1, duration: .85 }, 0)
+      .to(legende, { opacity: 1, duration: .15 }, .85);
+  }
+}
+/* RECETTE : fin */
+</script>
+</body>
+</html>

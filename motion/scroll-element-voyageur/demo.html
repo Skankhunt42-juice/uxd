@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recette · Une photo qui traverse les sections</title>
+<style>
+/* TOKENS : à remplacer par ceux de la fiche DA */
+:root{--fond:#16110f;--encre:#f1e9df;--accent:#c98b5e;--case:#2a1d18;--titre:Georgia,"Times New Roman",serif;--texte:system-ui,-apple-system,"Segoe UI",sans-serif;--rayon:0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.55 var(--texte);overflow-x:clip}
+h1,h2{font:400 clamp(34px,5vw,64px)/1.05 var(--titre);margin:0 0 .4em}
+.bloc{min-height:70vh;display:grid;place-content:center;padding:10vh 6vw;max-width:66ch;margin:auto}
+footer{padding:4vh 6vw;font-size:13px;opacity:.7}
+
+/* RECETTE : début */
+/* Les cases (data-etape) donnent la place et la taille de la photo à chaque étape. */
+.voyage{position:relative}
+.voyage__etape{position:relative;overflow:hidden;background:var(--case);border-radius:var(--rayon)}
+.voyage__etape>img{display:block;width:100%;height:100%;object-fit:cover}
+/* Étape 1 : grande ouverture */
+.voyage__ouverture{min-height:100svh;display:grid;align-content:center;justify-items:center;gap:4vh;padding:8vh 6vw;text-align:center}
+.voyage__ouverture .voyage__etape{width:min(1100px,88vw);aspect-ratio:16/9;max-height:62svh}
+/* Étape 2 : petite case entre deux mots */
+.voyage__mots{min-height:100svh;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2vw;padding:8vh 4vw;margin:0;font:400 clamp(44px,10vw,150px)/1 var(--titre)}
+.voyage__mots .voyage__etape{width:clamp(90px,13vw,190px);aspect-ratio:3/4}
+/* Étape 3 : rangée de photos, la case au milieu */
+.voyage__rangee{min-height:100svh;display:grid;align-content:center;gap:4vh;padding:8vh 4vw}
+.voyage__rangee ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:2vw;align-items:center;max-width:1200px;width:100%;margin-inline:auto}
+.voyage__rangee li>img,.voyage__rangee .voyage__etape{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--rayon)}
+.voyage__rangee li:nth-child(1),.voyage__rangee li:nth-child(5){transform:translateY(2vh)}
+/* Mobile : 3 cases, sinon la photo devient illisible */
+@media (max-width:600px){.voyage__rangee ul{grid-template-columns:repeat(3,1fr)}.voyage__rangee li:nth-child(1),.voyage__rangee li:nth-child(5),.voyage__large{display:none}}
+@media (min-width:860px){.voyage__rangee li:nth-child(1),.voyage__rangee li:nth-child(5){transform:translateY(6vh)}.voyage__rangee{gap:10vh}}
+.voyage__rangee p{text-align:center;margin:0;color:var(--accent);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+/* Étape 4 : grande case à côté du texte */
+.voyage__cote{min-height:100svh;display:grid;align-items:center;gap:5vh;padding:8vh 6vw}
+.voyage__cote .voyage__etape{width:100%;aspect-ratio:4/5;max-height:70svh;max-width:560px}
+.voyage__cote p{max-width:44ch}
+@media (min-width:860px){.voyage__cote{grid-template-columns:1fr 1fr;gap:6vw}}
+/* La photo voyageuse : posée par le script (classe voyage--actif), seul transform bouge */
+.voyage--actif .voyage__etape{background:none}
+.voyage__photo{position:absolute;left:0;top:0;z-index:2;overflow:hidden;transform-origin:0 0;pointer-events:none;will-change:transform}
+.voyage__photo>img{position:absolute;display:block;max-width:none;transform-origin:50% 50%;will-change:transform}
+/* RECETTE : fin */
+</style>
+</head>
+<body>
+<section class="bloc">
+  <h1>Une photo qui traverse les sections</h1>
+  <p>Faites défiler : la même photo (la bouteille) passe d'une section à l'autre, se pose dans chaque case, puis repart vers la suivante. Rien n'est épinglé : elle suit le scroll.</p>
+</section>
+
+<!-- RECETTE : début -->
+<div class="voyage" id="voyage" data-pause="0.3">
+  <section class="voyage__ouverture">
+    <h2>Le cornalin, de la vigne au verre</h2>
+    <div class="voyage__etape" data-etape>
+      <img class="voyage__img" src="img/VIT-03_ambiance_goulots-cire-rouge_PX-32891128.jpg" alt="Goulots de bouteilles scellés à la cire rouge">
+    </div>
+  </section>
+
+  <h2 class="voyage__mots"><span>Cire</span><span class="voyage__etape" data-etape aria-hidden="true"></span><span>rouge</span></h2>
+
+  <section class="voyage__rangee" aria-label="De la vigne au verre">
+    <ul>
+      <li><img src="img/VIT-01_ambiance_terrasses-vue-aerienne_PX-32343725.jpg" alt="Vignes en terrasses vues du ciel"></li>
+      <li><img src="img/VIT-02_ambiance_mains-grappe-noire_PX-13996552.jpg" alt="Mains qui cueillent une grappe noire"></li>
+      <li><div class="voyage__etape" data-etape aria-hidden="true"></div></li>
+      <li><img src="img/VIT-03_ambiance_cave-voutee-ancienne_PX-32478446.jpg" alt="Cave voûtée ancienne"></li>
+      <li><img src="img/VIT-04_ambiance_verre-terrasse-vue-montagne_PX-28250354.jpg" alt="Verre de vin sur une terrasse face aux montagnes"></li>
+    </ul>
+    <p><span class="voyage__large">Vigne · </span>vendange · bouteille · cave<span class="voyage__large"> · verre</span></p>
+  </section>
+
+  <section class="voyage__cote">
+    <div class="voyage__etape" data-etape aria-hidden="true"></div>
+    <div>
+      <h2>Cornalin 2024</h2>
+      <p>Une cuvée d'exemple : 18 mois en cave, scellée à la cire, 75 cl. CHF 38.– (prix d'exemple).</p>
+    </div>
+  </section>
+</div>
+<!-- RECETTE : fin -->
+
+<section class="bloc">
+  <h2>La page reprend</h2>
+  <p>Seul <code>transform</code> bouge : le cadre est étiré d'une case à l'autre, et la photo à l'intérieur est contre-étirée pour ne jamais se déformer. En mouvement réduit, chaque case montre la photo, immobile.</p>
+</section>
+<footer>Photos : voir img/credits.md (Pexels). D'après « Consecutive Scroll Animations with One Element » (Codrops, MIT), réécrite sans Flip pour la bibliothèque motion UX.D. Contenu et prix d'exemple.</footer>
+
+<script>
+/* RECETTE : début */
+{
+  const voyage = document.getElementById('voyage');
+  const etapes = [...voyage.querySelectorAll('[data-etape]')];
+  const img = voyage.querySelector('.voyage__img');
+  const PAUSE = +voyage.dataset.pause || 0.3;   // part de chaque trajet où la photo reste posée (0 = jamais immobile, 0.6 = longues haltes)
+  const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const doux = t => 0.5 - 0.5 * Math.cos(Math.PI * t);   // sine.inOut
+
+  if (reduit || etapes.length < 2) {
+    // Mouvement réduit : la photo est posée, immobile, dans chaque case.
+    etapes.slice(1).forEach(e => { const c = img.cloneNode(); c.alt = ''; c.className = ''; e.append(c); });
+  } else {
+    // La photo quitte la première case pour un cadre posé au-dessus de toutes les sections.
+    const cadre = document.createElement('div');
+    cadre.className = 'voyage__photo';
+    cadre.append(img);
+    voyage.append(cadre);
+    voyage.classList.add('voyage--actif');
+
+    let cases = [], arrets = [], W0 = 1, H0 = 1, Wi = 1, Hi = 1, attente = false;
+
+    // Mesure : place de chaque case dans .voyage, et moment du scroll où elle est au centre de l'écran.
+    function mesurer() {
+      const o = voyage.getBoundingClientRect(), y0 = o.top + scrollY;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      cases = etapes.map(e => { const r = e.getBoundingClientRect(); return { x: r.left - o.left, y: r.top - o.top, w: r.width, h: r.height }; });
+      arrets = [];
+      cases.forEach((c, i) => {
+        const s = Math.min(max, Math.max(0, y0 + c.y + c.h / 2 - innerHeight / 2));
+        arrets.push(i ? Math.max(s, arrets[i - 1]) : s);
+      });
+      // Cadre de base : la plus grande case (la photo reste nette), photo en « cover » dedans.
+      const g = cases.reduce((a, c) => (c.w * c.h > a.w * a.h ? c : a));
+      W0 = g.w; H0 = g.h;
+      const r = (img.naturalWidth || 3) / (img.naturalHeight || 4);
+      Wi = Math.max(W0, H0 * r); Hi = Wi / r;
+      cadre.style.width = W0 + 'px'; cadre.style.height = H0 + 'px';
+      img.style.width = Wi + 'px'; img.style.height = Hi + 'px';
+      img.style.left = (W0 - Wi) / 2 + 'px'; img.style.top = (H0 - Hi) / 2 + 'px';
+      poser();
+    }
+
+    // Position de la photo pour le scroll courant : posée dans une case, ou entre deux.
+    function poser() {
+      attente = false;
+      const y = scrollY, n = cases.length;
+      let i = 0;
+      while (i < n - 2 && y > arrets[i + 1]) i++;
+      const a = cases[i], b = cases[i + 1];
+      const d = arrets[i + 1] - arrets[i];
+      const t = d > 0 ? Math.min(1, Math.max(0, (y - arrets[i]) / d)) : (y >= arrets[i + 1] ? 1 : 0);
+      const u = doux(Math.min(1, Math.max(0, (t - PAUSE / 2) / (1 - PAUSE))));
+      const x = a.x + (b.x - a.x) * u, yy = a.y + (b.y - a.y) * u;
+      const w = a.w + (b.w - a.w) * u, h = a.h + (b.h - a.h) * u;
+      const sx = w / W0, sy = h / H0;
+      const c = Math.max(w / Wi, h / Hi);   // la photo couvre toujours le cadre, sans se déformer
+      cadre.style.transform = `translate(${x}px,${yy}px) scale(${sx},${sy})`;
+      img.style.transform = `scale(${c / sx},${c / sy})`;
+    }
+
+    addEventListener('scroll', () => { if (!attente) { attente = true; requestAnimationFrame(poser); } }, { passive: true });
+    new ResizeObserver(mesurer).observe(voyage);
+    addEventListener('resize', mesurer);
+    addEventListener('load', mesurer);
+    if (img.complete) mesurer(); else img.addEventListener('load', mesurer);
+  }
+}
+/* RECETTE : fin */
+</script>
+</body>
+</html>

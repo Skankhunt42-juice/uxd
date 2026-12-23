@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recette · Le texte qui fait sa mise au point</title>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* TOKENS : à remplacer par ceux de la fiche DA */
+:root{--fond:#14181a;--encre:#eef0ec;--accent:#c9a46a;--titre:Georgia,"Times New Roman",serif;--texte:system-ui,-apple-system,"Segoe UI",sans-serif;--flou:10px;--flou-depart:.45}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.55 var(--texte);overflow-x:clip}
+main{max-width:1100px;margin:auto;padding:0 6vw}
+section{min-height:100svh;display:grid;align-content:center;gap:1.4rem;padding:12vh 0}
+.sur-titre{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0}
+h1{font:400 clamp(40px,7vw,88px)/1.05 var(--titre);margin:0}
+.chapo{max-width:58ch;margin:0}
+.manifeste{font:400 clamp(26px,4.2vw,52px)/1.25 var(--titre);max-width:22em;margin:0}
+footer{padding:4vh 6vw;font-size:13px;opacity:.7}
+
+/* RECETTE : début */
+/* Le texte reste écrit en entier dans le HTML : sans JavaScript ou en mouvement réduit, il est net tout de suite. */
+/* Copie lue par les lecteurs d'écran (le texte d'origine), cachée à l'œil */
+.mp__lu{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* Chaque mot = deux couches empilées dans une seule case : floue (filtre FIXE, jamais animé) et nette */
+.mp__mot{display:inline-grid}
+.mp__mot>span{grid-area:1/1}
+.mp__flou{filter:blur(var(--flou));opacity:var(--flou-depart)}
+.mp__net{opacity:0}
+/* RECETTE : fin */
+</style>
+<!-- RECETTE : début (bibliothèques) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<!-- RECETTE : fin -->
+</head>
+<body>
+<main>
+  <section>
+    <p class="sur-titre">Domaine viticole · exemple</p>
+    <h1>Le texte fait sa mise au point</h1>
+    <p class="chapo">Faites défiler : le manifeste passe du flou au net, mot après mot, au rythme du scroll. Remontez, il redevient flou.</p>
+  </section>
+  <section>
+    <p class="sur-titre">Manifeste · exemple</p>
+    <!-- RECETTE : début (HTML) -->
+    <p class="manifeste" data-mise-au-point data-fenetre="0.18">Nous taillons court, nous vendangeons tard, et nous laissons la pierre du coteau parler plus fort que la cave. Chaque bouteille porte une seule année, un seul versant, une seule main.</p>
+    <!-- RECETTE : fin -->
+  </section>
+  <section>
+    <p class="sur-titre">Chalet · exemple</p>
+    <p class="manifeste" data-mise-au-point data-fenetre="0.3">À 1'466 m, le silence se mérite. Le bois sent la résine, le feu tient jusqu'au matin, et la vallée ne se montre qu'à ceux qui ouvrent les volets tôt.</p>
+  </section>
+</main>
+<footer>Démo de la bibliothèque motion UX.D, contenu d'exemple. Principe : « Blurry Text Reveal on Scroll », Codrops (MIT).</footer>
+
+<script>
+/* RECETTE : début */
+addEventListener('DOMContentLoaded', () => {
+  const textes = [...document.querySelectorAll('[data-mise-au-point]')];
+  const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Mouvement réduit ou GSAP absent : rien n'est découpé, le texte est net tel qu'il est écrit
+  if (calme || !window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+
+  textes.forEach(t => {
+    const texte = t.textContent.trim().replace(/\s+/g, ' ');
+    const mots = texte.split(' ');
+    // Copie pour les lecteurs d'écran : le texte d'origine, d'un seul tenant
+    const lu = document.createElement('span');
+    lu.className = 'mp__lu';
+    lu.textContent = texte;
+    // Copie pour l'œil : un mot = deux couches (floue, nette), espaces conservés entre les mots
+    const vu = document.createElement('span');
+    vu.setAttribute('aria-hidden', 'true');
+    mots.forEach((m, i) => {
+      const mot = document.createElement('span');
+      mot.className = 'mp__mot';
+      const flou = document.createElement('span'), net = document.createElement('span');
+      flou.className = 'mp__flou'; net.className = 'mp__net';
+      flou.textContent = net.textContent = m;
+      mot.append(flou, net);
+      vu.append(mot);
+      if (i < mots.length - 1) vu.append(' ');
+    });
+    t.replaceChildren(lu, vu);
+
+    // data-fenetre : part du trajet que dure la mise au point d'un mot (0.18 = une vague étroite)
+    const FENETRE = Math.min(1, Math.max(.02, parseFloat(t.dataset.fenetre) || .18));
+    const n = mots.length;
+    const decalage = n > 1 ? (1 / FENETRE - 1) / (n - 1) : 0;
+
+    const tl = gsap.timeline({
+      defaults: { ease: 'none', duration: 1 },
+      scrollTrigger: {
+        trigger: t,
+        start: 'top bottom-=15%',   // le haut du texte à 85 % de l'écran
+        end: 'bottom center+=15%',  // le bas du texte à 65 % de l'écran
+        scrub: true                 // suit le doigt, sans retard
+      }
+    });
+    tl.to(vu.querySelectorAll('.mp__flou'), { opacity: 0, stagger: decalage }, 0)
+      .to(vu.querySelectorAll('.mp__net'), { opacity: 1, stagger: decalage }, 0);
+  });
+});
+/* RECETTE : fin */
+</script>
+</body>
+</html>

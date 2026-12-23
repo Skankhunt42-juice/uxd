@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recette · Photo qui glisse dans son cadre</title>
+<style>
+/* TOKENS : à remplacer par ceux de la fiche DA */
+:root{--fond:#f1ece3;--encre:#221c17;--clair:#fbf8f2;--voile:20 14 10;--titre:Georgia,"Times New Roman",serif;--texte:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.55 var(--texte)}
+h1,h2{font:400 clamp(34px,5vw,60px)/1.05 var(--titre);margin:0 0 .4em}
+.bloc{min-height:70vh;display:grid;place-content:center;padding:10vh 6vw;max-width:66ch;margin:auto}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;max-width:1240px;margin:auto;padding:16vh 6vw}
+@media (max-width:760px){.duo{grid-template-columns:1fr;gap:32px;padding-block:10vh}}
+footer{padding:4vh 6vw;font-size:13px}
+
+/* RECETTE : début */
+/* Le cadre suit la page et ne bouge jamais. container-type:size donne sa hauteur à la photo (100cqh) */
+.pc{position:relative;margin:0;overflow:hidden;overflow:clip;container-type:size}
+.pc--ecran{height:100vh;height:100svh}
+.pc--texte{aspect-ratio:4/5}
+.pc img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+/* La photo dépasse du cadre juste de ce qu'il faut pour ne jamais montrer un bord : rien en plein écran, plus si le cadre est petit */
+.pc--actif img{--marge:calc(var(--part)*max(0px,100lvh - 100cqh)/2 + 1px);top:calc(-1*var(--marge));height:calc(100% + 2*var(--marge))}
+.pc--visible img{will-change:transform}
+.pc figcaption{position:absolute;inset:auto 0 0;padding:22vh 6vw 6vh;color:var(--clair);background:linear-gradient(to top,rgb(var(--voile)/.78),rgb(var(--voile)/.5) 45%,rgb(var(--voile)/0))}
+.pc figcaption h2{margin:0 0 .15em}
+.pc figcaption p{margin:0;max-width:44ch}
+/* RECETTE : fin */
+</style>
+</head>
+<body>
+<section class="bloc">
+  <h1>La photo glisse dans son cadre</h1>
+  <p>Faites défiler : le cadre suit la page, la photo avance deux fois moins vite. Chaque photo s'ouvre depuis son milieu, puis se referme sur son milieu. La page n'est jamais retenue.</p>
+</section>
+
+<!-- RECETTE : début -->
+<!-- data-part : part du scroll que la photo ne suit pas (0 : photo fixe dans son cadre, 0.5 : moitié moins vite) -->
+<figure class="pc pc--ecran" data-part="0.5">
+  <img src="img/VIT-01_suisse_vignoble-paysage-alpin_PX-34481946.jpg" width="1600" height="1066" alt="Rangs de vigne au pied d'une paroi rocheuse, montagnes au loin">
+  <figcaption><h2>La vigne</h2><p>Des rangs courts, au pied de la roche.</p></figcaption>
+</figure>
+<figure class="pc pc--ecran" data-part="0.5">
+  <img src="img/VIT-02_ambiance_vendangeur-coupe_PX-10922983.jpg" width="1600" height="900" alt="Vendangeur qui coupe une grappe à la main">
+  <figcaption><h2>La vendange</h2><p>Tout se coupe à la main.</p></figcaption>
+</figure>
+<figure class="pc pc--ecran" data-part="0.5">
+  <img src="img/VIT-03_ambiance_cave-tunnel-bouteilles_PX-2581022.jpg" width="1600" height="1067" alt="Longue cave voûtée bordée de tonneaux">
+  <figcaption><h2>La cave</h2><p>L'hiver passe ici, au frais et au calme.</p></figcaption>
+</figure>
+<!-- RECETTE : fin -->
+
+<section class="duo">
+  <!-- Le même code dans un cadre plus petit, à côté d'un texte : glissement plus discret -->
+  <figure class="pc pc--texte" data-part="0.25">
+    <img src="img/VIT-02_ambiance_grappes-blanches-mures_PX-34707049.jpg" width="900" height="1350" alt="Deux grappes de raisin blanc mûr tenues à bout de bras">
+  </figure>
+  <div>
+    <h2>Dans un petit cadre</h2>
+    <p>Le même code, à côté d'un texte. La photo dépasse un peu de son cadre, juste assez pour ne jamais laisser voir un bord vide.</p>
+  </div>
+</section>
+<section class="bloc">
+  <h2>La page reprend</h2>
+  <p>Seul <code>transform</code> bouge, au rythme exact du scroll. En remontant, tout repart en sens inverse.</p>
+</section>
+<footer>Photos : voir img/credits.md (Pexels). D'après « Infinite Parallax Scroll with GSAP &amp; Lenis » (Joe Ben Taylor, Codrops), principe réécrit pour la bibliothèque motion UX.D. Contenu d'exemple.</footer>
+
+<script>
+/* RECETTE : début */
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const cadres = [...document.querySelectorAll('.pc')].map(el => {
+    const v = parseFloat(el.dataset.part), part = Number.isFinite(v) ? Math.min(.6, Math.max(0, v)) : .5;
+    el.style.setProperty('--part', part);
+    el.classList.add('pc--actif');
+    return { el, part, photo: el.querySelector('img') };
+  });
+  const visibles = new Set();
+  let demande = 0;
+
+  function poser() {
+    demande = 0;
+    const H = innerHeight;
+    // On mesure tous les cadres, jamais transformés, puis on écrit
+    const mesures = [...visibles].map(c => [c, c.el.getBoundingClientRect()]);
+    for (const [{ part, photo }, r] of mesures)
+      photo.style.transform = `translate3d(0,${(part * (H / 2 - r.top - r.height / 2)).toFixed(2)}px,0)`;   // 0 quand le cadre est au milieu de l'écran
+  }
+  const demander = () => { demande ||= requestAnimationFrame(poser); };
+
+  // Seuls les cadres proches de l'écran sont calculés
+  const guetteur = new IntersectionObserver(entrees => {
+    for (const e of entrees) {
+      const c = cadres.find(c => c.el === e.target);
+      visibles[e.isIntersecting ? 'add' : 'delete'](c);
+      c.el.classList.toggle('pc--visible', e.isIntersecting);
+    }
+    demander();
+  }, { rootMargin: '50% 0px' });
+  cadres.forEach(c => guetteur.observe(c.el));
+  addEventListener('scroll', demander, { passive: true });
+  addEventListener('resize', demander);
+}
+/* RECETTE : fin */
+</script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recette · La pile de photos qui s'ouvre en couronne</title>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* TOKENS : à remplacer par ceux de la fiche DA */
+:root{--fond:#efe9e0;--encre:#1d1a17;--accent:#7a2e2a;--titre:Georgia,"Times New Roman",serif;--texte:system-ui,-apple-system,"Segoe UI",sans-serif;--rayon-photo:2px;--pose-duree:.45s;--pose-decalage:60ms;--ouverture-duree:1.1s;--ouverture-decalage:40ms;--courbe:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.55 var(--texte);overflow-x:clip}
+.sur-titre{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0}
+.bas{position:absolute;top:16px;right:16px;z-index:2}
+.rejouer{font:inherit;font-size:15px;color:var(--encre);background:var(--fond);border:1px solid currentColor;border-radius:2px;padding:10px 18px;min-height:44px;cursor:pointer}
+.suite{max-width:760px;margin:auto;padding:12vh 6vw;display:grid;gap:1.2rem}
+.suite h2{font:400 clamp(28px,4vw,44px)/1.15 var(--titre);margin:0}
+.suite p{margin:0;max-width:60ch}
+footer{padding:4vh 6vw;font-size:13px;opacity:.75}
+
+/* RECETTE : début */
+/* Le premier écran. --n : nombre de photos ; --carte : largeur d'une photo (2:3) ;
+   --rayon : distance du centre de l'écran au centre d'une photo, bornée pour tenir dans l'écran. */
+.pile{--n:8;--carte:clamp(58px,13vmin,124px);--rayon-max:300px;
+  --rayon:min(var(--rayon-max),calc(min(50vw,50svh) - var(--carte)*.75 - 16px));
+  position:relative;min-height:100svh;display:grid;place-items:center;overflow:clip}
+.pile__anneau{position:absolute;inset:0;pointer-events:none}
+/* État final, écrit en CSS : c'est lui qu'on voit sans JavaScript, en mouvement réduit et après l'intro.
+   Chaque photo est portée sur la couronne (rotate + translateY), puis redressée (rotate inverse + --pente). */
+.pile__carte{--a:calc((var(--i) + 1) * 360deg / var(--n));
+  position:absolute;left:50%;top:50%;width:var(--carte);aspect-ratio:2/3;
+  margin:calc(var(--carte) * -.75) 0 0 calc(var(--carte) * -.5);
+  transform:rotate(var(--a)) translateY(calc(-1 * var(--rayon))) rotate(calc(var(--pente, 0deg) - var(--a))) scale(1);
+  border-radius:var(--rayon-photo);overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.pile__carte img{display:block;width:100%;height:100%;object-fit:cover}
+/* Sert à lire --rayon en pixels depuis le script */
+.pile__mesure{position:absolute;width:var(--rayon);height:0;visibility:hidden}
+.pile__texte{position:relative;z-index:1;text-align:center;display:grid;gap:.4rem;
+  max-width:calc(2 * (var(--rayon) - var(--carte) * .75) - 16px)}
+.pile__titre{font:400 clamp(30px,8vmin,76px)/1 var(--titre);margin:0;letter-spacing:-.01em}
+/* En attente de l'intro : photos et titre cachés (seulement si le mouvement est permis) */
+@media (prefers-reduced-motion:no-preference){
+  .js .pile:not(.pile--prete) .pile__carte,.js .pile:not(.pile--prete) .pile__texte{opacity:0}
+}
+/* RECETTE : fin */
+</style>
+</head>
+<body>
+<main>
+  <!-- RECETTE : début (HTML) -->
+  <section class="pile" data-tour="90" aria-labelledby="pile-titre">
+    <div class="pile__anneau" aria-hidden="true">
+      <span class="pile__mesure"></span>
+      <figure class="pile__carte" style="--i:0;--pente:-3deg"><img src="img/VIT-02_ambiance_grappe-lumiere-doree_PX-34491610.jpg" alt=""></figure>
+      <figure class="pile__carte" style="--i:1;--pente:2deg"><img src="img/VIT-01_suisse_rangs-vignes-montagnes_PX-34459989.jpg" alt=""></figure>
+      <figure class="pile__carte" style="--i:2;--pente:-1deg"><img src="img/VIT-03_ambiance_barriques-marquees-craie_PX-2440526.jpg" alt=""></figure>
+      <figure class="pile__carte" style="--i:3;--pente:4deg"><img src="img/VIT-02_ambiance_vendangeuses-hotte_PX-8164316.jpg" alt=""></figure>
+      <figure class="pile__carte" style="--i:4;--pente:-2deg"><img src="img/VIT-01_ambiance_feuilles-vigne-contre-jour_PX-5873803.jpg" alt=""></figure>
+      <figure class="pile__carte" style="--i:5;--pente:3deg"><img src="img/VIT-02_ambiance_panier-osier-raisin_PX-28699913.jpg" alt=""></figure>
+      <figure class="pile__carte" style="--i:6;--pente:-4deg"><img src="img/VIT-03_ambiance_cave-pierre-barriques_PX-19772194.jpg" alt=""></figure>
+      <figure class="pile__carte" style="--i:7;--pente:1deg"><img src="img/VIT-01_ambiance_vignoble-automne-couleurs_PX-36028112.jpg" alt=""></figure>
+    </div>
+    <div class="pile__texte">
+      <p class="sur-titre">Exemple</p>
+      <h1 class="pile__titre" id="pile-titre">Vendanges</h1>
+    </div>
+    <!-- RECETTE : fin -->
+    <div class="bas"><button class="rejouer" type="button" onclick="location.reload()">Rejouer</button></div>
+  </section>
+  <section class="suite">
+    <h2>Une pile de photos qui s'ouvre en couronne</h2>
+    <p>Au chargement, les photos tombent une à une sur une pile au centre de l'écran, puis la pile s'ouvre : chaque photo décrit un quart de tour et se pose sur une couronne autour du titre, légèrement penchée, comme des tirages posés sur une table. Le titre apparaît pendant l'ouverture. Environ 2,3 s, une seule fois, puis plus rien ne bouge.</p>
+    <p>Sans JavaScript ou en mouvement réduit, la couronne est déjà posée.</p>
+  </section>
+</main>
+<footer>Démo de la bibliothèque motion UX.D, contenu d'exemple. Principe : « Entrance Animation for Images », deadrabbbbit pour Codrops (MIT). Photos : Pexels, voir img/credits.md.</footer>
+
+<script>
+/* RECETTE : début */
+{
+  const pile = document.querySelector('.pile');
+  const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pret = () => pile.classList.add('pile--prete');
+
+  if (!pile || calme || !Element.prototype.animate || !('IntersectionObserver' in window)) {
+    pile && pret();
+  } else {
+    const cartes = [...pile.querySelectorAll('.pile__carte')];
+    const texte = pile.querySelector('.pile__texte');
+    const TOUR = parseFloat(pile.dataset.tour) || 90; // degrés parcourus par chaque photo en quittant la pile
+    const ATTENTE_MAX = 1500;                          // jamais plus de 1,5 s d'attente des photos
+    // Les durées viennent des tokens (:root)
+    const css = getComputedStyle(document.documentElement);
+    const ms = nom => { const v = css.getPropertyValue(nom).trim(); return parseFloat(v) * (/ms$/.test(v) ? 1 : 1000) || 0; };
+    const POSE = ms('--pose-duree'), POSE_PAS = ms('--pose-decalage');
+    const OUVRE = ms('--ouverture-duree'), OUVRE_PAS = ms('--ouverture-decalage');
+    const COURBE = css.getPropertyValue('--courbe').trim() || 'ease-out';
+
+    // Même liste de fonctions au départ et à l'arrivée : le navigateur interpole chaque terme,
+    // la photo décrit donc un arc en s'éloignant du centre, et reste droite (les deux rotate se compensent).
+    const pose = (a, r, pente, echelle) => `rotate(${a}deg) translateY(${-r}px) rotate(${pente - a}deg) scale(${echelle})`;
+
+    function jouer() {
+      const n = cartes.length;
+      const rayon = pile.querySelector('.pile__mesure').getBoundingClientRect().width;
+      const finPose = (n - 1) * POSE_PAS + POSE;
+      const animations = [];
+      cartes.forEach((c, i) => {
+        const a = (i + 1) * 360 / n;
+        const pente = parseFloat(c.style.getPropertyValue('--pente')) || 0;
+        const surPile = pose(a - TOUR, 0, pente * 2, 1);
+        // 1. la photo tombe sur la pile
+        animations.push(c.animate(
+          [{ opacity: 0, transform: pose(a - TOUR, 0, pente * 2, 1.12) }, { opacity: 1, transform: surPile }],
+          { duration: POSE, delay: i * POSE_PAS, easing: COURBE, fill: 'both' }));
+        // 2. la pile s'ouvre : la photo gagne sa place sur la couronne (fill forwards : rien avant son départ)
+        animations.push(c.animate(
+          [{ opacity: 1, transform: surPile }, { opacity: 1, transform: pose(a, rayon, pente, 1) }],
+          { duration: OUVRE, delay: finPose + 80 + i * OUVRE_PAS, easing: COURBE, fill: 'forwards' }));
+      });
+      animations.push(texte.animate(
+        [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }],
+        { duration: OUVRE * .8, delay: finPose + 80 + OUVRE * .25, easing: COURBE, fill: 'both' }));
+      pret();
+      // À la fin, on rend la main au CSS : la couronne suit ensuite les redimensionnements
+      Promise.all(animations.map(x => x.finished)).then(() => animations.forEach(x => x.cancel())).catch(() => {});
+    }
+
+    const photos = Promise.all(cartes.map(c => { const img = c.querySelector('img'); return img.decode ? img.decode().catch(() => {}) : null; }));
+    const delai = new Promise(r => setTimeout(r, ATTENTE_MAX));
+    Promise.race([photos, delai]).then(() => {
+      const obs = new IntersectionObserver(e => {
+        if (!e.some(x => x.isIntersecting)) return;
+        obs.disconnect();
+        jouer();
+      });
+      obs.observe(pile);
+    });
+  }
+}
+/* RECETTE : fin */
+</script>
+</body>
+</html>

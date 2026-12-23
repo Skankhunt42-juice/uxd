@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recette · Le mur de photos qui suit la souris</title>
+<style>
+/* TOKENS : à remplacer par ceux de la fiche DA */
+:root{--fond:#f3efe8;--encre:#1f1c19;--accent:#7b3a22;--titre:Georgia,"Times New Roman",serif;--texte:system-ui,-apple-system,"Segoe UI",sans-serif;--rayon:2px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.55 var(--texte)}
+.sur-titre{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0}
+.suite{max-width:760px;margin:auto;padding:14vh 6vw;display:grid;gap:1.2rem}
+.suite h2{font:400 clamp(28px,4vw,44px)/1.15 var(--titre);margin:0}
+.suite p{margin:0;max-width:60ch}
+footer{padding:4vh 6vw;font-size:13px}
+
+/* RECETTE : début */
+/* --angle : inclinaison du mur (positif, le mur monte vers la droite) ;
+   --course : trajet du mur de chaque côté, en part de la largeur de la section. */
+.mur{--angle:9deg;--course:.14;--ecart:clamp(8px,1vw,14px);
+  position:relative;min-height:100svh;display:grid;place-items:center;padding:24px;overflow:clip}
+/* Le mur déborde juste assez pour couvrir les coins une fois penché, même au bout de sa course */
+.mur__plan{position:absolute;left:50%;top:50%;
+  width:calc(100% * (cos(var(--angle)) + 2 * var(--course)) + 110svh * sin(var(--angle)) + 24px);
+  height:calc(100% * cos(var(--angle)) + 100vw * sin(var(--angle)) + 24px);
+  transform:translate(-50%,-50%) rotate(calc(-1 * var(--angle)));
+  display:grid;grid-template-rows:repeat(5,minmax(0,1fr));gap:var(--ecart)}
+.mur__rang{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--ecart);min-height:0}
+.mur--actif .mur__rang{will-change:transform}
+.mur__rang img{display:block;width:100%;height:100%;min-height:0;object-fit:cover;border-radius:var(--rayon)}
+/* Le carton reste droit et immobile : c'est lui qu'on lit, jamais un texte posé sur les photos */
+.mur__carton{position:relative;display:grid;gap:.9rem;justify-items:center;text-align:center;
+  width:min(100%,460px);padding:clamp(28px,4vw,48px) clamp(22px,3.4vw,44px);
+  background:var(--fond);color:var(--encre);border-radius:var(--rayon)}
+.mur__titre{font:400 clamp(34px,4.6vw,58px)/1.05 var(--titre);letter-spacing:-.01em;margin:0}
+.mur__carton p{margin:0}
+.mur__lien{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;margin-top:.4rem;
+  color:var(--fond);background:var(--encre);border-radius:var(--rayon);text-decoration:none}
+.mur__lien:hover{text-decoration:underline;text-underline-offset:4px}
+.mur__lien:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+/* RECETTE : fin */
+</style>
+</head>
+<body>
+<main>
+  <!-- RECETTE : début (HTML) -->
+  <section class="mur" aria-labelledby="mur-titre">
+    <div class="mur__plan" role="img" aria-label="Vingt photos du chalet : le hameau, les chambres, le séjour, les bains et les sentiers">
+      <div class="mur__rang">
+        <img src="img/LOC-01_alpes_village-chalets-neige_PX-11346257.jpg" width="720" height="480" alt="" decoding="async">
+        <img src="img/LOC-02_ambiance_salon-cheminee-cosy_PX-9890644.jpg" width="720" height="480" alt="" decoding="async">
+        <img src="img/LOC-05_ambiance_sentier-prairie-sommets_PX-37220632.jpg" width="720" height="480" alt="" decoding="async">
+        <img src="img/LOC-04_ambiance_piscine-chauffee-hotel-neige_PX-14199625.jpg" width="720" height="540" alt="" decoding="async">
+      </div>
+      <div class="mur__rang">
+        <img src="img/LOC-03_ambiance_lit-tete-bois-claire_PX-19045888.jpg" width="720" height="480" alt="" decoding="async">
+        <img src="img/LOC-01_alpes_chalet-isole-neige_PX-29951931.jpg" width="720" height="480" alt="" decoding="async">
+        <img src="img/LOC-02_ambiance_cuisine-ilot-bois_PX-19737872.jpg" width="720" height="480" alt="" decoding="async">
+        <img src="img/LOC-01_alpes_mazot-prairie-glacier_PX-33474002.jpg" width="720" height="540" alt="" decoding="async">
+      </div>
+      <div class="mur__rang">
+        <img src="img/LOC-04_ambiance_bain-nordique-bois-foret_PX-30302449.jpg" width="640" height="853" alt="" decoding="async">
+        <img src="img/LOC-05_ambiance_randonnee-cretes-alpines_PX-29850396.jpg" width="720" height="540" alt="" decoding="async">
+        <img src="img/LOC-02_ambiance_sejour-poutres-chaleureux_PX-9056659.jpg" width="720" height="480" alt="" decoding="async">
+        <img src="img/LOC-04_ambiance_piscine-debordement-vue-alpes_PX-20868196.jpg" width="640" height="853" alt="" decoding="async">
+      </div>
+      <div class="mur__rang">
+        <img src="img/LOC-01_alpes_chalet-prairie-montagne_PX-5148321.jpg" width="720" height="411" alt="" decoding="async">
+        <img src="img/LOC-03_ambiance_chambre-bois-fenetre_PX-30070551.jpg" width="720" height="480" alt="" decoding="async">
+        <img src="img/LOC-05_ambiance_ski-poudreuse-pente_PX-15318901.jpg" width="720" height="480" alt="" decoding="async">
+        <img src="img/LOC-03_ambiance_baignoire-mur-pierre_PX-15699887.jpg" width="640" height="960" alt="" decoding="async" style="object-position:50% 72%">
+      </div>
+      <div class="mur__rang">
+        <img src="img/LOC-03_ambiance_chambre-a-frame-vue_PX-19737838.jpg" width="640" height="960" alt="" decoding="async" style="object-position:50% 75%">
+        <img src="img/LOC-01_alpes_hameau-chalets-coteau_PX-32490581.jpg" width="720" height="480" alt="" decoding="async">
+        <img src="img/LOC-05_ambiance_groupe-raquettes-foret_PX-35014776.jpg" width="640" height="1138" alt="" decoding="async">
+        <img src="img/LOC-05_ambiance_vtt-panorama-montagne_PX-10883501.jpg" width="720" height="480" alt="" decoding="async">
+      </div>
+    </div>
+    <div class="mur__carton">
+      <p class="sur-titre">Exemple</p>
+      <h1 class="mur__titre" id="mur-titre">Le Chalet du Bisse</h1>
+      <p>Quatre chambres, un feu, un bain dehors et les sentiers devant la porte.</p>
+      <a class="mur__lien" href="#chambres">Voir les chambres</a>
+    </div>
+  </section>
+  <!-- RECETTE : fin -->
+  <section class="suite" id="chambres">
+    <h2>Un mur de photos qui suit la souris</h2>
+    <p>Le premier écran est un mur de vingt photos, un peu penché, plus large que l'écran. Quand la souris va d'un bord à l'autre, le mur glisse avec elle&nbsp;: la rangée du milieu part la première, celles du haut et du bas la rejoignent un peu après. Le carton du centre ne bouge pas.</p>
+    <p>Sur un écran tactile, les rangées glissent avec le défilement de la page. En mouvement réduit ou sans JavaScript, le mur est immobile.</p>
+  </section>
+</main>
+<footer>Démo de la bibliothèque motion UX.D, contenu d'exemple. Principe : « Hover Motion Intro Animation », Manoela Ilic pour Codrops (MIT). Photos : Pexels, voir img/credits.md.</footer>
+
+<script>
+/* RECETTE : début */
+document.querySelectorAll('.mur').forEach(mur => {
+  const MILIEU = 170; // ms : constante de temps de la rangée du milieu
+  const BORDS = 330;  // ms : constante de temps des rangées du haut et du bas (elles arrivent après)
+
+  const rangs = [...mur.querySelectorAll('.mur__rang')];
+  const reduit = matchMedia('(prefers-reduced-motion: reduce)');
+  const tactile = matchMedia('(hover: none)');
+  const centre = (rangs.length - 1) / 2;
+  const loin = rangs.map((_, i) => Math.abs(i - centre) / (centre || 1)); // 0 au milieu, 1 aux bords
+  const p = rangs.map(() => 0); // position de chaque rangée, de -1 à 1 (0 : au centre)
+  let but = 0, course = 0, visible = false, enCours = false, t = 0;
+
+  const placer = () => rangs.forEach((r, i) => {
+    r.style.transform = p[i] ? `translate3d(${(p[i] * course).toFixed(2)}px,0,0)` : '';
+  });
+  function mesurer() {
+    course = mur.clientWidth * (parseFloat(getComputedStyle(mur).getPropertyValue('--course')) || 0);
+    placer();
+  }
+
+  // Souris : chaque rangée rejoint le but à sa vitesse ; le calcul s'arrête quand toutes y sont.
+  function pas(maintenant) {
+    const dt = Math.max(0, Math.min(50, maintenant - t));
+    t = maintenant;
+    let reste = 0;
+    rangs.forEach((_, i) => {
+      p[i] += (but - p[i]) * (1 - Math.exp(-dt / (MILIEU + (BORDS - MILIEU) * loin[i])));
+      if (Math.abs(but - p[i]) < .001) p[i] = but;
+      reste += Math.abs(but - p[i]);
+    });
+    placer();
+    enCours = visible && reste > 0 && !reduit.matches;
+    if (enCours) requestAnimationFrame(pas);
+  }
+  mur.addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch' || reduit.matches) return;
+    const r = mur.getBoundingClientRect();
+    but = Math.max(-1, Math.min(1, (e.clientX - r.left) / r.width * 2 - 1));
+    if (!enCours && visible) { enCours = true; t = performance.now(); requestAnimationFrame(pas); }
+  }, { passive: true });
+
+  // Écran tactile : pas de souris, le défilement fait glisser les rangées, sans retard ; celles des bords moins loin.
+  function suivreScroll() {
+    if (!tactile.matches || reduit.matches || !visible) return;
+    const r = mur.getBoundingClientRect();
+    const avance = Math.max(-1, Math.min(1, -r.top / r.height));
+    rangs.forEach((_, i) => { p[i] = avance * (1 - .6 * loin[i]); });
+    placer();
+  }
+  addEventListener('scroll', suivreScroll, { passive: true });
+
+  function etat() {
+    mur.classList.toggle('mur--actif', visible && !reduit.matches);
+    if (reduit.matches) { but = 0; p.fill(0); placer(); }
+  }
+  reduit.addEventListener('change', etat);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; etat(); suivreScroll(); }).observe(mur);
+  new ResizeObserver(mesurer).observe(mur);
+});
+/* RECETTE : fin */
+</script>
+</body>
+</html>

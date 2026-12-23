@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recette · Plan à déplacer</title>
+<style>
+/* TOKENS : à remplacer par ceux de la fiche DA */
+:root{--fond:#f1ede4;--fond-cadre:#e4ddcf;--encre:#2a2420;--accent:#8a2f3a;--titre:Georgia,"Times New Roman",serif;--texte:system-ui,-apple-system,"Segoe UI",sans-serif;--marge:6vw;--rayon:0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.55 var(--texte);overflow-x:clip}
+h1,h2{font:400 clamp(32px,4.5vw,56px)/1.05 var(--titre);margin:0 0 .4em}
+.intro{padding:10vh var(--marge) 6vh;max-width:76ch}
+.suite{padding:12vh var(--marge);min-height:60vh;max-width:76ch}
+.temoin{min-height:1.6em;color:var(--accent)}
+footer{padding:4vh var(--marge);font-size:13px}
+
+/* RECETTE : début */
+/* --case : largeur d'une photo ; --ecart : entre les photos ; --decale : descente d'une colonne sur deux ;
+   --cadre : hauteur du cadre. Toujours moins haut que l'écran : la page reste visible autour. */
+.pd{--case:21vw;--ecart:2.6vw;--decale:7vw;--cadre:78svh}
+.pd__tete{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px;padding:0 var(--marge);margin-bottom:clamp(20px,3vw,36px)}
+.pd__tete h2,.pd__aide{margin:0}
+.pd__aide,.pd__boutons{display:none}
+.pd--pret .pd__boutons{display:flex;gap:8px}
+.pd__bouton{width:48px;height:48px;padding:0;border:1px solid currentColor;border-radius:var(--rayon);background:none;color:inherit;font:20px/1 var(--texte);cursor:pointer}
+.pd__bouton[aria-disabled=true]{opacity:.3;cursor:default}
+.pd__bouton:focus-visible,.pd__carte:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+/* Sans JavaScript : toute la hauteur est dans la page, seule la largeur défile, nativement. */
+.pd__vue{background:var(--fond-cadre);overflow-x:auto}
+.pd__plan{display:grid;grid-template-columns:repeat(6,var(--case));gap:var(--ecart);width:max-content;list-style:none;margin:0;padding:var(--ecart) var(--ecart) calc(var(--ecart) + var(--decale))}
+.pd__case:nth-child(even){position:relative;top:var(--decale)}   /* 6 colonnes : les cases paires font les colonnes paires */
+.pd__carte{display:block;color:inherit;text-decoration:none;scroll-margin:16px}   /* 16 px : comme `M` dans le script */
+.pd__carte img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:var(--rayon)}
+.pd__carte b{display:block;margin-top:12px;font:400 22px/1.2 var(--titre)}
+.pd__carte small{font-size:15px}
+/* Avec JavaScript : le plan suit la main, dans les deux sens. */
+.pd--pret .pd__vue{height:var(--cadre);overflow:hidden;cursor:grab;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+.pd--pret .pd__plan{will-change:transform}
+.pd--tenu .pd__vue,.pd--tenu .pd__carte{cursor:grabbing}
+@media (max-width:700px){.pd{--case:38vw;--ecart:4vw;--decale:10vw;--cadre:68svh}.pd__carte b{font-size:19px}}
+@media (pointer:coarse){.pd--pret .pd__aide{display:block;flex-basis:100%}}
+/* RECETTE : fin */
+</style>
+</head>
+<body>
+<section class="intro">
+  <h1>Plan à déplacer</h1>
+  <p>Attrapez le plan et tirez-le où vous voulez : de gauche à droite, de haut en bas ou en biais. Lancé, il glisse, ralentit et reste où il s'arrête. Un clic simple ouvre la photo ; un glissé ne l'ouvre jamais. La molette et le geste vertical au doigt font toujours défiler la page.</p>
+  <p class="temoin" id="temoin" role="status"></p>
+</section>
+
+<!-- RECETTE : début -->
+<section class="pd" data-pd data-glisse="450" aria-labelledby="pd-titre">
+  <div class="pd__tete">
+    <h2 id="pd-titre">Le domaine en photos</h2>
+    <div class="pd__boutons">
+      <button class="pd__bouton" type="button" data-pd-pas="-1,0" aria-label="Voir plus à gauche">←</button>
+      <button class="pd__bouton" type="button" data-pd-pas="0,-1" aria-label="Voir plus haut">↑</button>
+      <button class="pd__bouton" type="button" data-pd-pas="0,1" aria-label="Voir plus bas">↓</button>
+      <button class="pd__bouton" type="button" data-pd-pas="1,0" aria-label="Voir plus à droite">→</button>
+    </div>
+    <p class="pd__aide">Glissez d'abord de côté, puis où vous voulez.</p>
+  </div>
+  <div class="pd__vue">
+    <!-- 6 photos par rangée, rangée après rangée -->
+    <ul class="pd__plan">
+      <li class="pd__case"><a class="pd__carte" href="#le-coteau"><img src="img/VIT-01_suisse_rangs-vignes-montagnes_PX-34459989.jpg" alt="Rangs de vigne face aux montagnes" width="720" height="960"><b>Le coteau</b><small>La vigne</small></a></li>
+      <li class="pd__case"><a class="pd__carte" href="#la-petite-arvine"><img src="img/VIT-02_ambiance_grappes-blanches-mures_PX-34707049.jpg" alt="Deux grappes blanches tenues à bout de doigts" width="720" height="1080"><b>La petite arvine</b><small>La vigne</small></a></li>
+      <li class="pd__case"><a class="pd__carte" href="#les-terrasses"><img src="img/VIT-01_ambiance_terrasses-vue-aerienne_PX-32343725.jpg" alt="Terrasses de vigne vues du ciel" width="720" height="480"><b>Les terrasses</b><small>La vigne</small></a></li>
+      <li class="pd__case"><a class="pd__carte" href="#le-cornalin"><img src="img/VIT-02_ambiance_mains-grappe-noire_PX-13996552.jpg" alt="Grappe noire au creux des mains" width="720" height="900"><b>Le cornalin</b><small>La vigne</small></a></li>
+      <li class="pd__case"><a class="pd__carte" href="#l-automne"><img src="img/VIT-01_ambiance_vignoble-automne-couleurs_PX-36028112.jpg" alt="Vignoble rouge et jaune en automne" width="720" height="1281"><b>L'automne</b><small>La vigne</small></a></li>
+      <li class="pd__case"><a class="pd__carte" href="#la-vendange"><img src="img/VIT-02_ambiance_vendangeur-caisse-epaule_PX-11387742.jpg" alt="Vendangeur portant un panier sur l'épaule" width="720" height="701"><b>La vendange</b><small>La vigne</small></a></li>
+      <li class="pd__case"><a class="pd__carte" href="#la-cuverie"><img src="img/VIT-03_ambiance_cuves-inox-vinification_PX-30557564.jpg" alt="Cuves en inox dans la cuverie" width="720" height="480"><b>La cuverie</b><small>La cave</small></a></li>
+      <li class="pd__case"><a class="pd__carte" href="#la-vieille-cave"><img src="img/VIT-03_ambiance_cave-pierre-barriques_PX-19772194.jpg" alt="Cave voûtée en pierre et barriques" width="720" height="1080"><b>La vieille cave</b><small>La cave</small></a></li>
+      <li class="pd__case"><a class="pd__carte" href="#l-elevage"><img src="img/VIT-03_ambiance_barriques-marquees-craie_PX-2440526.jpg" alt="Barriques marquées à la craie" width="720" height="1080"><b>L'élevage</b><small>La cave</small></a></li>
+      <li class="pd__case"><a class="pd__carte" href="#le-casier"><img src="img/VIT-03_ambiance_casier-losange-bouteilles_PX-2909085.jpg" alt="Bouteilles dans un casier en losange" width="720" height="720"><b>Le casier</b><small>La cave</small></a></li>
+      <li class="pd__case"><a class="pd__carte" href="#le-chai"><img src="img/VIT-03_ambiance_chai-voute-barriques_PX-5085960.jpg" alt="Rangées de barriques sous les voûtes du chai" width="720" height="540"><b>Le chai</b><small>La cave</small></a></li>
+      <li class="pd__case"><a class="pd__carte" href="#la-reserve"><img src="img/VIT-03_ambiance_goulots-cire-rouge_PX-32891128.jpg" alt="Goulots de bouteilles coiffés de rouge" width="720" height="960"><b>La réserve</b><small>La cave</small></a></li>
+      <li class="pd__case"><a class="pd__carte" href="#le-pain-de-seigle"><img src="img/VIT-05_ambiance_pain-seigle-tranches_PX-10153194.jpg" alt="Pain de seigle en tranches" width="720" height="1080"><b>Le pain de seigle</b><small>La table</small></a></li>
+      <li class="pd__case"><a class="pd__carte" href="#le-service"><img src="img/VIT-04_ambiance_service-vin-rouge_PX-29436323.jpg" alt="Vin rouge versé dans un verre" width="720" height="1080"><b>Le service</b><small>La table</small></a></li>
+      <li class="pd__case"><a class="pd__carte" href="#la-planche"><img src="img/VIT-05_ambiance_planche-fromage-pain_PX-8567175.jpg" alt="Planche de fromages, charcuterie et pain" width="720" height="717"><b>La planche</b><small>La table</small></a></li>
+      <li class="pd__case"><a class="pd__carte" href="#la-terrasse"><img src="img/VIT-04_ambiance_verre-terrasse-vue-montagne_PX-28250354.jpg" alt="Verre de rouge sur une terrasse face aux montagnes" width="720" height="540"><b>La terrasse</b><small>La table</small></a></li>
+      <li class="pd__case"><a class="pd__carte" href="#les-abricots"><img src="img/VIT-05_ambiance_panier-abricots_PX-40519424.jpg" alt="Panier d'abricots" width="720" height="783"><b>Les abricots</b><small>La table</small></a></li>
+      <li class="pd__case"><a class="pd__carte" href="#les-fromages"><img src="img/VIT-05_ambiance_raclette-fromage-racle_PX-32635150.jpg" alt="Fromages et noisettes" width="720" height="1280"><b>Les fromages</b><small>La table</small></a></li>
+    </ul>
+  </div>
+</section>
+<!-- RECETTE : fin -->
+
+<section class="suite">
+  <h2>La page continue</h2>
+  <p>Un geste vertical commencé sur le plan fait défiler la page, comme partout ailleurs.</p>
+</section>
+<footer>Photos : voir img/credits.md (Pexels). Démo de la bibliothèque motion UX.D, contenu d'exemple.</footer>
+
+<script>
+/* RECETTE : début */
+document.querySelectorAll('[data-pd]').forEach(pd => {
+  const SEUIL = 6;      // px : en dessous, c'est un clic ; au-dessus, un glissé
+  const MEMOIRE = 80;   // ms : la vitesse du lancer se mesure sur la fin du geste
+  const GLISSE = +pd.dataset.glisse || 450;
+  const reduit = matchMedia('(prefers-reduced-motion: reduce)');
+  const vue = pd.querySelector('.pd__vue');
+  const plan = pd.querySelector('.pd__plan');
+  const boutons = [...pd.querySelectorAll('[data-pd-pas]')].map(b => ({ b, pas: b.dataset.pdPas.split(',').map(Number) }));
+  // Tout est en paires [x, y]. `pos` : décalage du plan en px, de 0 (bord haut gauche) à `fin` (négatif).
+  let cadre, taille, fin, repos, pas, pos = [0, 0], but = [0, 0], image = 0;
+
+  const deux = f => [f(0), f(1)];
+  // `repos` : le cadre (overflow hidden) est tenu défilé au plus loin, et le plan ramené d'autant. À l'œil, rien ne change ;
+  // mais Tab peut alors atteindre toute photo cachée en faisant défiler le cadre, au lieu de la page.
+  // Le plan s'arrête à ses bords ; plus petit que le cadre, il reste au milieu.
+  const borner = p => deux(i => fin[i] > 0 ? fin[i] / 2 : Math.min(0, Math.max(fin[i], p[i])));
+
+  function placer(p) {
+    pos = borner(p);
+    plan.style.transform = `translate3d(${pos[0] + repos[0]}px,${pos[1] + repos[1]}px,0)`;
+    // Un bouton s'éteint quand le plan est au bout de ce côté.
+    boutons.forEach(({ b, pas }) => {
+      const q = borner(deux(i => pos[i] - pas[i]));
+      b.setAttribute('aria-disabled', Math.hypot(q[0] - pos[0], q[1] - pos[1]) < .5);
+    });
+  }
+
+  function mesurer() {
+    // Le point au milieu du cadre y reste après un changement de taille. Au départ : le milieu du plan.
+    const milieu = cadre ? deux(i => (cadre[i] / 2 - pos[i]) / taille[i]) : [.5, .5];
+    cadre = [vue.clientWidth, vue.clientHeight];
+    taille = [plan.offsetWidth, plan.offsetHeight];
+    fin = deux(i => cadre[i] - taille[i]);
+    repos = deux(i => Math.max(0, -fin[i]));
+    const [a, b] = [plan.children[0], plan.children[6]];
+    pas = [plan.children[1].offsetLeft - a.offsetLeft, b.offsetTop - a.offsetTop];   // une colonne, une rangée
+    arreter();
+    placer(deux(i => cadre[i] / 2 - milieu[i] * taille[i]));
+    vue.scrollTo(...repos);
+  }
+
+  function arreter() { cancelAnimationFrame(image); image = 0; }
+
+  // Ralentit jusqu'à `p`. La courbe (1 - (1-t)³) part à la vitesse 3 × distance / durée : voir `lancer`.
+  function glisser(p) {
+    arreter();
+    but = borner(p);
+    if (reduit.matches) return placer(but);
+    const de = pos, vers = but, t0 = performance.now();
+    const avancer = t => {
+      const k = Math.min(1, Math.max(0, (t - t0) / GLISSE)), e = 1 - (1 - k) ** 3;
+      placer(deux(i => de[i] + (vers[i] - de[i]) * e));
+      image = k < 1 ? requestAnimationFrame(avancer) : 0;
+    };
+    image = requestAnimationFrame(avancer);
+  }
+  // La distance est choisie pour que le glissement parte à la vitesse et dans la direction de la main.
+  const lancer = v => { if (!reduit.matches && Math.hypot(...v) > .05) glisser(deux(i => pos[i] + v[i] * GLISSE / 3)); };
+
+  /* Souris et doigt */
+  let geste = null, glisseFait = false;
+  vue.addEventListener('pointerdown', e => {
+    if (e.button || !e.isPrimary) return;
+    glisseFait = image !== 0;      // attraper un plan qui file l'arrête, sans ouvrir la photo
+    arreter();
+    geste = { id: e.pointerId, de: [e.clientX, e.clientY], pos, pris: false, traces: [[e.timeStamp, e.clientX, e.clientY]] };
+  });
+  addEventListener('pointermove', e => {
+    if (!geste || e.pointerId !== geste.id) return;
+    const d = [e.clientX - geste.de[0], e.clientY - geste.de[1]];
+    if (!geste.pris) {
+      if (Math.hypot(...d) < SEUIL) return;
+      // Au doigt, le sens de départ décide : vertical, le geste est à la page ; de côté, il est au plan jusqu'au lâcher.
+      if (e.pointerType !== 'mouse' && Math.abs(d[0]) <= Math.abs(d[1])) return;
+      geste.pris = glisseFait = true;
+      geste.de = [e.clientX, e.clientY];   // part de zéro : pas de saut de 6 px
+      vue.setPointerCapture(geste.id);
+      pd.classList.add('pd--tenu');
+      return;
+    }
+    geste.traces.push([e.timeStamp, e.clientX, e.clientY]);
+    placer(deux(i => geste.pos[i] + d[i]));
+  });
+  const lacher = e => {
+    if (!geste || e.pointerId !== geste.id) return;
+    const { pris, traces } = geste;
+    geste = null;
+    pd.classList.remove('pd--tenu');
+    if (!pris || e.type === 'pointercancel') return;
+    const depart = traces.find(([t]) => e.timeStamp - t <= MEMOIRE);
+    const dt = depart && e.timeStamp - depart[0];
+    if (dt) lancer([(e.clientX - depart[1]) / dt, (e.clientY - depart[2]) / dt]);
+  };
+  addEventListener('pointerup', lacher);
+  addEventListener('pointercancel', lacher);
+  vue.addEventListener('click', e => {
+    if (glisseFait && e.detail) { e.preventDefault(); e.stopPropagation(); }   // e.detail = 0 : touche Entrée
+    glisseFait = false;
+  }, true);
+  vue.addEventListener('dragstart', e => e.preventDefault());
+
+  /* Molette et pavé tactile : seul un geste surtout horizontal est pris, le vertical reste à la page */
+  vue.addEventListener('wheel', e => {
+    if (e.ctrlKey || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    arreter();
+    placer([pos[0] - e.deltaX, pos[1]]);
+  }, { passive: false });
+
+  /* Boutons : une colonne ou une rangée à la fois. Des clics rapides s'additionnent. */
+  boutons.forEach(({ b, pas: sens }) => b.addEventListener('click', () => {
+    const ici = image ? but : pos;
+    glisser(deux(i => ici[i] - sens[i] * pas[i]));
+  }));
+
+  /* Clavier : la photo qui reçoit le focus par Tab est posée aussitôt, en entier, dans le cadre. */
+  function rendreScroll() {        // ce que le navigateur a fait défiler dans le cadre passe dans `pos`
+    const s = [vue.scrollLeft - repos[0], vue.scrollTop - repos[1]];
+    if (Math.hypot(...s) < 1) return;
+    vue.scrollTo(...repos);
+    arreter();
+    placer(deux(i => pos[i] - s[i]));
+  }
+  vue.addEventListener('scroll', rendreScroll);
+  vue.addEventListener('focusin', e => {
+    if (!e.target.matches(':focus-visible')) return;
+    rendreScroll();
+    const c = e.target.getBoundingClientRect(), v = vue.getBoundingClientRect(), M = 16;
+    const ecart = (a, b, A, B) => a < A + M ? A + M - a : b > B - M ? Math.max(B - M - b, A + M - a) : 0;
+    const d = [ecart(c.left, c.right, v.left, v.right), ecart(c.top, c.bottom, v.top, v.bottom)];
+    if (d[0] || d[1]) { arreter(); placer(deux(i => pos[i] + d[i])); }
+  });
+
+  pd.classList.add('pd--pret');
+  mesurer();
+  new ResizeObserver(() => { if (vue.clientWidth !== cadre[0] || vue.clientHeight !== cadre[1]) mesurer(); }).observe(vue);
+});
+/* RECETTE : fin */
+
+/* Démonstration seulement : dit quel lien s'ouvrirait. */
+document.querySelectorAll('.pd__carte').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault();
+  document.getElementById('temoin').textContent = `Ouvrirait la page « ${a.querySelector('b').textContent} ».`;
+}));
+</script>
+</body>
+</html>
